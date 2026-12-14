@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Northlane</string>
+    <string name="channel">Answers and applicants</string>
+    <string name="answer">An employer has answered your application.</string>
+    <string name="applicant">You have a new applicant.</string>
+    <string name="review">A job is waiting for your approval.</string>
+    <string name="share">Share this job</string>
+    <string name="copied">Copied</string>
+    <string name="no_app">There is no app for this link.</string>
+    <string name="no_view">This phone needs Android System WebView. Install or update it in Google Play, then open Northlane again.</string>
+    <color name="deep">#0F243B</color>
+    <style name="App" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:colorPrimary">@color/deep</item>
+        <item name="android:colorAccent">#2554DB</item>
+        <item name="android:windowBackground">@android:color/white</item>
+        <item name="android:statusBarColor">@android:color/white</item>
+        <item name="android:navigationBarColor">@color/deep</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

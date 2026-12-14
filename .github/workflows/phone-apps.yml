@@ -1,0 +1,53 @@
+# Builds the iPhone and Android test apps on GitHub's computers. It signs nothing and needs no secrets.
+name: Phone apps
+on:
+  workflow_dispatch:
+  push:
+    paths: ['apps/**', 'portal/**', '.github/workflows/phone-apps.yml']
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: '17' }
+      - run: bash apps/copy-site.sh "$PWD"
+      - run: |
+          W=$(mktemp -d); touch "$W/settings.gradle"
+          gradle -p "$W" wrapper --gradle-version 8.14.3
+          cp -R "$W/gradle" "$W/gradlew" .
+          ./gradlew --no-daemon lintDebug assembleDebug bundleRelease
+        working-directory: apps/android
+      - name: Open the app on an Android phone and take pictures
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7
+          script: bash apps/test-android.sh
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: android
+          path: |
+            apps/android/app/build/outputs/apk/debug/*.apk
+            apps/android/app/build/outputs/bundle/release/*.aab
+            apps/android/app/build/reports/*.html
+            shots/*
+  iphone:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v5
+      - run: bash apps/copy-site.sh "$PWD"
+      - run: xcodebuild -quiet -project Northlane.xcodeproj -target Northlane -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO build
+        working-directory: apps/ios
+      - run: bash apps/test-iphone.sh
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with: { name: iphone, path: shots/* }

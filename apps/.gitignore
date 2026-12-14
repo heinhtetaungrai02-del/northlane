@@ -1,0 +1,11 @@
+ios/site/
+android/app/src/main/assets/site/
+android/**/build/
+android/.gradle/
+android/local.properties
+android/gradle/
+*.keystore
+*.jks
+mac/Northlane.app/
+xcuserdata/
+.DS_Store

@@ -1,0 +1,24 @@
+plugins { id 'com.android.application' }
+
+// The release key is yours: keep it safe and never put it online. Put these four lines in
+// ~/.gradle/gradle.properties: NL_STORE, NL_STORE_PASSWORD, NL_KEY, NL_KEY_PASSWORD
+def signed = project.hasProperty('NL_STORE')
+
+android {
+    namespace 'com.northlanejobs.app'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'com.northlanejobs.app'
+        minSdk 26
+        targetSdk 36
+        versionCode 1
+        versionName '1.0'
+    }
+    signingConfigs {
+        if (signed) release {
+            storeFile file(NL_STORE); storePassword NL_STORE_PASSWORD; keyAlias NL_KEY; keyPassword NL_KEY_PASSWORD
+        }
+    }
+    buildTypes { release { minifyEnabled false; if (signed) signingConfig signingConfigs.release } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}

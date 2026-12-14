@@ -1,0 +1,31 @@
+// !$*UTF8*$!
+{
+archiveVersion = 1; classes = {}; objectVersion = 56;
+objects = {
+4E4C00000000000000000015 = {isa = PBXBuildFile; fileRef = 4E4C0000000000000000000F; };
+4E4C00000000000000000016 = {isa = PBXBuildFile; fileRef = 4E4C00000000000000000011; };
+4E4C00000000000000000017 = {isa = PBXBuildFile; fileRef = 4E4C00000000000000000012; };
+4E4C00000000000000000018 = {isa = PBXBuildFile; fileRef = 4E4C00000000000000000013; };
+4E4C0000000000000000000F = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
+4E4C00000000000000000010 = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+4E4C00000000000000000011 = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+4E4C00000000000000000012 = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+4E4C00000000000000000013 = {isa = PBXFileReference; lastKnownFileType = folder; path = site; sourceTree = "<group>"; };
+4E4C00000000000000000014 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Northlane.app; sourceTree = BUILT_PRODUCTS_DIR; };
+4E4C00000000000000000002 = {isa = PBXGroup; children = (4E4C00000000000000000003, 4E4C00000000000000000013, 4E4C00000000000000000004, ); sourceTree = "<group>"; };
+4E4C00000000000000000003 = {isa = PBXGroup; children = (4E4C0000000000000000000F, 4E4C00000000000000000011, 4E4C00000000000000000010, 4E4C00000000000000000012, ); path = Northlane; sourceTree = "<group>"; };
+4E4C00000000000000000004 = {isa = PBXGroup; children = (4E4C00000000000000000014, ); name = Products; sourceTree = "<group>"; };
+4E4C00000000000000000005 = {isa = PBXNativeTarget; buildConfigurationList = 4E4C0000000000000000000A; buildPhases = (4E4C00000000000000000006, 4E4C00000000000000000007, 4E4C00000000000000000008, ); buildRules = (); dependencies = (); name = Northlane; productName = Northlane; productReference = 4E4C00000000000000000014; productType = "com.apple.product-type.application"; };
+4E4C00000000000000000001 = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = 1; LastUpgradeCheck = 2600; }; buildConfigurationList = 4E4C00000000000000000009; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base, ); mainGroup = 4E4C00000000000000000002; productRefGroup = 4E4C00000000000000000004; projectDirPath = ""; projectRoot = ""; targets = (4E4C00000000000000000005, ); };
+4E4C00000000000000000006 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (4E4C00000000000000000015, ); runOnlyForDeploymentPostprocessing = 0; };
+4E4C00000000000000000007 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+4E4C00000000000000000008 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (4E4C00000000000000000016, 4E4C00000000000000000017, 4E4C00000000000000000018, ); runOnlyForDeploymentPostprocessing = 0; };
+4E4C0000000000000000000B = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; IPHONEOS_DEPLOYMENT_TARGET = 16.0; SDKROOT = iphoneos; SWIFT_VERSION = 5.0; ENABLE_USER_SCRIPT_SANDBOXING = YES; DEBUG_INFORMATION_FORMAT = dwarf; ENABLE_TESTABILITY = YES; ONLY_ACTIVE_ARCH = YES; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; }; name = Debug; };
+4E4C0000000000000000000C = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; IPHONEOS_DEPLOYMENT_TARGET = 16.0; SDKROOT = iphoneos; SWIFT_VERSION = 5.0; ENABLE_USER_SCRIPT_SANDBOXING = YES; DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym"; SWIFT_COMPILATION_MODE = wholemodule; VALIDATE_PRODUCT = YES; }; name = Release; };
+4E4C0000000000000000000D = {isa = XCBuildConfiguration; buildSettings = {ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; DEVELOPMENT_TEAM = ""; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = Northlane/Info.plist; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks"; MARKETING_VERSION = 1.0; PRODUCT_BUNDLE_IDENTIFIER = com.northlanejobs.app; PRODUCT_NAME = Northlane; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SUPPORTS_MACCATALYST = NO; TARGETED_DEVICE_FAMILY = "1,2"; }; name = Debug; };
+4E4C0000000000000000000E = {isa = XCBuildConfiguration; buildSettings = {ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; DEVELOPMENT_TEAM = ""; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = Northlane/Info.plist; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks"; MARKETING_VERSION = 1.0; PRODUCT_BUNDLE_IDENTIFIER = com.northlanejobs.app; PRODUCT_NAME = Northlane; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SUPPORTS_MACCATALYST = NO; TARGETED_DEVICE_FAMILY = "1,2"; }; name = Release; };
+4E4C00000000000000000009 = {isa = XCConfigurationList; buildConfigurations = (4E4C0000000000000000000B, 4E4C0000000000000000000C, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+4E4C0000000000000000000A = {isa = XCConfigurationList; buildConfigurations = (4E4C0000000000000000000D, 4E4C0000000000000000000E, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+};
+rootObject = 4E4C00000000000000000001;
+}
