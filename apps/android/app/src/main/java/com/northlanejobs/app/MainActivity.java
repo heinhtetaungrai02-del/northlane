@@ -1,6 +1,7 @@
 package com.northlanejobs.app;
 
 import android.Manifest;
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.NotificationManager;
 import android.content.ActivityNotFoundException;
@@ -120,7 +121,9 @@ public class MainActivity extends Activity {
 
     @Override protected void onDestroy() { if (web != null) { box.removeAllViews(); web.destroy(); web = null; } super.onDestroy(); }
 
-    @Override public void onBackPressed() { back(); } // phones before Android 13
+    // Only for phones before Android 13. Newer ones use the callback in onCreate.
+    @SuppressLint("GestureBackNavigation")
+    @Override public void onBackPressed() { back(); }
 
     private void back() {
         if (web == null) { finish(); return; }
