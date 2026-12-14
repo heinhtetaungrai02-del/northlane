@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Northlane Jobs</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="White-collar jobs in Norway with the salary shown. Find a job, apply in three steps and follow your application, or post a job.">
+<meta name="theme-color" content="#10243a">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f6f7f8;--card:#fff;--ink:#0f1b2d;--mute:#526074;--line:#e1e5ea;--line2:#c6cdd7;--deep:#10243a;--acc:#1c54e0;--acc2:#1643b8;--soft:#eef3fe;--ok:#0f7a45;--oks:#e6f5ec;--warn:#855000;--warns:#fff3dc;--bad:#b3261e;--bads:#fdecea}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;margin:0;line-height:1.2;letter-spacing:-.015em;text-wrap:balance}
+p,ol,ul,dl,dd{margin:0}a{color:var(--acc)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #8fb0ff;outline-offset:2px}
+h1:focus,h2:focus{outline:0}
+[hidden]{display:none!important}
+main{flex:1}
+.w{width:100%;max-width:1200px;margin:0 auto;padding-inline:24px}
+.m{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--line2);background:#fff;font-weight:600;font-size:15px;text-decoration:none;color:var(--ink);white-space:nowrap}
+.btn:hover{border-color:#8b96a8;background:#fbfcfd}.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}.btn.p:hover{background:var(--acc2)}
+.btn.r{color:var(--bad)}.btn.t{border-color:transparent;background:none;color:var(--acc);padding:0 8px}.btn.t.r{color:var(--bad)}.btn:disabled{opacity:.45;cursor:default}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* header */
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+header .w{display:flex;align-items:center;gap:36px;height:68px}
+.brand{display:block;text-decoration:none;color:var(--ink);font-weight:700;font-size:14px;letter-spacing:.2em;line-height:1.2}
+.brand svg{display:block;width:128px;height:10px;margin-bottom:3px}
+nav{display:flex;gap:26px;align-self:stretch}
+nav a{display:flex;align-items:center;gap:7px;text-decoration:none;color:var(--mute);font-weight:500;font-size:15px;border-block:2px solid transparent;white-space:nowrap}
+nav a:hover{color:var(--ink)}nav a[aria-current]{color:var(--ink);border-bottom-color:var(--acc)}
+nav .ic{display:none}
+.n{background:var(--acc);color:#fff;border-radius:99px;font-size:13px;line-height:20px;min-width:20px;padding:0 6px;text-align:center;font-weight:600}
+.side{margin-left:auto;display:flex;gap:10px;align-items:center}
+.av{width:38px;height:38px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:600;flex:none;text-decoration:none}
+.lg{width:46px;height:46px;border-radius:8px;background:#e9eef6;color:#24415f;display:grid;place-items:center;font-weight:700;font-size:15px;flex:none}
+/* search */
+.hero{position:relative;background:var(--deep) url(img/ocean.jpg) 50% 30%/cover;color:#fff}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,22,38,.93),rgba(9,22,38,.7) 55%,rgba(9,22,38,.35))}
+.hero .w{position:relative;padding-block:clamp(36px,5.5vw,64px) 22px}
+.hero h1{font-size:clamp(32px,4.2vw,46px);line-height:1.08}
+.hero p{margin-top:10px;font-size:17px;max-width:40em;color:#e6ecf4}
+.find{display:grid;grid-template-columns:1.7fr 1.2fr 1fr auto;background:#fff;border-radius:10px;padding:8px;margin-top:26px;color:var(--ink)}
+.find label{display:block;padding:6px 16px;border-right:1px solid var(--line);font-size:13px;color:var(--mute)}
+.find label:nth-child(3){border:0}
+.find input,.find select{display:block;width:100%;border:0;background:none;height:28px;padding:0;font-size:16px;color:var(--ink);outline-offset:4px}
+.find .btn{min-height:56px;padding:0 28px;font-size:16px}
+.hl{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:20px;font-size:14px;color:#dfe7f1}.hl a{color:#fff}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:20px 0 14px}
+.bar select,.fld input,.fld select,.fld textarea{height:44px;border:1px solid var(--line2);border-radius:8px;background:#fff;padding:0 12px;font-size:16px;max-width:100%}
+.bar select{height:40px;font-size:15px}.bar .btn{min-height:40px}
+select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23526074' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 12px center!important;padding-right:32px!important}
+.find select{background-position:right 2px center!important}
+.cnt{margin-left:auto;color:var(--mute);font-size:15px}.cnt b{color:var(--ink)}
+/* surfaces */
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px}
+.pad{padding:24px}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;align-items:start;padding-bottom:64px}
+.list{overflow:hidden}
+.jw{position:relative;border-bottom:1px solid var(--line)}.jw:last-child{border:0}
+.job{display:flex;gap:14px;width:100%;text-align:left;border:0;background:none;padding:18px 58px 18px 18px}
+.job:hover{background:#fafbfc}.job[aria-current]{background:var(--soft);box-shadow:inset 3px 0 var(--acc)}
+.job:focus-visible{outline-offset:-3px}
+.job>span:last-child{flex:1}
+.job h3{font-size:17px}.job .co{color:var(--mute);font-size:15px}.job .pay{display:block;font-weight:600;margin-top:6px;font-size:15px}
+.sv{position:absolute;right:8px;top:10px;width:44px;height:44px;border:0;background:none;border-radius:8px;color:var(--mute);display:grid;place-items:center}
+.sv:hover{color:var(--acc)}.sv[aria-pressed=true]{color:var(--acc)}.sv[aria-pressed=true] .ic{fill:currentColor}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:2px 0;color:var(--mute);font-size:14px;margin-top:4px}
+.meta>span:not(:last-child)::after{content:"·";margin:0 7px;color:#97a2b2}.meta>span:empty{display:none}
+.tag{display:inline-block;font-size:13px;font-weight:600;border-radius:5px;padding:2px 8px;background:#edf0f4;color:#42506a;white-space:nowrap}
+.tag.ok{background:var(--oks);color:var(--ok)}.tag.w1{background:var(--warns);color:var(--warn)}.tag.b{background:var(--bads);color:var(--bad)}.tag.i{background:var(--soft);color:var(--acc2)}
+.det{position:sticky;top:88px;max-height:calc(100vh - 108px);overflow:auto;padding:28px}
+.dt{display:flex;gap:16px;align-items:flex-start}.dt .lg{width:56px;height:56px;font-size:18px}
+.dt h1,.dt h2{font-size:26px}.dt p{margin-top:4px;color:var(--mute)}
+.det h3,.jd h3{font-size:17px;margin:26px 0 8px}
+.jd .dt h3{margin:0;font-size:20px}
+.txt{white-space:pre-line;overflow-wrap:anywhere;max-width:68ch}
+.jd ul{padding-left:20px;max-width:68ch}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 20px;margin-top:22px;padding:20px 0;border-block:1px solid var(--line)}
+.facts dt{font-size:14px;color:var(--mute)}.facts dd{font-weight:500;font-size:15px}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.back{display:none}
+/* pages */
+.page{padding-block:36px 72px}
+.ph{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;margin-bottom:24px}
+h1{font-size:30px}.sub{color:var(--mute);margin-top:6px;max-width:64ch}
+.sec{font-size:19px;margin:34px 0 12px}
+.st{display:grid;gap:12px}
+.row{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}.row:last-child{border:0}
+.row>.g{flex:1 1 260px}.row h3{font-size:17px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:24px}.nums div{padding:18px 22px;border-right:1px solid var(--line)}.nums div:last-child{border:0}
+.nums b{display:block;font:700 28px/1.2 "Inter Tight",Inter,sans-serif}.nums span{color:var(--mute);font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:16px;padding:0;list-style:none;font-size:14px;color:var(--mute)}
+.steps li{border-top:3px solid var(--line);padding-top:7px}.steps li.on{border-color:var(--acc);color:var(--ink);font-weight:500}.steps li.no{border-color:var(--bad);color:var(--bad);font-weight:500}
+.msg{margin-top:14px;padding:12px 16px;background:var(--bg);border-radius:8px;overflow-wrap:anywhere;white-space:pre-line}
+.empty{text-align:center;padding:56px 24px}.empty h2{font-size:20px}.empty p{color:var(--mute);margin:8px auto 20px;max-width:46ch}
+.banner{padding:14px 18px;margin-bottom:20px;background:var(--warns);border:1px solid #f0ddb4;border-radius:10px;color:#5e3a00}
+/* join, how */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.pick{display:flex;flex-direction:column;align-items:flex-start;padding:28px;text-decoration:none;color:var(--ink)}.pick:hover{border-color:var(--acc)}
+.pick h2{font-size:22px}.pick p{color:var(--mute);margin:8px 0 18px}
+.pick ul{list-style:none;padding:0;margin-bottom:24px;flex:1;align-content:start;display:grid;gap:8px}.pick li{display:flex;gap:10px}.pick li .ic{color:var(--acc);margin-top:2px}
+.hs{padding:28px 28px 24px;display:flex;flex-direction:column}.hs h2{font-size:22px;margin-bottom:22px}
+.hs ol{list-style:none;padding:0;counter-reset:a;flex:1}
+.hs li{counter-increment:a;position:relative;padding:0 0 24px 50px}
+.hs li::before{content:counter(a);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--soft);color:var(--acc2);display:grid;place-items:center;font-weight:600;font-size:15px}
+.hs li:not(:last-child)::after{content:"";position:absolute;left:15.5px;top:38px;bottom:6px;width:1px;background:var(--line2)}
+.hs b{display:block;font-size:17px;line-height:32px}.hs li span{color:var(--mute)}
+/* step forms */
+.prog{display:flex;gap:8px;list-style:none;padding:0;margin:0 0 24px}
+.prog li{flex:1;border-top:3px solid var(--line);padding-top:8px;font-size:14px;color:var(--mute)}.prog li.on{border-color:var(--acc)}.prog li[aria-current]{color:var(--ink);font-weight:600}
+.wg{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;align-items:start}
+.wf{display:grid;gap:18px;padding:28px}.wf h2{font-size:21px}.wf h2+.sub{margin-top:-12px}
+.wa{position:sticky;top:88px;padding:22px}.wa h3{font-size:16px}.wa p,.wa li{font-size:15px;color:var(--mute)}.wa ul{padding-left:18px;margin-top:8px;display:grid;gap:8px}
+.wb{display:flex;gap:10px;justify-content:space-between;border-top:1px solid var(--line);padding-top:20px;margin-top:4px}
+.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.fld{display:block;font-weight:500;font-size:15px}.fld small{display:block;font-weight:400;font-size:14px;color:var(--mute);margin-top:4px}.fld i{font-style:normal;font-weight:400;color:var(--mute)}
+.fld input,.fld select,.fld textarea{display:block;width:100%;margin-top:6px;font-weight:400}.fld textarea{height:auto;padding:10px 12px;resize:vertical}
+.fld input:hover,.fld select:hover,.fld textarea:hover{border-color:#8b96a8}
+[aria-invalid=true]{border-color:var(--bad)!important}
+.fe{display:block;color:var(--bad);font-size:14px;font-weight:500;margin-top:4px}.fe:empty{display:none}
+.rw{border:1px solid var(--line);border-radius:10px;padding:18px;display:grid;gap:14px}.rm{text-align:right}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:15px}.chk input{width:20px;height:20px;flex:none;margin:2px 0 0;accent-color:var(--acc)}
+.err{color:var(--bad);font-weight:500}.err:empty{display:none}
+/* cv */
+.cv h2{font-size:24px}.cv .hd{color:var(--mute);margin-top:2px}.cv .ct{margin-top:8px;font-size:15px;overflow-wrap:anywhere}
+.cv h3{font-size:15px;color:var(--mute);font-weight:600;letter-spacing:0;margin:22px 0 8px;padding-top:18px;border-top:1px solid var(--line)}
+.cv p{overflow-wrap:anywhere;white-space:pre-line}.cv .en{display:grid;grid-template-columns:130px minmax(0,1fr);gap:4px 18px;margin-bottom:14px}.cv .en>span{color:var(--mute);font-size:15px}.cv .en b{font-weight:600}
+/* applicants */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.chips button{min-height:40px;border:1px solid var(--line2);background:#fff;border-radius:99px;padding:0 15px;font-size:15px}.chips button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.pl{display:flex;gap:12px;align-items:center;width:100%;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;padding:14px 16px}.pl:last-child{border:0}.pl:hover{background:#fafbfc}.pl[aria-current]{background:var(--soft);box-shadow:inset 3px 0 var(--acc)}
+.pl>span:nth-child(2){flex:1}.pl b{display:block;font-weight:600}.pl small{font-size:14px;color:var(--mute)}
+dialog{border:0;border-radius:14px;padding:0;width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 32px);color:var(--ink);background:#fff;box-shadow:0 24px 70px rgba(9,18,32,.3)}
+dialog::backdrop{background:rgba(9,18,32,.5)}
+dialog form{padding:24px;display:grid;gap:16px}dialog h2{font-size:21px}dialog .act{margin:4px 0 0;justify-content:flex-end}
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:8px;z-index:60;width:max-content;max-width:calc(100vw - 32px);font-size:15px}
+footer{border-top:1px solid var(--line);background:#fff;color:var(--mute);font-size:14px}footer .w{padding-block:24px;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}footer a{color:var(--mute)}
+@media(max-width:1020px){nav{gap:18px}header .w{gap:24px}.side .btn:not(.p){display:none}}
+@media(max-width:860px){
+ body{padding-bottom:66px}.m{display:inline}nav a.m{display:flex}.d,nav a.d{display:none}
+ .w{padding-inline:16px}header .w{height:56px;justify-content:center}.side{display:none}
+ nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);gap:0;z-index:30;padding:4px 2px 5px}
+ nav a{flex:1;flex-direction:column;gap:2px;justify-content:center;font-size:13px;padding:4px 0;min-height:54px;border:0;position:relative}
+ nav a[aria-current]{color:var(--acc)}nav .ic{display:block;width:23px;height:23px}
+ nav .n{position:absolute;top:0;left:calc(50% + 5px)}
+ .hero .w{padding-block:26px 16px}.hero h1{font-size:29px}.hero p{font-size:16px}
+ .find{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:18px}.find label{border:0;background:var(--bg);border-radius:8px;padding:6px 12px}.find label:first-child,.find .btn{grid-column:1/-1}.find .btn{min-height:48px}
+ .hl{margin-top:14px}
+ .bar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding-top:16px}.bar select{width:100%;height:44px}.bar .btn{min-height:44px}.cnt{grid-column:1/-1;margin:4px 0 0}
+ .split{display:block;padding-bottom:40px}#det{display:none}
+ #det.open{display:block;position:fixed;inset:0;z-index:40;max-height:none;border:0;border-radius:0;padding:6px 16px 100px}
+ #det.open .act.main{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 16px 14px;margin:0;flex-wrap:nowrap}#det.open .act.main .p{flex:1}
+ .back,.ppl.on .back{display:inline-flex;border:0;background:none;padding:0;margin-bottom:8px}
+ .ppl.on .chips,.ppl.on .ph{display:none}.row{gap:10px 8px;padding:16px}.row .btn.t{padding:0 7px}.ppl .det{display:none}.ppl.on .det{display:block;position:static;max-height:none;padding:16px}.ppl.on .list,.ppl:not(.on) .back{display:none}
+ .dt h1,.dt h2{font-size:22px}.dt .lg{width:48px;height:48px;font-size:16px}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .page{padding-block:24px 44px}h1{font-size:26px}
+ .two,.wg,.fg{grid-template-columns:minmax(0,1fr)}.wa{position:static}
+ .pad,.wf,.hs,.pick{padding:20px}.prog li{font-size:13px}.prog li:not([aria-current]) span{display:none}.prog li[aria-current]{flex:3}
+ .nums div{padding:14px}.nums b{font-size:24px}.nums span{font-size:14px}
+ .cv .en{grid-template-columns:minmax(0,1fr)}
+ #toast{bottom:84px}
+}
+@media(prefers-reduced-motion:no-preference){#toast{animation:up .2s}@keyframes up{from{opacity:0;translate:0 8px}}}
+
+/* v3 */
+:root{--bg:#f5f7f9;--sh:0 1px 2px rgba(15,27,45,.05),0 6px 20px rgba(15,27,45,.05);--sh2:0 2px 4px rgba(15,27,45,.06),0 18px 44px rgba(15,27,45,.13)}
+.card{box-shadow:var(--sh)}.btn{transition:background-color .15s,border-color .15s,box-shadow .15s}.btn.p{box-shadow:0 1px 2px rgba(16,44,120,.3)}.btn.p:hover{box-shadow:0 4px 14px rgba(28,84,224,.32)}
+.lg{color:var(--lf);background:var(--lb);border-radius:10px}
+.hero{background:#1b2c42 url(img/ocean.jpg) 50% 47%/cover}
+.hero::before{background:linear-gradient(90deg,rgba(8,20,36,.86),rgba(8,20,36,.5) 52%,rgba(8,20,36,.12))}
+.hero .w{padding-block:clamp(56px,8vw,104px) 92px}
+.hero h1{font-size:clamp(36px,5vw,58px);line-height:1.03;letter-spacing:-.025em;max-width:13em}
+.hero p{font-size:18px;margin-top:16px;max-width:31em;color:#eef3f9}
+.sb{position:relative;z-index:2;margin-top:-46px}
+.find{margin:0;border-radius:14px;box-shadow:var(--sh2);padding:10px}
+.find .btn{border-radius:9px}
+.sec2{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline;justify-content:space-between;margin:40px 0 16px}.sec2 h2{font-size:24px}
+.fs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.fs button{display:flex;gap:14px;align-items:center;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--sh);transition:border-color .15s,box-shadow .15s}
+.fs button:hover{border-color:var(--acc);box-shadow:var(--sh2)}.fs b{display:block;font-weight:600;font-size:15px;line-height:1.3}.fs small{color:var(--mute);font-size:14px}
+.fi{width:42px;height:42px;border-radius:10px;background:var(--soft);color:var(--acc);display:grid;place-items:center;flex:none}
+.bar{padding:0 0 16px}.bar select:hover{border-color:#8b96a8}
+.job{padding:20px 58px 20px 20px;transition:background-color .15s}.job h3{font-size:17px}
+.job .pay{font-size:16px}
+.det{padding:0}.det>.in{padding:0 28px 28px}.cov{height:84px;background:var(--lb);position:relative;overflow:hidden}.cov svg{position:absolute;inset:auto 0 0 0;width:100%;height:56px;color:var(--lf);opacity:.22}
+.in .dt{margin-top:-30px;position:relative;flex-direction:column;gap:12px}.in .dt .lg{width:64px;height:64px;font-size:20px;border:3px solid #fff;box-shadow:var(--sh)}.in .dt h2{font-size:28px}
+.facts{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));background:var(--bg);border:0;border-radius:12px;padding:20px}.nw{white-space:nowrap}
+.ppl .det{padding:28px}
+.top{position:relative;background:#0c1c2e url(img/aurora.jpg) 50% 72%/cover;color:#fff}
+.top::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,16,28,.72),rgba(7,16,28,.28) 60%,rgba(7,16,28,.08))}
+.top .w{position:relative;padding-block:clamp(40px,6vw,64px) 100px}.top h1{font-size:clamp(32px,4.2vw,46px);line-height:1.06;max-width:15em}.top p{margin-top:12px;font-size:17px;max-width:38em;color:#e8eff7}
+.lift{margin-top:-60px;position:relative;padding-bottom:72px}.lift .card{box-shadow:var(--sh2)}
+.ehero .w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px;align-items:center;padding-block:clamp(48px,6vw,80px)}
+.ehero .act{margin-top:28px}.ehero .btn:not(.p){background:transparent;border-color:rgba(255,255,255,.6);color:#fff}.ehero .btn:not(.p):hover{background:rgba(255,255,255,.12)}
+.demo{background:#fff;color:var(--ink);border-radius:14px;box-shadow:0 30px 70px rgba(0,0,0,.4);overflow:hidden}.demo .dh{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line);font-weight:600}.demo small{color:var(--mute);font-weight:400;font-size:14px}.demo .pl{cursor:default}.demo .pl:hover{background:none}.top .demo p{margin:0}
+.how4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;list-style:none;padding:0;counter-reset:a}
+.how4 li{counter-increment:a;border-top:2px solid var(--line2);padding-top:18px}.how4 li::before{content:counter(a);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--acc);color:#fff;font-weight:600;font-size:15px;margin-bottom:12px}
+.how4 b{display:block;font-size:17px;margin-bottom:4px}.how4 span{color:var(--mute);font-size:15px}
+.hs li::before{background:var(--acc);color:#fff}.hs,.pick{border-radius:14px}
+.pick .fi{width:50px;height:50px;margin-bottom:18px}.pick .fi .ic{width:25px;height:25px}.pick{transition:border-color .15s}
+.prog{gap:0;margin:0 0 28px}.prog li,.prog li.on{flex:1;border:0;padding:0;display:flex;align-items:center;gap:10px;font-size:15px}
+.prog li::before{content:attr(data-n);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line2);background:#fff;color:var(--mute);font-weight:600;font-size:14px;flex:none}
+.prog li.ok::before{content:"✓";background:var(--acc);border-color:var(--acc);color:#fff}.prog li[aria-current]::before{border-color:var(--acc);color:var(--acc);box-shadow:0 0 0 4px var(--soft)}
+.prog li:not(:last-child)::after{content:"";flex:1;height:1.5px;background:var(--line2);margin-right:12px;min-width:10px}.prog li.ok:not(:last-child)::after{background:var(--acc)}.prog li:last-child{flex:none}
+.wf input,.wf select{height:48px}.wf .btn,.wb .btn{min-height:48px;padding:0 22px}
+.wa{border:0;background:#eaf0f7;box-shadow:none}.wa p,.wa li{color:#41506a}
+.rw{background:#fcfdfe}
+.nums div{display:flex;gap:16px;align-items:center}.nums p span{display:block}.nums .fi{display:grid;color:var(--acc)}
+.row{transition:background-color .15s}.empty .fi{margin:0 auto 18px;width:54px;height:54px}
+footer{background:#0d1d30;color:#b9c6d6;border:0;font-size:15px}footer .w{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;padding-block:44px 28px}footer a{color:#dfe8f2;text-decoration:none}footer a:hover{text-decoration:underline}
+footer .brand{color:#fff}footer b{display:block;color:#fff;font-size:15px;margin-bottom:10px}footer li{margin-bottom:8px}footer ul{list-style:none;padding:0}footer .cr{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.14);padding-top:18px;font-size:13px}footer .cr a{text-decoration:underline}
+.page{padding-block:40px 80px}
+@media(max-width:1100px) and (min-width:861px){.fs{grid-template-columns:repeat(4,minmax(0,1fr))}.fs button{flex-direction:column;align-items:flex-start;gap:10px}}
+@media(max-width:1020px) and (min-width:661px){
+ header .w{gap:18px}nav{gap:15px}nav a{font-size:14px}.brand svg{width:104px}.brand{font-size:12px}.side .btn{padding:0 13px}
+ .bar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-24px;padding-inline:24px}.bar>*{flex:none}
+ .ehero .w{gap:28px}.wg{grid-template-columns:minmax(0,1fr) 240px}
+}
+@media(max-width:860px){
+ .hero .w{padding-block:38px 74px}.hero h1{font-size:33px}.hero p{font-size:16px;margin-top:12px}
+ .fs{display:flex;overflow-x:auto;margin-inline:-16px;padding:2px 16px 14px;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding:16px}.fs button{flex:0 0 152px;flex-direction:column;align-items:flex-start;gap:10px;padding:14px;scroll-snap-align:start}
+ .sec2{margin:28px 0 12px}.sec2 h2{font-size:21px}
+ .bar{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:2px 16px 12px}.bar>*{flex:none}.bar select{width:auto}
+ #det.open{padding:0 0 90px}#det.open .back{position:absolute;z-index:3;left:12px;top:12px;background:#fff;border-radius:99px;padding:0 16px 0 10px;box-shadow:var(--sh)}.cov{height:104px}.det>.in{padding:0 16px 20px}.in .dt h2{font-size:25px}.facts{padding:16px;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}.facts>:first-child,.facts>:last-child{grid-column:1/-1}
+ .top .w{padding-block:32px 84px}.ehero .w{grid-template-columns:minmax(0,1fr);padding-block:36px;gap:28px}
+ .how4{grid-template-columns:minmax(0,1fr);gap:20px}.how4 li{border:0;padding:0 0 0 48px;position:relative}.how4 li::before{position:absolute;left:0;top:0}
+ .prog li:not([aria-current]) span{display:none}.prog li{flex:1;gap:8px;font-size:15px}.prog li[aria-current]{flex:1 0 auto}.prog li:not(:last-child)::after{margin-right:8px}.prog li:last-child{flex:none}
+ .nums div{display:block}.nums .fi{display:none}
+ footer .w{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;padding-block:32px 24px}footer .w>div:first-child{grid-column:1/-1}
+ .page{padding-block:24px 44px}.wa:not(.q){order:-1}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:860px){.side .hm{display:none}}
+.sg{max-width:480px;margin:0 auto}.sg h1{font-size:28px}.sg .btn.p{width:100%}.inv{font:600 20px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.04em;background:var(--soft);border-radius:8px;padding:14px;margin:14px 0;overflow-wrap:anywhere;user-select:all}
+</style></head><body>
+<header><div class="w">
+ <a class="brand" href="#jobs" aria-label="Northlane Jobs, home"><svg viewBox="0 0 236 18" aria-hidden="true"><defs><linearGradient id="lg"><stop stop-color="#3a86ff"/><stop offset=".55" stop-color="#22d3ee"/><stop offset="1" stop-color="#34d399"/></linearGradient></defs><path d="M0 17h88l18-15 9 8 7-5 14 12h100" fill="none" stroke="url(#lg)" stroke-width="2.4" stroke-linejoin="round"/></svg>NORTHLANE</a>
+ <nav id="nav" aria-label="Main"></nav><div class="side" id="side"></div>
+</div></header>
+<main id="main"></main>
+<footer><div class="w"><div><a class="brand" href="#jobs" aria-label="Northlane Jobs, home"><svg viewBox="0 0 236 18" aria-hidden="true"><defs><linearGradient id="lg2"><stop stop-color="#3a86ff"/><stop offset=".55" stop-color="#22d3ee"/><stop offset="1" stop-color="#34d399"/></linearGradient></defs><path d="M0 17h88l18-15 9 8 7-5 14 12h100" fill="none" stroke="url(#lg2)" stroke-width="2.4" stroke-linejoin="round"/></svg>NORTHLANE</a><p style="margin-top:14px;max-width:34ch">White-collar jobs in Norway with the salary shown. Never pay anyone to get a job.</p></div><div><b>Job seekers</b><ul><li><a href="#jobs">Find jobs</a></li><li><a href="#saved">Saved jobs</a></li><li><a href="#applications">My applications</a></li></ul></div><div><b>Employers</b><ul><li><a href="#post">Post a job</a></li><li><a href="#employers">My jobs</a></li></ul></div><div><b>Northlane</b><ul><li><a href="#how">How it works</a></li><li><a href="../index.html">About Northlane</a></li><li><a href="#account">My account</a></li></ul></div><p class="cr">Photos from Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Hamnoy_-_Lofoten,_Norway_-_Seascape_photography_(49568951078).jpg" target="_blank" rel="noopener">Hamnøy, Lofoten</a> by Giuseppe Milo (<a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>) and <a href="https://commons.wikimedia.org/wiki/File:Lofoten,_Norway_(Unsplash_dVV1h3odR9s).jpg" target="_blank" rel="noopener">northern lights over Lofoten</a> by Johannes Groll (<a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>).</p></div></footer>
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+{
+const FIELDS=['Finance & accounting','HR & recruitment','Legal & compliance','Sales & marketing','IT & software','Engineering','Project & management','Administration'];
+const SECT=['Banking & insurance','Consulting & professional services','Software & tech','Energy, oil & gas','Offshore wind & renewables','Engineering & construction','Industry & manufacturing','Maritime','Public sector','Health & life sciences','Retail & consumer goods','Media & communication'];
+const MODES=['Hybrid','On-site','Remote'],LVLS=['Graduate','Mid-level','Senior','Manager'],TYPES=['Full-time','Part-time','Fixed-term'],SIZE=['1–10 people','11–50 people','51–200 people','201–1000 people','More than 1000 people'];
+const STAT=['Viewed','Interview','Offer','Not selected'];
+const $=(s,r=document)=>r.querySelector(s);
+const str=x=>x==null||typeof x==='object'?'':String(x),nr=x=>typeof x!=='object'&&Number.isFinite(+x)?+x:0;
+const E=x=>str(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const S=(x,n=200)=>str(x).trim().slice(0,n);
+const has=(o,k)=>!!o&&Object.prototype.hasOwnProperty.call(o,k);
+const ent=o=>o&&typeof o==='object'?Object.entries(o).filter(([,v])=>v&&typeof v==='object'):[];
+const copy=x=>JSON.parse(JSON.stringify(x??{}));
+const P={search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',save:'<path d="M6 4h12v16l-6-4.5L6 20z"/>',send:'<path d="M5 4h14v16H5zM9 9h6M9 13h6"/>',co:'<path d="M4 20V8h16v12zM9 8V5h6v3M4 13h16"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/>',desk:'<path d="m5 12 4.5 4.5L19 7"/>',back:'<path d="m14 6-6 6 6 6"/>',f0:'<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',f1:'<circle cx="9" cy="8" r="3.5"/><path d="M3 20c.6-4 3-6 6-6s5.400 2 6 6M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c1.700 1 2.700 2.800 3 5.500"/>',f2:'<path d="M12 4v16M7 20h10M5 7h14M5 7l-2.500 6h5zM19 7l-2.500 6h5z"/>',f3:'<path d="M4 10v4h3l8 4V6l-8 4zM18.500 9.500a4 4 0 0 1 0 5"/>',f4:'<path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.500 5l-3 14"/>',f5:'<path d="M12 3 4 20M12 3l8 17M7 14h10"/><circle cx="12" cy="3.500" r="1"/>',f6:'<path d="M4 6h9M4 12h13M4 18h7"/><path d="M17 4v4M20 10v4M15 16v4"/>',f7:'<path d="M5 5h14v15H5zM5 10h14M9 3v4M15 3v4"/>',live:'<circle cx="12" cy="12" r="3"/><path d="M6.500 6.500a8 8 0 0 0 0 11M17.500 6.500a8 8 0 0 1 0 11"/>',cal:'<path d="M5 5h14v15H5zM5 10h14M9 3v4M15 3v4"/>'};
+const I=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
+const num=n=>String(Math.round(nr(n))).replace(/\B(?=(\d{3})+$)/g,' ');
+const pay=j=>`kr ${num(j.lo)} – ${num(j.hi)}`;
+const dt=ms=>new Date(nr(ms)).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+const ago=ms=>{const d=Math.floor((Date.now()-nr(ms))/864e5);return d<1?'Today':d<2?'Yesterday':d<30?d+' days ago':dt(ms)};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const uday=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');return m?dt(new Date(+m[1],m[2]-1,+m[3]).getTime()):''};
+const ini=s=>E((str(s)||'?').replace(/[^\p{L}\p{N}\s]/gu,' ').trim().split(/\s+/).slice(0,2).map(x=>[...x][0]).join('').toUpperCase());
+const TONE=[['#e3ecfb','#1d4486'],['#e2f1ea','#1c5b43'],['#f7e9df','#8a4316'],['#ebe8f7','#4b3b8f'],['#e0f0f3','#14566a'],['#e6ebf1','#33475f']];
+const tone6=c=>{let h=0;for(const x of str(c))h=(h*31+x.codePointAt(0))%9973;const t=TONE[h%6];return`--lb:${t[0]};--lf:${t[1]}`};
+const logo=c=>`<span class="lg" style="${tone6(c)}" aria-hidden="true">${ini(c)}</span>`;
+const fi=n=>`<span class="fi" aria-hidden="true">${I(n)}</span>`;
+const RIDGE='<svg viewBox="0 0 600 56" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 56V40l70-16 60 14 90-30 50 22 60-12 80 24 70-34 60 26 60-10v32z"/></svg>';
+const opt=(a,v,first)=>(first?`<option value="">${first}</option>`:'')+a.map(x=>`<option${x===v?' selected':''}>${E(x)}</option>`).join('');
+const key=(u,j)=>u+'~'+j, split=k=>{const i=k.lastIndexOf('~');return[k.slice(0,i),k.slice(i+1)]};
+const place=j=>j.city===j.mode?E(j.mode):E(j.city)+' ('+E(str(j.mode).toLowerCase())+')';
+
+let db=null,me=null,admin=false,note='',starting=true,next='';
+const D={jobs:{},priv:{},apps:{},upd:{},post:{},inbox:{},move:{},A:{},PO:{},M:{},R:{},log:{}};
+const ready={};
+const F={q:'',f:'',city:'',sec:'',mode:'',lvl:'',min:'',sort:'new'};
+let sel='',who='',stage='';
+
+
+/* ---------- connection to the Northlane server ---------- */
+const API='https://xrstsspzhcfptkxgbxgo.supabase.co',KEY='sb_publishable_Cc3rJAiDxasclUUWDEYfmg__NrK954X',SK='nl_session';
+let ses=null;try{ses=JSON.parse(localStorage.getItem(SK)||'null')}catch{}
+const stored=()=>{try{return JSON.parse(localStorage.getItem(SK)||'null')}catch{return ses}};
+const keep=s=>{ses=s;try{s?localStorage.setItem(SK,JSON.stringify(s)):localStorage.removeItem(SK)}catch{}};
+const fromAuth=d=>({at:d.access_token,rt:d.refresh_token,exp:Date.now()+d.expires_in*1000,id:d.user.id,email:d.user.email});
+async function call(path,o={}){let r;try{r=await fetch(API+path,{...o,headers:{apikey:KEY,'Content-Type':'application/json',...(o.headers||{})}})}catch{throw{code:'unavailable'}}
+ const t=await r.text();let b=null;try{b=t?JSON.parse(t):null}catch{}
+ if(!r.ok)throw{code:r.status===401||r.status===403?'denied':r.status===429?'busy':r.status>=500?'unavailable':'bad',status:r.status,body:b};return b}
+addEventListener('storage',e=>{if(e.key!==SK&&e.key!==null)return;const s=stored();if(s?.id!==ses?.id)location.reload();else ses=s});
+let renewing=null;
+async function token(){
+ if(!ses)return KEY;
+ if(ses.exp-Date.now()>60000)return ses.at;
+ const turn=async()=>{const s=stored();if(s?.id!==ses.id){ses=s;location.reload();throw{code:'off'}}if(s.exp-Date.now()>60000){ses=s;return}ses=s;
+  try{keep(fromAuth(await call('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:JSON.stringify({refresh_token:ses.rt})})))}
+  catch(e){if(e.code==='unavailable'||e.code==='busy')throw e;keep(null);location.reload();throw{code:'off'}}};
+ renewing??=(navigator.locks?navigator.locks.request('nl_renew',turn):turn()).finally(()=>renewing=null);
+ await renewing;return ses?ses.at:KEY}
+const rest=async(p,o={})=>{const t=await token();return call(p,{...o,headers:{...(t===KEY?{}:{Authorization:'Bearer '+t}),...(o.headers||{})}})};
+const rpc=(n,b={})=>rest('/rest/v1/rpc/'+n,{method:'POST',body:JSON.stringify(b)});
+const auth={
+ async signIn(email,password){keep(fromAuth(await call('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email,password})})))},
+ async join(code,email,password){await call('/functions/v1/join',{method:'POST',body:JSON.stringify({code,email,password})});try{await this.signIn(email,password)}catch{throw{code:'say',say:'Your account is ready. Go to Sign in and use your email and password.'}}},
+ async signOut(){const id=ses?.id;try{await rest('/auth/v1/logout?scope=local',{method:'POST'})}catch{}if(!stored()||stored().id===id)keep(null);else ses=null}};
+const store=(()=>{let seen=null,turn=0;const subs=new Set(),enc=encodeURIComponent;
+ async function all(){const o=[];for(let i=0;;i+=1000){const p=await rest(`/rest/v1/docs?select=path,data&order=path&limit=1000&offset=${i}`);o.push(...p);if(p.length<1000)return Object.fromEntries(o.map(x=>[x.path,x.data]))}}
+ async function pull(){const n=++turn;try{const m=await all();if(n!==turn)return;const a=JSON.stringify(m);if(a!==pull.last){pull.last=a;seen=m;subs.forEach(f=>f.ok())}}catch(e){if(!seen)subs.forEach(f=>f.no(e))}}
+ const snap=p=>{const h=!!seen&&has(seen,p);return{id:p.split('/').pop(),exists:h,data:()=>h?seen[p]:undefined}};
+ const on=(g,cb,er)=>{const f={ok:()=>cb(g()),no:e=>er?.(e)};subs.add(f);if(seen)f.ok()};
+ const put=(p,d)=>{turn++;if(seen){seen={...seen};if(d)seen[p]=d;else delete seen[p];subs.forEach(f=>f.ok())}pull.last='';return pull()};
+ setInterval(()=>{if(!document.hidden)pull()},20000);addEventListener('focus',pull);addEventListener('online',pull);
+ return{pull,
+  doc:p=>({onSnapshot:(cb,er)=>on(()=>snap(p),cb,er),
+   async get(){const r=await rest('/rest/v1/docs?select=data&path=eq.'+enc(p));return{id:p.split('/').pop(),exists:!!r.length,data:()=>r[0]?.data}},
+   async set(d){await rest('/rest/v1/docs?on_conflict=path',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({path:p,data:d})});put(p,copy(d))},
+   async delete(){await rest('/rest/v1/docs?path=eq.'+enc(p),{method:'DELETE',headers:{Prefer:'return=minimal'}});put(p,null)}}),
+  collection:c=>({onSnapshot:(cb,er)=>on(()=>({docs:Object.keys(seen).filter(k=>k.startsWith(c+'/')&&k.split('/').length===c.split('/').length+1).map(snap)}),cb,er)})}})();
+
+/* #page or #page-id */
+const route=()=>{const h=location.hash.slice(1);
+ for(const[p,v]of[['job-','jobs'],['apply-','apply'],['post-','post'],['people-','people']])if(h.startsWith(p))return{v,id:h.slice(p.length),h};
+ const m={'join-seeker':'seeker','edit-profile':'seeker','join-employer':'company','edit-company':'company',profile:'account'};
+ return{v:m[h]||(['jobs','saved','applications','employers','account','join','how','post','desk','login','signup'].includes(h)?h:'jobs'),id:'',h}};
+const go=h=>{if(location.hash==='#'+h)draw();else location.hash=h};
+const seeker=()=>D.priv.p,company=()=>D.post.co;
+const isOpen=j=>!!j&&(!j.until||j.until>=today());
+const live=()=>Object.values(D.jobs).filter(isOpen);
+const saved=()=>Array.isArray(D.priv.saved)?D.priv.saved:[];
+const myApps=()=>ent(D.apps.items).filter(([,a])=>a.st!=='withdrawn');
+const applied=id=>has(D.apps.items,id)&&D.apps.items[id].st!=='withdrawn';
+
+function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,4200)}
+const Q={};
+const edit=(path,fn)=>{const go=()=>navigator.locks?navigator.locks.request('nl_'+path,()=>edit1(path,fn)):edit1(path,fn);return Q[path]=(Q[path]||Promise.resolve()).catch(()=>{}).then(go)};
+async function edit1(path,fn){
+ if(!db||!me)throw{code:'off'};
+ let s=await db.doc(path).get();
+ if(s.metadata?.fromCache){await new Promise(r=>setTimeout(r,900));s=await db.doc(path).get();if(s.metadata?.fromCache)throw{code:'unavailable'}}
+ const d=s.exists?copy(s.data()):{};await db.doc(path).set(fn(d)||d)}
+const why=e=>e?.code==='off'?'Sign in to do this.':e?.code==='denied'?'You are not allowed to save this. Sign in again and try once more.':e?.code==='bad'?'This could not be saved. Try with shorter text.':'Could not save. Check your connection and try again.';
+async function run(b,fn,ok){b.disabled=true;try{await fn();if(ok)toast(ok)}catch(e){if(e?.say)toast(e.say);else{if(!e?.code)console.error(e);toast(why(e))}}finally{b.disabled=false}}
+
+/* ---------- cleaned copies of what people write ---------- */
+const rows=(a,f,n)=>Array.isArray(a)?a.slice(0,n).map(x=>Object.fromEntries(f.map(([k,l])=>[k,S(x?.[k],l)]))).filter(x=>Object.values(x).some(Boolean)):[];
+const prof=a=>({name:S(a.name,120),email:S(a.email,160),phone:S(a.phone,40),city:S(a.city,80),head:S(a.head,160),about:S(a.about,2500),skills:S(a.skills,600),langs:S(a.langs,200),link:S(a.link,300),exp:S(a.exp,6000),work:rows(a.work,[['role',120],['co',120],['from',20],['to',20],['what',1200]],8),edu:rows(a.edu,[['deg',160],['school',160],['year',20]],5)});
+const cut=a=>({...prof(a),cover:S(a.cover,3000),ans:rows(a.ans,[['q',300],['a',1500]],3),at:nr(a.at)});
+const jobOf=p=>({t:S(p.t,120),c:S(p.c,120),city:S(p.city,60),f:S(p.f,60),sec:S(p.sec,60),mode:S(p.mode,20),lvl:S(p.lvl,20),type:S(p.type,20),until:S(p.until,10),lo:nr(p.lo),hi:nr(p.hi),desc:S(p.desc,5000),must:S(p.must,2000),qs:S(p.qs,900),cab:S(p.cab,1500),web:S(p.web,200)});
+const lines=s=>str(s).split('\n').map(x=>x.trim()).filter(Boolean);
+
+/* ---------- owner: what is waiting to be passed on ---------- */
+const okId=id=>/^[A-Za-z0-9]{1,40}$/.test(id),fin=Number.isFinite;
+let delivering=false;
+function waiting(){
+ const t=[],s=D.log.s||{};if(!admin||!['A','PO','M','log','jobs'].every(k=>ready[k]))return t;
+ for(const[u,doc]of Object.entries(D.A))for(const[id,a]of ent(doc.items)){
+  const j=D.jobs[id];if(!okId(id)||!j||j.sample||a.sample||!j.emp||a.emp!==j.emp||!fin(a.at))continue;
+  if(a.st!=='withdrawn'&&s[key(u,id)]?.at!==a.at)t.push({k:'send',u,id,a,emp:j.emp})}
+ for(const[k,v]of ent(s)){const[u,id]=split(k),a=D.A[u]?.items?.[id];
+  if(!a||a.st==='withdrawn')t.push({k:'pull',key:k,emp:v.e})}
+ for(const[emp,doc]of Object.entries(D.M))for(const[k,m]of ent(doc.m)){
+  const v=s[k],[u,id]=split(k),a=D.A[u]?.items?.[id];
+  if(v&&v.e===emp&&a&&a.st!=='withdrawn'&&a.at===v.at&&m.a===a.at&&fin(m.at)&&v.m!==m.at&&STAT.includes(m.s))t.push({k:'stat',key:k,u,id,m,emp})}
+ for(const[u,doc]of Object.entries(D.PO))for(const[id,p]of ent(doc.items))if(p.st==='closed'&&D.jobs[id]?.emp===u)t.push({k:'close',id});
+ return t}
+function review(){const o=[];if(!admin)return o;for(const[u,doc]of Object.entries(D.PO))for(const[id,p]of ent(doc.items))
+ if(p.st==='review'&&okId(id)&&fin(p.ver)&&!(D.jobs[id]?.emp===u&&D.jobs[id].ver===p.ver)&&D.log.v?.[key(u,id)]!==p.ver)o.push({u,id,p,co:doc.co||{}});return o.sort((a,b)=>a.p.ver-b.p.ver)}
+// one log document for each application: desk/s~person~job, and for each refused job: desk/v~employer~job
+async function deliver(list){
+ let bad=0;
+ const still=async(u,id,at)=>{const s=await db.doc('apps/'+u).get(),a=s.exists?s.data().items?.[id]:null;return!!a&&a.st!=='withdrawn'&&a.at===at};
+ for(const x of list)try{
+  if(x.k==='send'){if(!await still(x.u,x.id,x.a.at))continue;
+   const k=key(x.u,x.id),box=db.doc(`inbox/${x.emp}/items/${k}`);await box.set({...cut(x.a),job:x.id});
+   try{await db.doc('desk/s~'+k).set({e:x.emp,at:x.a.at})}catch(e){await box.delete().catch(()=>{});throw e}}
+  if(x.k==='pull'){await db.doc(`inbox/${x.emp}/items/${x.key}`).delete();if(has(D.M[x.emp]?.m,x.key))await edit('moves/'+x.emp,d=>{if(d.m)delete d.m[x.key]});await db.doc('desk/s~'+x.key).delete()}
+  if(x.k==='stat'){if(!await still(x.u,x.id,x.m.a))continue;await edit('updates/'+x.u,d=>{(d.apps??={})[x.id]={s:x.m.s,note:S(x.m.note,1200),at:x.m.at,a:x.m.a}});await db.doc('desk/s~'+x.key).set({e:x.emp,at:x.m.a,m:x.m.at})}
+  if(x.k==='close')await db.doc('jobs/'+x.id).delete()
+ }catch(e){bad++;console.error('not passed on',x.k,e?.code||e)}
+ if(bad)throw{say:`${bad} of ${list.length} could not be passed on. Try again.`}}
+
+/* ---------- shared pieces ---------- */
+const head=(t,s,b='')=>`<div class="ph"><div><h1>${t}</h1>${s?`<p class="sub">${s}</p>`:''}</div>${b}</div>`;
+const none=(t,p,b='',i='')=>`<div class="card empty">${i?fi(i):''}<h2>${t}</h2><p>${p}</p>${b}</div>`;
+const job=(j,mark)=>`<div class="jw"><button class="job" data-a="open" data-id="${E(j.id)}"${mark&&j.id===sel?' aria-current="true"':''}>${logo(j.c)}<span><h3>${E(j.t)}</h3><span class="co">${E(j.c)}${j.sample?', example job':''}</span><span class="pay">${pay(j)}</span><span class="meta"><span>${place(j)}</span><span>${E(j.lvl)}</span><span>${ago(j.at)}</span></span>${applied(j.id)?'<span class="tag ok" style="margin-top:8px">Applied</span>':isOpen(j)?'':'<span class="tag" style="margin-top:8px">Closed</span>'}</span></button><button class="sv" data-a="save" data-id="${E(j.id)}" aria-pressed="${saved().includes(j.id)}" aria-label="Save ${E(j.t)}">${I('save')}</button></div>`;
+function jobText(j,h='h2',mid=''){const m=lines(j.must);
+ return`<div class="jd"><div class="dt">${logo(j.c)}<div><${h}>${E(j.t)}</${h}><p>${E(j.c)}${j.sample?', example job':''}</p></div></div>${mid}
+ <dl class="facts"><div><dt>Salary a year</dt><dd class="nw">${pay(j)}</dd></div><div><dt>Place</dt><dd>${place(j)}</dd></div><div><dt>Level</dt><dd>${E(j.lvl)}</dd></div><div><dt>Contract</dt><dd>${E(j.type)}</dd></div><div><dt>Field</dt><dd>${E(j.f)}</dd></div><div><dt>${j.until?'Apply before':'Sector'}</dt><dd>${E(j.until?uday(j.until):j.sec)}</dd></div></dl>
+ <h3>About the job</h3><div class="txt">${E(j.desc)}</div>${m.length?`<h3>What you bring</h3><ul>${m.map(x=>`<li>${E(x)}</li>`).join('')}</ul>`:''}${j.cab?`<h3>About ${E(j.c)}</h3><div class="txt">${E(j.cab)}</div>`:''}${/^https:\/\//.test(j.web||'')?`<p style="margin-top:8px;overflow-wrap:anywhere"><a href="${E(j.web)}" target="_blank" rel="noopener noreferrer">${E(j.web)}</a></p>`:''}</div>`}
+const cv=a=>`<div class="cv"><h2>${E(a.name)}</h2><p class="hd">${E(a.head)}</p><p class="ct">${[a.email,a.phone,a.city].filter(Boolean).map(E).join(' · ')}${/^https:\/\//.test(a.link||'')?`<br><a href="${E(a.link)}" target="_blank" rel="noopener noreferrer">${E(a.link)}</a>`:''}</p>
+ ${a.about?`<h3>About me</h3><p>${E(a.about)}</p>`:''}
+ ${a.work?.length||a.exp?`<h3>Experience</h3>${(a.work||[]).map(x=>`<div class="en"><span>${E([x.from,x.to].filter(Boolean).join(' – '))}</span><div><b>${E(x.role)}</b>${x.co?`<p>${E(x.co)}</p>`:''}${x.what?`<p style="margin-top:4px">${E(x.what)}</p>`:''}</div></div>`).join('')}${a.exp?`<p>${E(a.exp)}</p>`:''}`:''}
+ ${a.edu?.length?`<h3>Education</h3>${a.edu.map(x=>`<div class="en"><span>${E(x.year)}</span><div><b>${E(x.deg)}</b>${x.school?`<p>${E(x.school)}</p>`:''}</div></div>`).join('')}`:''}
+ ${a.skills?`<h3>Skills</h3><p>${E(a.skills)}</p>`:''}${a.langs?`<h3>Languages</h3><p>${E(a.langs)}</p>`:''}</div>`;
+const letter=a=>(a.cover?`<h3>Message</h3><p>${E(a.cover)}</p>`:'')+(a.ans||[]).map(x=>`<h3>${E(x.q)}</h3><p>${E(x.a)}</p>`).join('');
+
+/* ---------- views ---------- */
+function nav(){
+ const r=route(),w=waiting().length+review().length+Object.keys(D.R).length,s=seeker(),c=company();
+ const on={apply:'jobs',people:'employers',post:'employers',company:c?'account':'join',seeker:s?'account':'join',join:'join'}[r.v]||r.v;
+ const fresh=Object.keys(D.inbox).filter(k=>!mv(k)).length;
+ const it=[['jobs',c&&!s?'All jobs':'Find jobs','Jobs','search'],['saved','Saved','Saved','save'],...(s?[['applications','My applications','Applied','send']]:[]),['employers',c?'My jobs':'For employers',c?'My jobs':'Employers','co',fresh],...(s&&c?[]:[['how','How it works','','',0,'d']]),['account','','Account','me',0,'m'],...(admin?[['desk','Desk','Desk','desk',w]]:[])];
+ $('#nav').innerHTML=it.map(([h,t,m,i,n,k])=>`<a href="#${h}" class="${k||''}"${on===h||h==='account'&&on==='join'?' aria-current="page"':''}>${i?I(i):''}${t?`<span class="d">${t}</span>`:''}${m?`<span class="m">${m}</span>`:''}${n?`<span class="n">${n}</span>`:''}</a>`).join('');
+ const known=!me||ready.priv&&ready.post;
+ $('#side').innerHTML=!known||starting?'':!me?(r.v==='login'?'':'<a class="btn" href="#login">Sign in</a>')+'<a class="btn p hm" href="#signup">Create account</a>':(c&&!['employers','post'].includes(r.v)?'<a class="btn" href="#post">Post a job</a>':'')+(s||c?`<a class="av" href="#account" aria-label="My account">${ini((s||{}).name||c?.person||c?.name)}</a>`:admin?'<a class="btn" href="#account">Account</a>':'<a class="btn p" href="#join">Get started</a>')}
+function found(){
+ const q=F.q.toLowerCase().split(/\s+/).filter(Boolean);
+ return live().filter(j=>{const t=[j.t,j.c,j.f,j.sec,j.city,j.k,j.must].join(' ').toLowerCase();
+  return q.every(w=>t.includes(w))&&(!F.f||j.f===F.f)&&(!F.city||j.city===F.city)&&(!F.sec||j.sec===F.sec)&&(!F.mode||j.mode===F.mode)&&(!F.lvl||j.lvl===F.lvl)&&(!F.min||+j.hi>=+F.min)})
+ .sort((a,b)=>F.sort==='pay'?b.hi-a.hi:(!!a.sample-!!b.sample)||b.at-a.at)}
+function detail(){
+ const j=D.jobs[sel];if(!j&&ready.jobs&&location.hash.startsWith('#job-'))return`<button class="btn back" data-a="back">${I('back')}All jobs</button><div class="empty"><h2>This job is no longer listed</h2><p>It may be filled, or the deadline has passed.</p><a class="btn p" href="#jobs">Find jobs</a></div>`;if(!j)return`<div class="empty"><h2>Choose a job</h2><p>The full description opens here.</p></div>`;
+ return`<button class="btn back" data-a="back">${I('back')}All jobs</button><div class="cov" style="${tone6(j.c)}">${RIDGE}</div><div class="in">`+jobText(j,'h2',`<div class="act main">${applied(j.id)?'<a class="btn p" href="#applications">See my application</a>':isOpen(j)?`<a class="btn p" href="#apply-${E(j.id)}">Apply for this job</a>`:'<span class="tag w1" style="align-self:center">The deadline has passed</span>'}<button class="btn" data-a="save" data-id="${E(j.id)}">${saved().includes(j.id)?'Saved':'Save job'}</button></div>`)+(j.sample?'':`<p style="margin:26px 0 0 -8px"><button class="btn t" data-a="report" data-id="${E(j.id)}">Report this job</button></p>`)+'</div>'}
+const cities=()=>[...new Set(live().map(j=>j.city))].filter(Boolean).sort();
+const vJobs=()=>`<section class="hero"><div class="w"><h1>Find office jobs with the salary shown</h1><p>White-collar work across Norway, from finance and law to IT and engineering.</p></div></section>
+ <div class="w"><div class="sb"><form class="find" id="find"><label>Job or skill<input id="q" value="${E(F.q)}" placeholder="Accountant" autocomplete="off"></label><label>Field<select id="f">${opt(FIELDS,F.f,'All fields')}</select></label><label>Place<select id="city">${opt(cities(),F.city,'All places')}</select></label><button class="btn p">${I('search')}Search</button></form></div>
+ <section id="browse"></section>
+ <div class="sec2" id="res"><h2 id="rt">Newest jobs</h2><span class="cnt" id="cnt" role="status"></span></div>
+ <div class="bar"><select id="sec" aria-label="Sector">${opt(SECT,F.sec,'All sectors')}</select><select id="mode" aria-label="Work style">${opt(MODES,F.mode,'Any work style')}</select><select id="lvl" aria-label="Level">${opt(LVLS,F.lvl,'Any level')}</select><select id="min" aria-label="Lowest salary"><option value="">Any salary</option>${[600,700,800,900,1000].map(n=>`<option value="${n}000"${F.min===n+'000'?' selected':''}>From kr ${num(n*1000)}</option>`).join('')}</select><select id="sort" aria-label="Sort"><option value="new">Newest first</option><option value="pay"${F.sort==='pay'?' selected':''}>Highest salary first</option></select><button class="btn t" data-a="clear" id="clr">Clear filters</button></div>
+ <div class="split"><div class="card list" id="list"></div><article class="card det" id="det" aria-label="Job description"></article></div></div>`;
+function fillJobs(){
+ const l=found();$('#cnt').innerHTML=ready.jobs?`<b>${l.length}</b> ${l.length===1?'job':'jobs'}`:'';
+ const on=Object.entries(F).some(([k,v])=>k!=='sort'&&v);$('#clr').hidden=!on;$('#rt').textContent=F.f||(on?'Search results':F.sort==='pay'?'Highest salary':'Newest jobs');
+ const C=live(),bw=$('#browse'),bh=on||!C.length?'':`<div class="sec2"><h2>Browse by field</h2></div><div class="fs">${FIELDS.map((f,i)=>{const n=C.filter(j=>j.f===f).length;return`<button data-a="field" data-f="${E(f)}">${fi('f'+i)}<span><b>${E(f)}</b><small>${n} ${n===1?'job':'jobs'}</small></span></button>`}).join('')}</div>`;if(bw.dataset.h!==bh){bw.dataset.h=bh;bw.innerHTML=bh}
+ const wide=innerWidth>860;if(wide&&(!sel||!l.some(j=>j.id===sel))&&!location.hash.startsWith('#job-'))sel=l[0]?.id||'';
+ $('#list').innerHTML=note||!ready.jobs?`<div class="empty"><h2>${note?'Jobs can’t be shown':'Loading jobs'}</h2><p>${E(note||'One moment.')}</p></div>`:l.length?l.map(j=>job(j,wide)).join(''):`<div class="empty"><h2>No jobs found</h2><p>${live().length?'Try fewer filters or another word.':'No jobs have been posted yet.'}</p>${live().length?'<button class="btn" data-a="clear">Clear filters</button>':'<a class="btn p" href="#post">Post a job</a>'}</div>`;
+ const d=$('#det'),o=location.hash.startsWith('#job-')&&(!!D.jobs[sel]||!!ready.jobs),top=d.scrollTop,same=d.dataset.id===sel;d.hidden=!l.length&&!o;d.innerHTML=detail();d.classList.toggle('open',o);d.dataset.id=sel;d.scrollTop=same?top:0;document.body.style.overflow=o&&!wide?'hidden':''}
+function vSaved(){if(!me)return vSign('login');const l=saved().map(i=>D.jobs[i]).filter(Boolean);return`<div class="w page">${head('Saved jobs','Only you can see this list.')}${l.length?`<div class="card list">${l.map(j=>job(j)).join('')}</div>`:none('No saved jobs','Press the bookmark on a job to keep it here.','<a class="btn p" href="#jobs">Find jobs</a>','save')}</div>`}
+function vApps(){if(!me)return vSign('login');
+ const l=myApps().sort((a,b)=>b[1].at-a[1].at);
+ return`<div class="w page">${head('My applications','Follow where each application stands.')}${l.length?`<div class="st">${l.map(([id,a])=>{const u=D.upd.apps?.[id],ok=u&&u.a===a.at,s=ok?u.s:'Applied',no=s==='Not selected',n=['Applied','Viewed','Interview','Offer'].indexOf(s);
+  return`<div class="card pad"><div class="row" style="padding:0;border:0">${logo(a.c)}<div class="g"><h3>${E(a.t)}</h3><p class="meta"><span>${E(a.c)}</span><span>Sent ${dt(a.at)}</span>${D.jobs[id]?'':'<span>Job closed</span>'}</p></div><button class="btn" data-a="withdraw" data-id="${E(id)}">Withdraw</button></div>
+  <ol class="steps">${no?'<li class="on">Applied</li><li class="on">Viewed</li><li class="no">Not selected</li>':['Applied','Viewed','Interview','Offer'].map((x,i)=>`<li${i<=n?' class="on"':''}>${x}</li>`).join('')}</ol>${a.sample?'<div class="msg">This was an example job, so no employer will answer.</div>':ok&&u.note?`<div class="msg">${E(u.note)}</div>`:''}</div>`}).join('')}</div>`:none('No applications yet','When you apply for a job, you can follow it here.','<a class="btn p" href="#jobs">Find jobs</a>','send')}</div>`}
+const FOR=[['seeker','I am looking for a job','Make a CV once and use it for every application.',['Apply in a few steps','Follow each application','Save jobs for later'],'Create job seeker account'],['employer','I want to hire','Make a company account and post white-collar jobs.',['Post jobs with the salary shown','Read applications and CVs','Answer each person in one place'],'Create employer account']];
+function vJoin(){if(!me)return vSign('signup');const s=seeker(),c=company();return`<section class="top"><div class="w" style="max-width:1028px"><h1>How will you use Northlane?</h1><p>Choose one to start. You can add the other side later.</p></div></section><div class="w lift" style="max-width:1028px"><div class="two">${FOR.map(([k,t,p,l,b],i)=>{const got=i?c:s;return`<a class="card pick" href="#${got?'account':'join-'+k}">${fi(i?'co':'me')}<h2>${t}</h2><p>${p}</p><ul>${l.map(x=>`<li>${I('desk')}${x}</li>`).join('')}</ul><span class="btn ${got?'':'p'}">${got?'You have this account':b}</span></a>`}).join('')}</div><p class="sub" style="margin-top:20px">Signed in as ${E(ses?.email)}. <button class="btn t" data-a="out" style="min-height:0">Sign out</button>${admin?'':' <button class="btn t r" data-a="gone" style="min-height:0">Delete my account</button>'}</p></div>`}
+function vHow(){const s=seeker(),c=company();
+ const L=(t,a,b)=>`<section class="card hs"><h2>${t}</h2><ol>${a.map(([x,y])=>`<li><b>${x}</b><span>${y}</span></li>`).join('')}</ol><div>${b}</div></section>`;
+ return`<section class="top"><div class="w"><h1>How it works</h1><p>One job portal with two sides. Both start with an account.</p></div></section><div class="w lift"><div class="two">
+ ${L('For job seekers',[['Create your account','Add your contact details, experience, education and skills. This becomes your CV.'],['Find a job','Search by job, place, sector, level or salary. Every job shows the pay.'],['Apply','Check your CV, write a short message, answer the employer’s questions and send.'],['Follow your application','See when it is viewed, and read the employer’s answer.']],s?'<a class="btn p" href="#jobs">Find jobs</a>':'<a class="btn p" href="#join-seeker">Create job seeker account</a>')}
+ ${L('For employers',[['Create a company account','Add the company, its organisation number and a contact person.'],['Post a job','Fill in the job, the salary and what you need. See a preview before you send it.'],['Northlane checks it','Every job is approved before people can see it.'],['Choose who to meet','Read each CV and answer with an interview, an offer or a no.']],c?'<a class="btn p" href="#post">Post a job</a>':'<a class="btn p" href="#join-employer">Create employer account</a>')}</div></div>`}
+function vAccount(){if(!me)return vSign('login');const s=seeker(),c=company();if(!s&&!c)return vJoin();
+ return`<div class="w page">${head('My account','')}<div class="wg"><div>${s?`<div class="card pad">${cv(s)}</div>`:none('No job seeker profile','Add one if you also want to apply for jobs.','<a class="btn p" href="#join-seeker">Create job seeker account</a>')}</div>
+ <div class="st">${s?'<div class="card pad st"><h3>Job seeker</h3><p class="sub" style="margin:0">Employers see your CV only when you apply.</p><a class="btn p" href="#edit-profile">Edit my CV</a></div>':''}<div class="card pad st"><h3>${c?E(c.name):'Hiring too?'}</h3><p class="sub" style="margin:0">${c?`Org. no. ${E(c.org)}<br>${E(c.person)}<br>${E(c.email)}`:'Add a company account to post jobs.'}</p><a class="btn" href="#${c?'edit-company':'join-employer'}">${c?'Edit company':'Create employer account'}</a></div>${s?'<button class="btn t r" data-a="wipe">Delete my CV and applications</button>':''}<div class="card pad st"><h3>Sign-in</h3><p class="sub" style="margin:0;overflow-wrap:anywhere">${E(ses?.email)}</p><button class="btn" data-a="out">Sign out</button>${admin?'':'<button class="btn t r" data-a="gone">Delete my account</button>'}</div></div></div></div>`}
+const up=id=>D.jobs[id]?.emp===me&&isOpen(D.jobs[id]);
+function pst(id,p){const j=D.jobs[id],v=D.upd.posts?.[id];if(p.st==='closed')return['Closed',''];if(j&&j.emp===me&&j.ver===p.ver)return j.until&&j.until<today()?['Expired','w1']:['Live','ok'];if(v&&v.ver===p.ver)return[up(id)?'Live, change not approved':'Not approved','b',v.why];return[j&&j.emp===me?'Change waiting for approval':'Waiting for approval','w1']}
+const forJob=id=>Object.entries(D.inbox).filter(([,x])=>x.job===id).sort((x,y)=>y[1].at-x[1].at);
+const mv=k=>{const m=D.move.m?.[k];return m&&m.a===D.inbox[k]?.at?m:null};
+const stg=k=>mv(k)?.s||'New', tone=s=>s==='Not selected'?'b':s==='Offer'?'ok':s==='New'||s==='Interview'?'i':'';
+function vEmp(){
+ const l=ent(D.post.items).sort((a,b)=>b[1].ver-a[1].ver),c=company();
+ if(!c&&!l.length)return`<section class="top ehero"><div class="w"><div><h1>Hire white-collar people</h1><p>Post a job with the salary shown, read each CV and answer every person in one place.</p><div class="act"><a class="btn p" href="#join-employer">Create employer account</a><a class="btn" href="#how">How it works</a></div></div>
+ <div class="demo" aria-label="Example of an applicant list"><div class="dh"><span>Financial controller</span><small>Example</small></div>${[['Mia Solberg','Controller, 6 years','Interview','i'],['Jonas Berg','Senior accountant','New','i'],['Amal Hassan','Finance manager','Offer','ok'],['Erik Lund','Business analyst','Viewed','']].map(([n,t,x,c])=>`<div class="pl"><span class="av" aria-hidden="true">${ini(n)}</span><span><b>${n}</b><small>${t}</small></span><span class="tag ${c}">${x}</span></div>`).join('')}</div></div></section>
+ <div class="w page"><h2 style="font-size:26px;margin-bottom:26px">How to post a job</h2><ol class="how4">${[['Create a company account','You need your 9-digit organisation number.'],['Fill in the job','Title, place, salary, description and questions for applicants.'],['Northlane checks it','You can see the status under My jobs.'],['Choose who to meet','Open each CV and answer with an interview, an offer or a no.']].map(([x,y])=>`<li><b>${x}</b><span>${y}</span></li>`).join('')}</ol></div>`;
+ const K=Object.keys(D.inbox),N=s=>K.filter(k=>stg(k)===s).length;
+ return`<div class="w page">${head('My jobs',c?E(c.name):'','<a class="btn p" href="#post">Post a job</a>')}
+ <div class="card nums">${[['live',l.filter(([i,p])=>p.st!=='closed'&&up(i)).length,'Live jobs'],['me',N('New'),'New applicants'],['cal',N('Interview'),'Interviews']].map(([i,n,t])=>`<div>${fi(i)}<p><b>${n}</b><span>${t}</span></p></div>`).join('')}</div>
+ ${l.length?`<div class="card">${l.map(([id,p])=>{const s=pst(id,p),a=forJob(id);return`<div class="row"><div class="g"><h3>${E(p.t)}</h3><p class="meta"><span>${E(p.city)}</span><span>${pay(p)}</span>${p.until?`<span>Until ${E(uday(p.until))}</span>`:''}</p>${s[2]?`<div class="msg">${E(s[2])}</div>`:''}</div><span class="tag ${s[1]}">${s[0]}</span><a class="btn" href="#people-${E(id)}">${a.length} ${a.length===1?'applicant':'applicants'}</a><a class="btn t" href="#post-${E(id)}">${p.st==='closed'?'Post again':'Edit'}</a>${p.st==='closed'?'':`<button class="btn t r" data-a="close" data-id="${E(id)}">Close</button>`}</div>`}).join('')}</div>`:none('No jobs yet','Post your first job. It takes about five minutes.','<a class="btn p" href="#post">Post a job</a>','co')}</div>`}
+function vPeople(id){if(!me&&!starting)return vSign('login');const p=D.post.items?.[id];if(!p)return`<div class="w page">${none(ready.post?'Job not found':'Loading','','<a class="btn" href="#employers">My jobs</a>')}</div>`;
+ const all=forJob(id),l=all.filter(([k])=>!stage||stg(k)===stage),a=D.inbox[who]?.job===id?D.inbox[who]:null,m=a&&mv(who);
+ return`<div class="w page ppl${a?' on':''}">${head(E(p.t),`${all.length} ${all.length===1?'applicant':'applicants'}`,'<a class="btn" href="#employers">All my jobs</a>')}
+ ${all.length?`<div class="chips">${['','New',...STAT].map(s=>{const n=s?all.filter(([k])=>stg(k)===s).length:all.length;return`<button data-a="stage" data-s="${s}" aria-pressed="${stage===s}">${s||'All'} ${n}</button>`}).join('')}</div>
+ <div class="split"><div class="card list">${l.map(([k,x])=>`<button class="pl" data-a="person" data-k="${E(k)}"${k===who?' aria-current="true"':''}><span class="av" aria-hidden="true">${ini(x.name)}</span><span><b>${E(x.name)}</b><small>${E(x.head)}</small></span><span class="tag ${tone(stg(k))}">${E(stg(k))}</span></button>`).join('')||'<div class="empty"><p>Nobody in this group.</p></div>'}</div>
+ <article class="card det">${a?`<button class="btn back" data-a="person" data-k="">${I('back')}All applicants</button><div class="act" style="margin:0 0 20px">${['Interview','Offer','Not selected'].map(s=>`<button class="btn${s==='Interview'&&stg(who)!=='Interview'?' p':''}" data-a="move" data-s="${s}">${s==='Interview'?'Invite to interview':s==='Offer'?'Make an offer':'Not selected'}</button>`).join('')}</div>${m?.note?`<div class="msg" style="margin:0 0 20px">Your answer: ${E(m.note)}</div>`:''}${cv(a)}<div class="cv">${letter(a)}</div><p style="margin:26px 0 0 -8px"><button class="btn t r" data-a="trash">Delete this application</button></p>`:'<div class="empty"><h2>Choose a person</h2><p>Their CV and message open here.</p></div>'}</article></div>`:none('No applicants yet','New applications show here after Northlane passes them on.','','me')}</div>`}
+function vDesk(){
+ if(!admin)return`<div class="w page">${none('Owner only','This page is for the person who runs Northlane Jobs.','<a class="btn" href="#jobs">Go to jobs</a>')}</div>`;
+ const w=waiting(),r=review(),c=k=>w.filter(x=>x.k===k).length,J=Object.values(D.jobs),ex=J.filter(j=>j.sample),L=J.filter(j=>!j.sample).sort((a,b)=>b.at-a.at),R=Object.entries(D.R).flatMap(([u,d])=>ent(d.items).map(([id,x])=>({u,id,x}))),C=Object.entries(D.PO).filter(([,d])=>d.co);
+ const parts=[[c('send'),'new application','new applications'],[c('stat'),'answer from an employer','answers from employers'],[c('pull'),'withdrawn application','withdrawn applications'],[c('close'),'job to close','jobs to close']].filter(x=>x[0]).map(x=>x[0]+' '+(x[0]===1?x[1]:x[2]));
+ return`<div class="w page">${head('Owner desk','Approve jobs and pass on applications and answers.')}
+ <div class="card"><div class="row"><div class="g"><h3>${w.length?'Waiting to be passed on':'Everything is passed on'}</h3><p class="sub">${w.length?E(parts.join(', '))+'.':'New applications and answers show here.'}</p></div><button class="btn p" data-a="deliver"${w.length&&!delivering?'':' disabled'}>${delivering?'Passing on':'Pass on now'}</button></div></div>
+ <div class="card" style="margin-top:16px"><div class="row"><div class="g"><h3>Invite people</h3><p class="sub">Only people with a code can make an account.</p></div><button class="btn" data-a="invite">Make a code</button></div></div>
+ <h2 class="sec">Jobs to approve</h2><div class="st">${r.map(({u,id,p,co})=>`<div class="card pad">${jobText(jobOf(p),'h3')}${p.qs?`<h3 class="sec" style="font-size:17px;margin:26px 0 8px">Questions for applicants</h3><div class="txt">${E(p.qs)}</div>`:''}<div class="msg">Org. no. ${E(p.org)}\nContact: ${E([co.person,p.contact,co.phone].map(str).filter(Boolean).join(', '))}</div><div class="act"><button class="btn p" data-a="approve" data-u="${E(u)}" data-id="${E(id)}">Approve</button><button class="btn r" data-a="reject" data-u="${E(u)}" data-id="${E(id)}">Do not approve</button></div></div>`).join('')||'<div class="card pad sub" style="margin:0;max-width:none">No jobs are waiting.</div>'}</div>
+ ${R.length?`<h2 class="sec">Reports</h2><div class="card">${R.map(({u,id,x})=>`<div class="row"><div class="g"><h3>${E(D.jobs[id]?.t||'Job no longer listed')}</h3><p class="sub">${E(x.why)}</p></div>${D.jobs[id]?`<button class="btn r" data-a="remove" data-id="${E(id)}">Remove job</button>`:''}<button class="btn" data-a="done" data-u="${E(u)}" data-id="${E(id)}">Done</button></div>`).join('')}</div>`:''}
+ <h2 class="sec">Live jobs</h2><div class="card">${L.map(j=>`<div class="row"><div class="g"><h3>${E(j.t)}</h3><p class="meta"><span>${E(j.c)}</span><span>${place(j)}</span></p></div><button class="btn r" data-a="remove" data-id="${E(j.id)}">Remove</button></div>`).join('')}${ex.length?`<div class="row"><div class="g"><h3>${ex.length} example jobs</h3><p class="sub">Made-up companies. Remove them before real people use the portal.</p></div><button class="btn r" data-a="noex">Remove examples</button></div>`:''}${L.length||ex.length?'':'<div class="row sub">No jobs are live.</div>'}</div>
+ ${C.length?`<h2 class="sec">Companies</h2><div class="card">${C.map(([,d])=>`<div class="row">${logo(d.co.name)}<div class="g"><h3>${E(d.co.name)}</h3><p class="meta"><span>Org. no. ${E(d.co.org)}</span><span>${E(d.co.person)}</span><span>${E(d.co.email)}</span><span>${E(d.co.phone)}</span></p></div><span class="sub" style="margin:0">${ent(d.items).length} ${ent(d.items).length===1?'job':'jobs'}</span></div>`).join('')}</div>`:''}</div>`}
+
+/* ---------- step-by-step pages ---------- */
+const lab=(l,x,n)=>l+(/required/.test(x)||n.includes('.')?'':' <i>(optional)</i>');
+const inp=(n,l,v='',x='',s='')=>`<label class="fld">${lab(l,x,n)}<input name="${n}" value="${E(v)}" ${x}><span class="fe"></span>${s?`<small>${s}</small>`:''}</label>`;
+const ta=(n,l,v='',r=4,x='',s='')=>`<label class="fld">${lab(l,x,n)}<textarea name="${n}" rows="${r}" ${x}>${E(v)}</textarea><span class="fe"></span>${s?`<small>${s}</small>`:''}</label>`;
+const pick=(n,l,a,v)=>`<label class="fld">${l}<select name="${n}" required>${opt(a,v,'Choose')}</select><span class="fe"></span></label>`;
+const chk=(n,t,v)=>`<div><label class="chk"><input type="checkbox" name="${n}" required${v?' checked':''}><span>${t}</span></label><span class="fe"></span></div>`;
+const jobRow=j=>`<div style="display:flex;gap:12px;align-items:center">${logo(j.c)}<div><h3>${E(j.t)}</h3><p>${E(j.c)}</p></div></div><p style="margin-top:14px;color:var(--ink);font-weight:500">${pay(j)}</p><p>${place(j)}, ${E(String(j.type).toLowerCase())}</p>`;
+const blank=p=>{const d=copy(p);if(!d.work?.length)d.work=[{}];if(!d.edu?.length)d.edu=[{}];return d};
+const WZ={
+ seeker:{need:['priv'],
+  init:()=>blank(seeker()),
+  title:()=>seeker()?'Edit my CV':'Create job seeker account',
+  aside:()=>'<h3>Who can see this?</h3><p style="margin-top:6px">Only you, until you apply. Then Northlane and that employer see your CV.</p>',
+  end:()=>seeker()?'Save my CV':'Create account',
+  steps:[
+   ['Contact',d=>`<h2 tabindex="-1">Contact details</h2><div class="fg">${inp('name','Full name',d.name,'required maxlength="120" autocomplete="name"')}${inp('email','Email',d.email,'type="email" required maxlength="160" autocomplete="email"')}${inp('phone','Phone',d.phone,'type="tel" required maxlength="40" autocomplete="tel"')}${inp('city','Where you live',d.city,'required maxlength="80"')}</div>${inp('head','Your job title',d.head,'required maxlength="160" placeholder="Accountant"','The first thing an employer reads.')}`],
+   ['Experience',d=>`<h2 tabindex="-1">Experience</h2>${d.work.map((x,i)=>`<div class="rw"><div class="fg">${inp(`work.${i}.role`,'Job title',x.role,'maxlength="120"')}${inp(`work.${i}.co`,'Company',x.co,'maxlength="120"')}${inp(`work.${i}.from`,'From',x.from,'maxlength="20" placeholder="Mar 2021"')}${inp(`work.${i}.to`,'To',x.to,'maxlength="20" placeholder="Now"')}</div>${ta(`work.${i}.what`,'What you did',x.what,3,'maxlength="1200"')}${d.work.length>1?`<div class="rm"><button type="button" class="btn t r" data-a="del" data-l="work" data-i="${i}">Remove</button></div>`:''}</div>`).join('')}${d.work.length<8?'<div><button type="button" class="btn" data-a="add" data-l="work">Add another job</button></div>':''}<h2>Education</h2>${d.edu.map((x,i)=>`<div class="rw"><div class="fg">${inp(`edu.${i}.deg`,'Degree or course',x.deg,'maxlength="160"')}${inp(`edu.${i}.school`,'School',x.school,'maxlength="160"')}${inp(`edu.${i}.year`,'Year finished',x.year,'maxlength="20" inputmode="numeric"')}</div>${d.edu.length>1?`<div class="rm"><button type="button" class="btn t r" data-a="del" data-l="edu" data-i="${i}">Remove</button></div>`:''}</div>`).join('')}${d.edu.length<5?'<div><button type="button" class="btn" data-a="add" data-l="edu">Add more education</button></div>':''}`,d=>{const p=prof(d);return p.work.length||p.edu.length||p.exp?'':'Add at least one job or one education.'}],
+   ['Skills',d=>`<h2 tabindex="-1">Skills and languages</h2>${inp('skills','Skills',d.skills,'required maxlength="600" placeholder="Excel, Visma, month-end"','Put a comma between each one.')}${inp('langs','Languages',d.langs,'required maxlength="200" placeholder="English, Norwegian"')}${ta('about','About you',d.about,4,'maxlength="2500"','Two or three sentences.')}${inp('link','LinkedIn or CV link',d.link,'type="url" pattern="https://.*" maxlength="300" placeholder="https://"')}`],
+   ['Check',d=>`<h2 tabindex="-1">This is your CV</h2><div class="rw" style="padding:24px">${cv(prof(d))}</div>`]],
+  async done(d){const first=!seeker();await edit(`data/users/${me}/profile`,x=>{x.p=prof(d)});return[next||(first?'jobs':'account'),first?'Your account is ready':'CV saved']}},
+ company:{need:['post'],
+  init:()=>{const c=company();if(c)return copy(c);const l=ent(D.post.items).sort((a,b)=>b[1].ver-a[1].ver)[0]?.[1]||{};return{name:l.c,org:l.org,email:l.contact}},
+  title:()=>company()?'Edit company':'Create employer account',
+  aside:()=>'<h3>What happens next</h3><ul><li>You can post your first job at once.</li><li>Northlane checks the company and the job before it goes live.</li><li>Only Northlane sees the organisation number and contact person.</li></ul>',
+  end:()=>company()?'Save company':'Create account',
+  steps:[
+   ['Company',d=>`<h2 tabindex="-1">About the company</h2>${inp('name','Company name',d.name,'required maxlength="120" autocomplete="organization"')}<div class="fg">${inp('org','Organisation number',d.org,'required pattern="\\d{3} ?\\d{3} ?\\d{3}" inputmode="numeric" data-p="Write 9 digits."','9 digits')}${inp('city','City',d.city,'required maxlength="60"')}${pick('sec','Sector',SECT,d.sec)}${pick('size','Company size',SIZE,d.size)}</div>${inp('web','Website',d.web,'type="url" pattern="https://.*" maxlength="200" placeholder="https://"')}${ta('about','About the company',d.about,4,'required maxlength="1500"','Shown on every job you post.')}`],
+   ['Contact',d=>`<h2 tabindex="-1">Contact person</h2><p class="sub">Northlane uses this if there is a question about a job.</p><div class="fg">${inp('person','Full name',d.person,'required maxlength="120" autocomplete="name"')}${inp('role','Job title',d.role,'maxlength="120"')}${inp('email','Work email',d.email,'type="email" required maxlength="160" autocomplete="email"')}${inp('phone','Phone',d.phone,'type="tel" required maxlength="40" autocomplete="tel"')}</div>${chk('ok','I can post jobs for this company, and the jobs will be real white-collar jobs.',d.ok)}`]],
+  async done(d){const first=!company();await edit('posts/'+me,x=>{x.co={name:S(d.name,120),org:S(d.org,11),city:S(d.city,60),sec:S(d.sec,60),size:S(d.size,40),web:S(d.web,200),about:S(d.about,1500),person:S(d.person,120),role:S(d.role,120),email:S(d.email,160),phone:S(d.phone,40),ok:true}});return[next||(first?'post':'account'),first?'Company account is ready':'Company saved']}},
+ post:{need:['post'],gate:()=>company()?'':'join-employer',
+  init:id=>{const p=id&&D.post.items?.[id],c=company();return p?{...copy(p),lo:num(p.lo),hi:num(p.hi),until:p.st==='closed'||p.until<today()?'':p.until}:{sec:c.sec,city:c.city}},
+  title:id=>!id?'Post a job':D.post.items?.[id]?.st==='closed'?'Post this job again':'Edit job',
+  aside:()=>'<h3>Good to know</h3><ul><li>The salary is always shown to job seekers.</li><li>Only office and professional work. No shift, hourly, trade or production jobs.</li><li>Northlane checks every job before it goes live.</li></ul>',
+  end:()=>'Send for approval',
+  steps:[
+   ['The job',d=>`<h2 tabindex="-1">The job</h2>${inp('t','Job title',d.t,'required maxlength="120" placeholder="Financial controller"')}<div class="fg">${pick('f','Field',FIELDS,d.f)}${pick('sec','Sector',SECT,d.sec)}${pick('lvl','Level',LVLS,d.lvl)}${pick('type','Contract',TYPES,d.type)}${inp('city','City',d.city,'required maxlength="60"')}${pick('mode','Work style',MODES,d.mode)}</div>`],
+   ['Salary',d=>`<h2 tabindex="-1">Salary and deadline</h2><div class="fg">${inp('lo','Salary from',d.lo,'required inputmode="numeric" pattern="[0-9\\s]{6,9}" data-p="Write the yearly salary in numbers, like 650 000."','Kroner a year')}${inp('hi','Salary to',d.hi,'required inputmode="numeric" pattern="[0-9\\s]{6,9}" data-p="Write the yearly salary in numbers, like 750 000."','Kroner a year')}${inp('until','Apply before',d.until,`type="date" required min="${today()}"`)}</div>`,d=>kr(d.lo)<100000||kr(d.hi)<100000?'Write the salary for a whole year, like 650 000.':kr(d.hi)>=kr(d.lo)?'':'The second salary must be the same or higher than the first.'],
+   ['Description',d=>`<h2 tabindex="-1">Description</h2>${ta('desc','About the job',d.desc,7,'required maxlength="5000"','What will the person do, and who will they work with?')}${ta('must','What the person needs',d.must,4,'required maxlength="2000"','One thing on each line.')}${ta('qs','Questions for applicants',d.qs,3,'maxlength="900"','Up to 3 questions, one on each line.')}`,d=>S(d.desc,5000).length<60?'Write a little more about the job.':lines(d.qs).length>3?'You can ask up to 3 questions.':''],
+   ['Preview',d=>`<h2 tabindex="-1">This is how people will see it</h2><div class="rw" style="padding:24px">${jobText({...jobOf({...d,lo:kr(d.lo),hi:kr(d.hi)}),...coOf()})}</div>${chk('wc','This is office or professional work, not shift, hourly, trade or production work.',d.wc)}`]],
+  async done(d,id){const old=id&&D.post.items?.[id],n=old&&old.st!=='closed'?id:(d.newId??='j'+Date.now().toString(36)+Math.random().toString(36).slice(2,8)),c=company();
+   await edit('posts/'+me,x=>{(x.items??={})[n]={...jobOf({...d,lo:kr(d.lo),hi:kr(d.hi)}),...coOf(),qs:lines(d.qs).join('\n'),org:c.org,contact:c.email,st:'review',ver:Date.now()}});return['employers','Sent. Northlane checks it before it goes live.']}},
+ apply:{need:['priv','apps','jobs'],gate:id=>!isOpen(D.jobs[id])||applied(id)?'!':seeker()?'':'join-seeker',
+  init:()=>({}),title:id=>'Apply for '+E(D.jobs[id].t),
+  aside:id=>jobRow(D.jobs[id])+(D.jobs[id].sample?'<p style="margin-top:12px">This is an example job, so no employer will read your application.</p>':''),
+  end:()=>'Send application',
+  steps:[
+   ['CV',()=>`<h2 tabindex="-1">Check your CV</h2><div class="rw" style="padding:24px">${cv(seeker())}</div><div><a class="btn" href="#edit-profile" data-a="ret">Change my CV</a></div>`],
+   ['Message',(d,id)=>{const q=lines(D.jobs[id].qs).slice(0,3);return`<h2 tabindex="-1">Message to the employer</h2>${ta('cover','Why this job?',d.cover,6,'required maxlength="3000"','A few sentences are enough.')}${q.map((x,i)=>ta('a'+i,E(x),d['a'+i],3,'required maxlength="1500"')).join('')}`}],
+   ['Send',(d,id)=>`<h2 tabindex="-1">Check and send</h2><div class="rw" style="padding:24px">${cv(seeker())}<div class="cv">${letter({cover:d.cover,ans:ansOf(d,id)})}</div></div>${chk('ok',`Northlane may read this application and pass it to ${E(D.jobs[id].c)}.`,d.ok)}`]],
+  async done(d,id){const j=D.jobs[id];if(!j||j.until&&j.until<today())throw{say:'This job is closed.'};
+   await edit('apps/'+me,x=>{(x.items??={})[id]={...cut({...seeker(),cover:d.cover,ans:ansOf(d,id)}),at:Date.now(),st:'sent',emp:j.emp||'',t:S(j.t,120),c:S(j.c,120),...(j.sample?{sample:true}:{})}});return['applications','Application sent']}}};
+const kr=s=>+String(s??'').replace(/\s/g,'')||0;
+const coOf=()=>{const c=company()||{};return{c:S(c.name,120),cab:S(c.about,1500),web:S(c.web,200)}};
+const ansOf=(d,id)=>lines(D.jobs[id]?.qs).slice(0,3).map((q,i)=>({q,a:S(d['a'+i],1500)}));
+const W={};let wk='';
+function collect(){const f=$('#wf'),w=f&&W[f.dataset.k];if(!w)return;const d=w.d;
+ for(const x of f.elements)if(x.name){const v=x.type==='checkbox'?x.checked:x.value,p=x.name.split('.');if(p.length===3)d[p[0]][+p[1]][p[2]]=v;else d[p[0]]=v}}
+function wiz(v,id,force){
+ const z=WZ[v],m=$('#main');
+ if(!note&&!me&&!starting){wk='';next=location.hash.slice(1);location.replace('#'+(v==='seeker'||v==='company'?'signup':'login'));return}
+ if(note){wk='';m.innerHTML=`<div class="w page">${none('You can’t do this yet',E(note),'<a class="btn" href="#jobs">Back to jobs</a>')}</div>`;return}
+ if(starting||!z.need.every(k=>ready[k])){wk='';m.innerHTML=`<div class="w page">${none('Loading','One moment.')}</div>`;return}
+ const g=z.gate?.(id);
+ if(g==='!'){if(wk.startsWith(v+'|'+id+'|'))return;wk='';m.innerHTML=`<div class="w page">${applied(id)?none('You have applied for this job','Follow it under your applications.','<a class="btn p" href="#applications">See my applications</a>'):none('This job is closed','','<a class="btn p" href="#jobs">Find jobs</a>')}</div>`;return}
+ if(g){next=location.hash.slice(1);location.replace('#'+g);return}
+ const k=v+'|'+id;if(!W[k])W[k]={step:0,d:z.init(id)};
+ const s=W[k],full=k+'|'+s.step;if(wk===full&&!force)return;
+ const moved=wk&&wk!==full;wk=full;
+ m.innerHTML=`<div class="w page"><h1 style="margin-bottom:22px">${z.title(id)}</h1><ol class="prog">${z.steps.map(([t],i)=>`<li class="${i<s.step?'ok':''}" data-n="${i+1}"${i===s.step?' aria-current="step"':''}><span>${t}</span></li>`).join('')}</ol>
+ <div class="wg"><form class="card wf" id="wf" data-k="${E(k)}" novalidate>${z.steps[s.step][1](s.d,id)}<p class="err" role="alert"></p><div class="wb"><button type="button" class="btn" data-a="prev">${s.step?'Back':'Cancel'}</button><button class="btn p">${s.step===z.steps.length-1?z.end():'Continue'}</button></div></form><aside class="card wa${v==='apply'?'':' q'}">${z.aside(id)}</aside></div></div>`;
+ if(moved&&!force){$('#wf h2')?.focus({preventScroll:true});scrollTo(0,0);requestAnimationFrame(()=>scrollTo(0,0))}}
+const bad=x=>x.validity.valueMissing?(x.type==='checkbox'?'Please tick this.':'Please fill this in.'):x.type==='email'?'Write a full email address.':x.type==='url'?'Start the link with https://':x.type==='date'?'Choose a date from today.':x.dataset.p||'Please check this.';
+function check(f){let first=null;for(const x of f.elements){if(!x.willValidate||!x.name)continue;const ok=x.checkValidity()&&!(x.required&&x.type!=='checkbox'&&!x.value.trim()),e=x.closest('.fld,div')?.querySelector('.fe');x.setAttribute('aria-invalid',!ok);if(e)e.textContent=ok?'':x.validity.valid?'Please fill this in.':bad(x);if(!ok&&!first)first=x}first?.focus();return!first}
+async function forward(f){
+ const{v,id}=route(),z=WZ[v],s=W[v+'|'+id],er=$('.err',f);collect();er.textContent='';if(!check(f))return;
+ const c=z.steps[s.step][2]?.(s.d,id);if(c){er.textContent=c;return}
+ if(s.step<z.steps.length-1){s.step++;wiz(v,id);return}
+ const b=$('.wb .p',f);b.disabled=true;
+ try{const n0=next,[to,msg]=await z.done(s.d,id);delete W[v+'|'+id];if(v==='seeker'||v==='company'){if(v==='seeker')await until(()=>seeker());else await until(()=>company());if(next===n0)next=''}wk='';toast(msg);go(to)}
+ catch(x){if(!x?.say&&!x?.code)console.error(x);er.textContent=x?.say||why(x);b.disabled=false}}
+const until=async f=>{for(let i=0;i<40&&!f();i++)await new Promise(r=>setTimeout(r,50))};
+
+
+/* ---------- sign in and sign up ---------- */
+const after=up=>{const r=route();location.hash=next||(up||r.v==='join'?'join':r.v==='login'||r.v==='signup'?'jobs':r.h||'jobs');location.reload()};
+function vSign(v){const up=v==='signup';
+ return`<div class="w page"><div class="sg"><form class="card wf" id="sf" novalidate><h1 tabindex="-1">${up?'Create your account':'Sign in'}</h1><p class="sub" style="margin:0">${up?'Northlane is open by invitation for now. Use the code you were given.':'Use the email and password for your Northlane account.'}</p>
+ ${up?inp('code','Invitation code','','required maxlength="24" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX"'):''}${inp('email','Email','','type="email" required maxlength="160" autocomplete="username"')}${inp('password','Password','',`type="password" required ${up?'minlength="10" maxlength="72" data-p="Use at least 10 characters."':''} autocomplete="${up?'new-password':'current-password'}"`,up?'At least 10 characters.':'')}
+ ${up?chk('ok','I am 18 or older, and Northlane may store what I write here to run my account.'):''}<p class="err" role="alert"></p><button class="btn p">${up?'Create account':'Sign in'}</button></form>
+ <p class="sub" style="text-align:center;max-width:none">${up?'Do you have an account? <a href="#login">Sign in</a>':'New here? <a href="#signup">Create an account</a>'}</p></div></div>`}
+async function signNow(f){const up=!!f.elements.code,er=$('.err',f),b=$('.btn',f);er.textContent='';if(!check(f))return;const o=Object.fromEntries(new FormData(f));b.disabled=true;
+ try{if(up)await auth.join(o.code,o.email.trim(),o.password);else await auth.signIn(o.email.trim(),o.password);after(up)}
+ catch(e){const x=e?.body?.error;er.textContent=e?.say?e.say:up&&x==='code'?'This code or email cannot be used. If you already have an account, sign in. If not, ask Northlane for a new code.':x==='email'?'Write a full email address.':x==='password'?'Choose a longer or less common password.':e?.code==='busy'?'Too many tries. Wait a few minutes and try again.':!up&&(e?.status===400||e?.code==='denied')?'The email or password is not right.':'Could not connect. Check your internet and try again.';if(!e?.code)console.error(e);b.disabled=false}}
+
+let shown='',tick=0;
+function draw(){
+ nav();const r=route(),v=r.v,m=$('#main');
+ if(v==='jobs'&&r.id)sel=r.id;
+ if(WZ[v]){document.body.style.overflow='';shown=v;wiz(v,r.id);return}
+ wk='';
+ if(v==='jobs'){const c=cities().join('|');if(shown!=='jobs'){m.innerHTML=vJobs();m.dataset.c=c}else if(m.dataset.c!==c){m.dataset.c=c;$('#city').innerHTML=opt(cities(),F.city,'All places')}fillJobs()}
+ else{document.body.style.overflow='';if($('#sf')&&shown===v&&!me)return;m.innerHTML=v==='people'?vPeople(r.id):{saved:vSaved,applications:vApps,employers:vEmp,account:vAccount,join:vJoin,how:vHow,desk:vDesk,login:()=>vSign('login'),signup:()=>vSign('signup')}[v]()}
+ if(note&&v!=='jobs'&&v!=='how')m.insertAdjacentHTML('afterbegin',`<div class="w" style="padding-top:20px"><div class="banner" style="margin:0">${E(note)}</div></div>`);
+ shown=v}
+const soon=()=>{clearTimeout(tick);tick=setTimeout(draw,16)};
+addEventListener('hashchange',()=>{collect();const a=route(),jobsOnly=a.v==='jobs'&&shown==='jobs';if(!jobsOnly)scrollTo(0,0);if(a.v!=='people'){who='';stage=''}if(!WZ[a.v]&&a.v!=='login'&&a.v!=='signup')next='';draw()});
+
+/* ---------- small dialogs ---------- */
+const dlg=$('#dlg');
+function ask(t,body,goText,fn,cls='p'){
+ dlg.innerHTML=`<form novalidate><h2 id="dt">${E(t)}</h2>${body}<p class="err" role="alert"></p><div class="act"><button type="button" class="btn" data-a="x">Cancel</button><button class="btn ${cls}">${E(goText)}</button></div></form>`;
+ const f=$('form',dlg);
+ f.onsubmit=async e=>{e.preventDefault();const er=$('.err',f);er.textContent='';if(!check(f))return;
+  const o=Object.fromEntries(new FormData(f)),b=$('.act .btn:last-child',f);b.disabled=true;
+  try{const m=await fn(o);dlg.close();if(m)toast(m)}catch(x){if(!x?.say&&!x?.code)console.error(x);er.textContent=x?.say||why(x)}b.disabled=false};
+ dlg.showModal();($('textarea',dlg)||$('.act .btn',dlg)).focus()}
+dlg.addEventListener('close',()=>{dlg.innerHTML=''});
+const act={
+ open(b){sel=b.dataset.id;if(innerWidth>860&&route().v==='jobs'){if(location.hash.startsWith('#job-'))history.replaceState(null,'','#jobs');fillJobs();$('#det').scrollTop=0;$('.job[aria-current]')?.focus({preventScroll:true})}else location.hash='job-'+sel},
+ back(){location.hash='jobs'},
+ field(b){F.f=b.dataset.f;$('#f').value=F.f;fillJobs();$('#res').scrollIntoView({block:'start'})},
+ clear(){Object.assign(F,{q:'',f:'',city:'',sec:'',mode:'',lvl:'',min:'',sort:'new'});sel='';shown='';draw()},
+ save(b){if(!me){next='job-'+b.dataset.id;location.hash='login';return}const id=b.dataset.id,on=saved().includes(id);run(b,()=>edit(`data/users/${me}/profile`,d=>{d.saved=(Array.isArray(d.saved)?d.saved:[]).filter(x=>x!==id);if(!on)d.saved.unshift(id)}),on?'Removed from saved':'Job saved')},
+ prev(){collect();const{v,id}=route(),s=W[v+'|'+id];if(s.step){s.step--;wiz(v,id)}else{delete W[v+'|'+id];next='';location.hash=v==='apply'?'job-'+id:v==='post'?'employers':(v==='seeker'?seeker():company())?'account':'join'}},
+ add(b){collect();const{v,id}=route();W[v+'|'+id].d[b.dataset.l].push({});wiz(v,id,true);const r=document.querySelectorAll(`[name^="${b.dataset.l}."][name$=".${b.dataset.l==='work'?'role':'deg'}"]`);r[r.length-1].focus()},
+ del(b){collect();const{v,id}=route();W[v+'|'+id].d[b.dataset.l].splice(+b.dataset.i,1);wiz(v,id,true)},
+ ret(){next=location.hash.slice(1)},
+ withdraw(b){const id=b.dataset.id;ask('Withdraw this application?','<p>The employer will no longer see it after Northlane passes this on.</p>','Withdraw',async()=>{await edit('apps/'+me,d=>{if(d.items?.[id]){const{t,c}=d.items[id];d.items[id]={st:'withdrawn',at:Date.now(),t,c}}});return'Application withdrawn'})},
+ wipe(){ask('Delete my CV and applications?','<p>This cannot be undone. Employers lose access after Northlane passes this on. Your saved jobs stay.</p>','Delete',async()=>{await db.doc('apps/'+me).delete();await edit(`data/users/${me}/profile`,d=>{delete d.p});return'Deleted'},'r')},
+ report(b){if(!me){next='job-'+b.dataset.id;location.hash='login';return}const id=b.dataset.id;ask('Report this job',ta('why','What is wrong?','',4,'required maxlength="1000"','For example: it asks for money, or it is not a real job.'),'Send report',async o=>{await edit('reports/'+me,d=>{(d.items??={})[id]={why:S(o.why,1000),at:Date.now()}});return'Thank you. Northlane will look at it.'})},
+ close(b){const id=b.dataset.id;ask('Close this job?','<p>Nobody can apply after Northlane removes it. You keep the applications you have.</p>','Close job',async()=>{await edit('posts/'+me,d=>{if(d.items?.[id])d.items[id].st='closed'});return'Job closed'})},
+ stage(b){stage=b.dataset.s;who='';draw()},
+ person(b){who=b.dataset.k;draw();if(innerWidth<=860)scrollTo(0,0);const k=who,v=D.inbox[k]?.at;if(k&&!mv(k))edit('moves/'+me,d=>{if(d.m?.[k]?.a!==v)(d.m??={})[k]={s:'Viewed',at:Date.now(),a:v}}).catch(()=>{})},
+ move(b){const s=b.dataset.s,k=who,a=D.inbox[k];if(!a)return;ask(s==='Interview'?'Invite to interview':s==='Offer'?'Make an offer':'Not selected',`<p>${E(a.name)}</p>`+ta('note','Message','',4,`${s==='Interview'?'required ':''}maxlength="1200"`,s==='Interview'?'Suggest a day, a time and a place.':''),s==='Not selected'?'Save answer':'Send',async o=>{await edit('moves/'+me,d=>{(d.m??={})[k]={s,note:S(o.note,1200),at:Date.now(),a:a.at}});return'Answer saved. Northlane passes it on.'})},
+ trash(){const k=who,a=D.inbox[k];if(!a)return;ask('Delete this application?',`<p>The CV and message from ${E(a.name)} are deleted from your account. This cannot be undone.</p>`,'Delete',async()=>{await db.doc(`inbox/${me}/items/${k}`).delete();who='';return'Application deleted'},'r')},
+ deliver(b){if(delivering)return;delivering=true;const w=waiting();run(b,()=>deliver(w),'Passed on').then(()=>{delivering=false;soon()})},
+ approve(b){const{u,id}=b.dataset,p=D.PO[u]?.items?.[id];if(!p)return;run(b,async()=>{
+   const fresh=(await db.doc('posts/'+u).get()).data()?.items?.[id];if(fresh?.st!=='review'||fresh.ver!==p.ver)throw{say:'The employer has changed this job. Look at it again.'};
+   if(Object.entries(D.log.s||{}).some(([k,v])=>split(k)[1]===id&&v.e!==u))throw{say:'This job number belongs to another employer.'};
+   const s=await db.doc('jobs/'+id).get();if(s.exists&&s.data().emp!==u)throw{say:'This job number belongs to another employer.'};
+   await db.doc('jobs/'+id).set({...jobOf(p),emp:u,ver:p.ver,at:s.exists?s.data().at:Date.now()})},'Job is live')},
+ reject(b){const{u,id}=b.dataset,p=D.PO[u]?.items?.[id];if(!p)return;ask('Do not approve this job',ta('why','Tell the employer why','',4,'required maxlength="800"'),'Send to employer',async o=>{await edit('updates/'+u,d=>{(d.posts??={})[id]={ver:p.ver,why:S(o.why,800)}});await db.doc('desk/v~'+key(u,id)).set({ver:p.ver});return'The employer can see the reason'},'r')},
+ remove(b){const id=b.dataset.id,j=D.jobs[id];ask('Remove this job?',`<p>${E(j?.t)} at ${E(j?.c)} will no longer be listed.</p>`,'Remove job',async()=>{const u=j.emp;if(u){const p=D.PO[u]?.items?.[id],ver=p&&D.log.v?.[key(u,id)]===p.ver?p.ver:j.ver;await edit('updates/'+u,d=>{(d.posts??={})[id]={ver,why:'Northlane removed this job.'}});await db.doc('desk/v~'+key(u,id)).set({ver})}await db.doc('jobs/'+id).delete();return'Job removed'},'r')},
+ done(b){const{u,id}=b.dataset;run(b,()=>edit('reports/'+u,d=>{if(d.items)delete d.items[id]}))},
+ noex(){const l=Object.values(D.jobs).filter(j=>j.sample);ask('Remove the example jobs?',`<p>${l.length} made-up jobs will be deleted.</p>`,'Remove examples',async()=>{for(const j of l)await db.doc('jobs/'+j.id).delete();return'Examples removed'},'r')},
+ x(){dlg.close()},
+ out(b){run(b,async()=>{await auth.signOut();location.hash='jobs';location.reload()})},
+ gone(){ask('Delete my account?','<p>Your sign-in, CV, applications, company and jobs are deleted at once. This cannot be undone.</p>','Delete account',async()=>{await rpc('delete_me');keep(null);location.hash='jobs';location.reload()},'r')},
+ invite(){ask('Invite people',`<p>Everyone with the code can make one account. The code works for 14 days.</p><label class="fld">How many people?<input name="n" type="number" min="1" max="50" value="1" required data-p="Write a number from 1 to 50."><span class="fe"></span></label>`,'Make a code',async o=>{const c=await rpc('create_invite',{uses:+o.n,days:14});setTimeout(()=>{dlg.innerHTML=`<form><h2 id="dt">Invitation code</h2><p>Copy it now. It is not shown again.</p><div class="inv">${E(c)}</div><p class="sub">For ${+o.n} ${+o.n===1?'person':'people'}, until ${dt(Date.now()+12096e5)}.</p><div class="act"><button type="button" class="btn p" data-a="x">Done</button></div></form>`;dlg.showModal()},60)})}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)act[b.dataset.a](b)});
+document.addEventListener('submit',e=>{if(e.target.id==='wf'){e.preventDefault();forward(e.target)}if(e.target.id==='sf'){e.preventDefault();signNow(e.target)}if(e.target.id==='find'){e.preventDefault();F.q=$('#q').value;fillJobs();document.activeElement?.blur();$('#res').scrollIntoView({block:'start'})}});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='q'){F.q=t.value;fillJobs()}else if(t.getAttribute('aria-invalid')==='true'&&t.checkValidity()){t.setAttribute('aria-invalid','false');const f=t.closest('.fld,div')?.querySelector('.fe');if(f)f.textContent=''}});
+document.addEventListener('change',e=>{if(e.target.id!=='q'&&has(F,e.target.id)){F[e.target.id]=e.target.value;fillJobs()}});
+let wasWide=innerWidth>860;addEventListener('resize',()=>{const w=innerWidth>860;if(w!==wasWide){wasWide=w;draw()}});
+
+/* ---------- start ---------- */
+const SLOW='This is taking longer than usual. The jobs will show when the connection is back.';
+let slow=setTimeout(()=>{if(!ready.jobs&&!note){note=SLOW;soon()}},10000);
+function watch(ref,k,set){ref.onSnapshot(s=>{set(s);if(!s.metadata?.fromCache)ready[k]=true;if(k==='jobs'){ready.jobs=true;clearTimeout(slow);note=''}soon()},e=>{if(k==='jobs'){clearTimeout(slow);note='The jobs are not available right now. Open the page again later.'}soon()})}
+const docs=s=>Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));
+let roleBad=false,deskOn=false;
+async function role(){if(!ses)return;me=ses.id;
+ try{const r=await rpc('my_role');roleBad=false;if(!r){await auth.signOut();me=null;location.reload();return}admin=r==='owner'}
+ catch(e){roleBad=e?.code==='unavailable'||e?.code==='busy';if(!ses)me=null;else if(roleBad&&!ready.jobs)note='No connection. Check your internet. The page tries again by itself.'}}
+function desk(){if(!admin||deskOn)return;deskOn=true;
+ watch(db.collection('apps'),'A',s=>{D.A=docs(s)});watch(db.collection('posts'),'PO',s=>{D.PO=docs(s)});watch(db.collection('moves'),'M',s=>{D.M=docs(s)});watch(db.collection('reports'),'R',s=>{D.R=Object.fromEntries(Object.entries(docs(s)).filter(([,d])=>ent(d.items).length))});watch(db.collection('desk'),'log',s=>{const L={s:{},v:{}};for(const d of s.docs){const k=d.id.slice(2);if(d.id.startsWith('s~'))L.s[k]=d.data();if(d.id.startsWith('v~'))L.v[k]=d.data().ver}D.log=L})}
+const again=async()=>{if(!roleBad||!ses)return;await role();if(!roleBad){desk();soon()}};
+setInterval(again,15000);addEventListener('online',again);
+draw();
+(async()=>{
+ db=store;
+ await role();
+ starting=false;
+ watch(db.collection('jobs'),'jobs',s=>{D.jobs=Object.fromEntries(s.docs.map(d=>[d.id,{...d.data(),id:d.id}]))});
+ if(me){
+  const one=(p,k)=>watch(db.doc(p),k,s=>{D[k]=s.exists?s.data():{}});
+  one(`data/users/${me}/profile`,'priv');one('apps/'+me,'apps');one('updates/'+me,'upd');one('posts/'+me,'post');one('moves/'+me,'move');
+  watch(db.collection(`inbox/${me}/items`),'inbox',s=>{D.inbox=docs(s)});
+  desk()
+ }
+ store.pull();draw()})();
+}
+</script></body></html>
