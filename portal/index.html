@@ -424,13 +424,14 @@ const vJobs=()=>`<section class="hero"><div class="w"><h1>Find office jobs with 
  <div class="sec2" id="res"><h2 id="rt">Newest jobs</h2><span class="cnt" id="cnt" role="status"></span></div>
  <div class="bar"><select id="sec" aria-label="Sector">${opt(SECT,F.sec,'All sectors')}</select><select id="mode" aria-label="Work style">${opt(MODES,F.mode,'Any work style')}</select><select id="lvl" aria-label="Level">${opt(LVLS,F.lvl,'Any level')}</select><select id="min" aria-label="Lowest salary"><option value="">Any salary</option>${[600,700,800,900,1000].map(n=>`<option value="${n}000"${F.min===n+'000'?' selected':''}>From kr ${num(n*1000)}</option>`).join('')}</select><select id="sort" aria-label="Sort"><option value="new">Newest first</option><option value="pay"${F.sort==='pay'?' selected':''}>Highest salary first</option></select><button class="btn t" data-a="clear" id="clr">Clear filters</button></div>
  <div class="split"><div class="card list" id="list"></div><article class="card det" id="det" aria-label="Job description"></article></div></div>`;
+let openAt='';
 function fillJobs(){
  const l=found();$('#cnt').innerHTML=ready.jobs?`<b>${l.length}</b> ${l.length===1?'job':'jobs'}`:'';
  const on=Object.entries(F).some(([k,v])=>k!=='sort'&&v);$('#clr').hidden=!on;$('#rt').textContent=F.f||(on?'Search results':F.sort==='pay'?'Highest salary':'Newest jobs');
  const C=live(),bw=$('#browse'),bh=on||!C.length?'':`<div class="sec2"><h2>Browse by field</h2></div><div class="fs">${FIELDS.map((f,i)=>{const n=C.filter(j=>j.f===f).length;return`<button data-a="field" data-f="${E(f)}">${fi('f'+i)}<span><b>${E(f)}</b><small>${n} ${n===1?'job':'jobs'}</small></span></button>`}).join('')}</div>`;if(bw.dataset.h!==bh){bw.dataset.h=bh;bw.innerHTML=bh}
  const wide=innerWidth>860;if(wide&&(!sel||!l.some(j=>j.id===sel))&&!location.hash.startsWith('#job-'))sel=l[0]?.id||'';
  $('#list').innerHTML=note||!ready.jobs?`<div class="empty"><h2>${note?'Jobs can’t be shown':'Loading jobs'}</h2><p>${E(note||'One moment.')}</p></div>`:l.length?l.map(j=>job(j,wide)).join(''):`<div class="empty"><h2>No jobs found</h2><p>${live().length?'Try fewer filters or another word.':'No jobs have been posted yet.'}</p>${live().length?'<button class="btn" data-a="clear">Clear filters</button>':'<a class="btn p" href="#post">Post a job</a>'}</div>`;
- const d=$('#det'),o=location.hash.startsWith('#job-')&&(!!D.jobs[sel]||!!ready.jobs),top=d.scrollTop,same=d.dataset.id===sel;d.hidden=!l.length&&!o;d.innerHTML=detail();d.classList.toggle('open',o);d.dataset.id=sel;d.scrollTop=same?top:0;document.body.style.overflow=o&&!wide?'hidden':''}
+ const d=$('#det'),o=location.hash.startsWith('#job-')&&(!!D.jobs[sel]||!!ready.jobs),top=d.scrollTop,same=d.dataset.id===sel;d.hidden=!l.length&&!o;d.innerHTML=detail();d.classList.toggle('open',o);d.dataset.id=sel;d.scrollTop=same?top:0;document.body.style.overflow=o&&!wide?'hidden':'';if(!o)openAt='';else if(openAt!==location.hash){openAt=location.hash;if(wide)$('#res').scrollIntoView({block:'start',behavior:'instant'})}}
 function vSaved(){if(!me)return vSign('login');const l=saved().map(i=>D.jobs[i]).filter(Boolean);return`<div class="w page">${head('Saved jobs','Only you can see this list.')}${l.length?`<div class="card list">${l.map(j=>job(j)).join('')}</div>`:none('No saved jobs','Press the bookmark on a job to keep it here.','<a class="btn p" href="#jobs">Find jobs</a>','save')}</div>`}
 function vApps(){if(!me)return vSign('login');
  const l=myApps().sort((a,b)=>b[1].at-a[1].at);
@@ -584,7 +585,7 @@ function draw(){
  if(note&&v!=='jobs'&&v!=='how')m.insertAdjacentHTML('afterbegin',`<div class="w" style="padding-top:20px"><div class="banner" style="margin:0">${E(note)}</div></div>`);
  shown=v}
 const soon=()=>{clearTimeout(tick);tick=setTimeout(draw,16)};
-addEventListener('hashchange',()=>{collect();const a=route(),jobsOnly=a.v==='jobs'&&shown==='jobs';if(!jobsOnly)scrollTo(0,0);if(a.v!=='people'){who='';stage=''}if(!WZ[a.v]&&a.v!=='login'&&a.v!=='signup')next='';draw()});
+addEventListener('hashchange',()=>{collect();openAt='';const a=route(),jobsOnly=a.v==='jobs'&&shown==='jobs';if(!jobsOnly)scrollTo(0,0);if(a.v!=='people'){who='';stage=''}if(!WZ[a.v]&&a.v!=='login'&&a.v!=='signup')next='';draw()});
 
 /* ---------- small dialogs ---------- */
 const dlg=$('#dlg');
