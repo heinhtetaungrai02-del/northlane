@@ -235,7 +235,9 @@ const place=j=>j.city===j.mode?E(j.mode):E(j.city)+' ('+E(str(j.mode).toLowerCas
 let db=null,me=null,admin=false,note='',starting=true,next='';
 const D={jobs:{},priv:{},apps:{},upd:{},post:{},inbox:{},move:{},PO:{},R:{},log:{}};
 const ready={};
-const F={q:'',f:'',city:'',sec:'',mode:'',lvl:'',min:'',sort:'new'};
+const U=new URLSearchParams(location.hash.startsWith('#find?')?location.hash.slice(6):''),F={q:(U.get('q')||'').slice(0,80),f:'',city:(U.get('city')||'').slice(0,40),sec:'',mode:'',lvl:'',min:'',sort:'new'};
+if(F.city==='Remote'){F.city='';F.mode='Remote'}
+if(location.hash.startsWith('#find?'))history.replaceState(null,'','#jobs');
 let sel='',who='',stage='';
 
 
@@ -357,7 +359,7 @@ function found(){
 function detail(){
  const j=D.jobs[sel];if(!j&&ready.jobs&&location.hash.startsWith('#job-'))return`<button class="btn back" data-a="back">${I('back')}All jobs</button><div class="empty"><h2>This job is no longer listed</h2><p>It may be filled, or the deadline has passed.</p><a class="btn p" href="#jobs">Find jobs</a></div>`;if(!j)return`<div class="empty"><h2>Choose a job</h2><p>The full description opens here.</p></div>`;
  return`<button class="btn back" data-a="back">${I('back')}All jobs</button><div class="in">`+jobText(j,'h2',`<div class="act main">${applied(j.id)?'<a class="btn p" href="#applications">My application</a>':isOpen(j)?`<a class="btn p" href="#apply-${E(j.id)}">Apply for this job</a>`:'<span class="tag w1" style="align-self:center">The deadline has passed</span>'}<button class="btn" data-a="save" data-id="${E(j.id)}">${saved().includes(j.id)?'Saved':'Save job'}</button><button class="btn" data-a="share" data-id="${E(j.id)}">Share</button></div>`)+(j.sample?'':`<p style="margin:26px 0 0 -8px"><button class="btn t" data-a="report" data-id="${E(j.id)}">Report this job</button></p>`)+'</div>'}
-const cities=()=>[...new Set(live().map(j=>j.city))].filter(Boolean).sort();
+const cities=()=>[...new Set([...live().map(j=>j.city),F.city])].filter(Boolean).sort();
 const vJobs=()=>`<section class="top"><div class="w"><h1>Find office jobs with the salary shown</h1><p>White-collar work across Norway, from finance and law to IT and engineering.</p></div></section>
  <div class="w"><form class="find" id="find"><label>Job or skill<input id="q" value="${E(F.q)}" placeholder="Accountant" autocomplete="off"></label><label>Field<select id="f">${opt(FIELDS,F.f,'All fields')}</select></label><label>Place<select id="city">${opt(cities(),F.city,'All places')}</select></label><button class="btn p">${I('search')}Search</button></form>
  <div class="sec2" id="res"><h2 id="rt">Newest jobs</h2><span class="cnt" id="cnt" role="status"></span></div>

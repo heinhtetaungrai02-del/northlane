@@ -48,5 +48,5 @@ Northlane is open by invitation. Please use the two test accounts in the sign-in
 1. Choose the final name. The app's ID (`com.northlanejobs.app`) can never change after the first upload.
 2. Open the Apple account (about US$99 a year) and the Google account (about US$25 once).
 3. Fill in the marked places on the privacy page. Both stores refuse an app with a draft privacy page.
-4. Remove the 12 example jobs and have at least some real ones. The stores refuse apps with made-up content.
+4. Remove the 12 example jobs and have at least some real ones. The stores refuse apps with made-up content. Take the six example jobs off the website's job seeker page at the same time.
 5. Make the two test accounts for the checkers.
