@@ -4,7 +4,9 @@
 <meta name="robots" content="noindex">
 <meta name="description" content="White-collar jobs in Norway with the salary shown. Find a job, apply in three steps and follow your application, or post a job.">
 <meta name="theme-color" content="#10243a">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/192.png" type="image/png"><link rel="apple-touch-icon" href="icons/180.png">
+<meta name="apple-mobile-web-app-title" content="Northlane"><meta name="mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
 <style>
@@ -140,11 +142,11 @@ dialog::backdrop{background:rgba(9,18,32,.5)}
 dialog form{padding:24px;display:grid;gap:16px}dialog h2{font-size:21px}dialog .act{margin:4px 0 0;justify-content:flex-end}
 #toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:8px;z-index:60;width:max-content;max-width:calc(100vw - 32px);font-size:15px}
 footer{border-top:1px solid var(--line);background:#fff;color:var(--mute);font-size:14px}footer .w{padding-block:24px;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}footer a{color:var(--mute)}
-@media(max-width:1020px){nav{gap:18px}header .w{gap:24px}.side .btn:not(.p){display:none}}
+@media(max-width:1020px){nav{gap:18px}header .w{gap:24px}}
 @media(max-width:860px){
  body{padding-bottom:66px}.m{display:inline}nav a.m{display:flex}.d,nav a.d{display:none}
  .w{padding-inline:16px}header .w{height:56px;justify-content:center}.side{display:none}
- nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);gap:0;z-index:30;padding:4px 2px 5px}
+ nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);gap:0;z-index:30;padding:4px 2px calc(5px + env(safe-area-inset-bottom))}
  nav a{flex:1;flex-direction:column;gap:2px;justify-content:center;font-size:13px;padding:4px 0;min-height:54px;border:0;position:relative}
  nav a[aria-current]{color:var(--acc)}nav .ic{display:block;width:23px;height:23px}
  nav .n{position:absolute;top:0;left:calc(50% + 5px)}
@@ -154,7 +156,7 @@ footer{border-top:1px solid var(--line);background:#fff;color:var(--mute);font-s
  .bar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding-top:16px}.bar select{width:100%;height:44px}.bar .btn{min-height:44px}.cnt{grid-column:1/-1;margin:4px 0 0}
  .split{display:block;padding-bottom:40px}#det{display:none}
  #det.open{display:block;position:fixed;inset:0;z-index:40;max-height:none;border:0;border-radius:0;padding:6px 16px 100px}
- #det.open .act.main{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 16px 14px;margin:0;flex-wrap:nowrap}#det.open .act.main .p{flex:1}
+ #det.open .act.main{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 16px calc(14px + env(safe-area-inset-bottom));margin:0;flex-wrap:nowrap}#det.open .act.main .p{flex:1}
  .back,.ppl.on .back{display:inline-flex;border:0;background:none;padding:0;margin-bottom:8px}
  .ppl.on .chips,.ppl.on .ph{display:none}.row{gap:10px 8px;padding:16px}.row .btn.t{padding:0 7px}.ppl .det{display:none}.ppl.on .det{display:block;position:static;max-height:none;padding:16px}.ppl.on .list,.ppl:not(.on) .back{display:none}
  .dt h1,.dt h2{font-size:22px}.dt .lg{width:48px;height:48px;font-size:16px}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -235,8 +237,16 @@ footer .brand{color:#fff}footer b{display:block;color:#fff;font-size:15px;margin
  .page{padding-block:24px 44px}.wa:not(.q){order:-1}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-@media(max-width:860px){.side .hm{display:none}}
-.sg{max-width:480px;margin:0 auto}.sg h1{font-size:28px}.sg .btn.p{width:100%}.inv{font:600 20px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.04em;background:var(--soft);border-radius:8px;padding:14px;margin:14px 0;overflow-wrap:anywhere;user-select:all}
+@media(max-width:860px){header .w{justify-content:space-between}.side{display:flex}.side .av,.side .btn:not([href="#login"]){display:none}.side .btn{min-height:40px;padding:0 14px}}
+.sg{max-width:480px;margin:0 auto}.sg h1{font-size:28px}.sg .btn.p{width:100%}.inv{font:600 15px/1.5 ui-monospace,Menlo,monospace;letter-spacing:.04em;background:var(--soft);border-radius:8px;padding:14px;margin:14px 0;overflow-wrap:anywhere;user-select:all}
+/* contrast, phones, notices */
+:focus-visible{outline-color:var(--acc)}.top :focus-visible,footer :focus-visible{outline-color:#fff}
+.fld input,.fld select,.fld textarea,.bar select{border-color:#7d899b}
+.fld input:hover,.fld select:hover,.fld textarea:hover,.bar select:hover{border-color:var(--mute)}
+#toast{border:1px solid rgba(255,255,255,.3);box-shadow:0 10px 30px rgba(9,18,32,.35);pointer-events:none}
+.cv .act{margin:18px 0 0}
+@media(max-width:860px){#det.open .act.main{gap:8px}#det.open .act.main .btn{padding:0 12px}.cv .act{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.cv .act .btn:first-child{grid-column:1/-1}.rw{padding:14px!important}.rw .fg{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}.rw .fg>*{grid-column:1/-1}.rw .fg>:has([name$=".from"],[name$=".to"]){grid-column:auto}}
+@media(max-width:350px){#det.open .act.main .btn{padding:0 8px;font-size:14px}}
 </style></head><body>
 <header><div class="w">
  <a class="brand" href="#jobs" aria-label="Northlane Jobs, home"><svg viewBox="0 0 236 18" aria-hidden="true"><defs><linearGradient id="lg"><stop stop-color="#3a86ff"/><stop offset=".55" stop-color="#22d3ee"/><stop offset="1" stop-color="#34d399"/></linearGradient></defs><path d="M0 17h88l18-15 9 8 7-5 14 12h100" fill="none" stroke="url(#lg)" stroke-width="2.4" stroke-linejoin="round"/></svg>NORTHLANE</a>
@@ -278,7 +288,7 @@ const key=(u,j)=>u+'~'+j, split=k=>{const i=k.lastIndexOf('~');return[k.slice(0,
 const place=j=>j.city===j.mode?E(j.mode):E(j.city)+' ('+E(str(j.mode).toLowerCase())+')';
 
 let db=null,me=null,admin=false,note='',starting=true,next='';
-const D={jobs:{},priv:{},apps:{},upd:{},post:{},inbox:{},move:{},A:{},PO:{},M:{},R:{},log:{}};
+const D={jobs:{},priv:{},apps:{},upd:{},post:{},inbox:{},move:{},PO:{},R:{},log:{}};
 const ready={};
 const F={q:'',f:'',city:'',sec:'',mode:'',lvl:'',min:'',sort:'new'};
 let sel='',who='',stage='';
@@ -318,14 +328,16 @@ const store=(()=>{let seen=null,turn=0;const subs=new Set(),enc=encodeURICompone
  setInterval(()=>{if(!document.hidden)pull()},20000);addEventListener('focus',pull);addEventListener('online',pull);
  return{pull,
   doc:p=>({onSnapshot:(cb,er)=>on(()=>snap(p),cb,er),
-   async get(){const r=await rest('/rest/v1/docs?select=data&path=eq.'+enc(p));return{id:p.split('/').pop(),exists:!!r.length,data:()=>r[0]?.data}},
+   async get(){const r=await rest('/rest/v1/docs?select=data,updated_at&path=eq.'+enc(p));return{id:p.split('/').pop(),exists:!!r.length,v:r[0]?.updated_at,data:()=>r[0]?.data}},
+   async swap(d,v){const r=await rest('/rest/v1/docs?select=path&'+(v?'path=eq.'+enc(p)+'&updated_at=eq.'+enc(v):'on_conflict=path'),{method:v?'PATCH':'POST',headers:{Prefer:(v?'':'resolution=ignore-duplicates,')+'return=representation'},body:JSON.stringify(v?{data:d}:{path:p,data:d})});if(!r?.length)return false;put(p,copy(d));return true},
    async set(d){await rest('/rest/v1/docs?on_conflict=path',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({path:p,data:d})});put(p,copy(d))},
    async delete(){await rest('/rest/v1/docs?path=eq.'+enc(p),{method:'DELETE',headers:{Prefer:'return=minimal'}});put(p,null)}}),
   collection:c=>({onSnapshot:(cb,er)=>on(()=>({docs:Object.keys(seen).filter(k=>k.startsWith(c+'/')&&k.split('/').length===c.split('/').length+1).map(snap)}),cb,er)})}})();
 
 /* #page or #page-id */
+const SITE=location.protocol.startsWith('http')?location.origin+location.pathname:'https://heinhtetaungrai02-del.github.io/northlane/portal/index.html';
 const route=()=>{const h=location.hash.slice(1);
- for(const[p,v]of[['job-','jobs'],['apply-','apply'],['post-','post'],['people-','people']])if(h.startsWith(p))return{v,id:h.slice(p.length),h};
+ for(const[p,v]of[['job-','jobs'],['apply-','apply'],['post-','post'],['people-','people'],['signup-','signup']])if(h.startsWith(p))return{v,id:h.slice(p.length),h};
  const m={'join-seeker':'seeker','edit-profile':'seeker','join-employer':'company','edit-company':'company',profile:'account'};
  return{v:m[h]||(['jobs','saved','applications','employers','account','join','how','post','desk','login','signup'].includes(h)?h:'jobs'),id:'',h}};
 const go=h=>{if(location.hash==='#'+h)draw();else location.hash=h};
@@ -335,16 +347,17 @@ const live=()=>Object.values(D.jobs).filter(isOpen);
 const saved=()=>Array.isArray(D.priv.saved)?D.priv.saved:[];
 const myApps=()=>ent(D.apps.items).filter(([,a])=>a.st!=='withdrawn');
 const applied=id=>has(D.apps.items,id)&&D.apps.items[id].st!=='withdrawn';
+const lastSeen=()=>{try{return+localStorage.getItem('nl_seen_'+me)||0}catch{return Infinity}};
+const answers=()=>myApps().filter(([id,a])=>{const u=D.upd.apps?.[id];return u&&u.a===a.at&&u.s!=='Viewed'&&nr(u.at)>lastSeen()});
 
 function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,4200)}
 const Q={};
 const edit=(path,fn)=>{const go=()=>navigator.locks?navigator.locks.request('nl_'+path,()=>edit1(path,fn)):edit1(path,fn);return Q[path]=(Q[path]||Promise.resolve()).catch(()=>{}).then(go)};
 async function edit1(path,fn){
  if(!db||!me)throw{code:'off'};
- let s=await db.doc(path).get();
- if(s.metadata?.fromCache){await new Promise(r=>setTimeout(r,900));s=await db.doc(path).get();if(s.metadata?.fromCache)throw{code:'unavailable'}}
- const d=s.exists?copy(s.data()):{};await db.doc(path).set(fn(d)||d)}
-const why=e=>e?.code==='off'?'Sign in to do this.':e?.code==='denied'?'You are not allowed to save this. Sign in again and try once more.':e?.code==='bad'?'This could not be saved. Try with shorter text.':'Could not save. Check your connection and try again.';
+ for(let i=0;i<5;i++){const s=await db.doc(path).get(),d=s.exists?copy(s.data()):{};if(await db.doc(path).swap(fn(d)||d,s.v))return}
+ throw{code:'unavailable'}}
+const why=e=>e?.body?.message==='job closed'?'This job is closed.':e?.code==='off'?'Sign in to do this.':e?.code==='denied'?'You are not allowed to save this. Sign in again and try once more.':e?.code==='bad'?'This could not be saved. Try with shorter text.':'Could not save. Check your connection and try again.';
 async function run(b,fn,ok){b.disabled=true;try{await fn();if(ok)toast(ok)}catch(e){if(e?.say)toast(e.say);else{if(!e?.code)console.error(e);toast(why(e))}}finally{b.disabled=false}}
 
 /* ---------- cleaned copies of what people write ---------- */
@@ -354,36 +367,10 @@ const cut=a=>({...prof(a),cover:S(a.cover,3000),ans:rows(a.ans,[['q',300],['a',1
 const jobOf=p=>({t:S(p.t,120),c:S(p.c,120),city:S(p.city,60),f:S(p.f,60),sec:S(p.sec,60),mode:S(p.mode,20),lvl:S(p.lvl,20),type:S(p.type,20),until:S(p.until,10),lo:nr(p.lo),hi:nr(p.hi),desc:S(p.desc,5000),must:S(p.must,2000),qs:S(p.qs,900),cab:S(p.cab,1500),web:S(p.web,200)});
 const lines=s=>str(s).split('\n').map(x=>x.trim()).filter(Boolean);
 
-/* ---------- owner: what is waiting to be passed on ---------- */
+/* ---------- owner: jobs to approve ---------- */
 const okId=id=>/^[A-Za-z0-9]{1,40}$/.test(id),fin=Number.isFinite;
-let delivering=false;
-function waiting(){
- const t=[],s=D.log.s||{};if(!admin||!['A','PO','M','log','jobs'].every(k=>ready[k]))return t;
- for(const[u,doc]of Object.entries(D.A))for(const[id,a]of ent(doc.items)){
-  const j=D.jobs[id];if(!okId(id)||!j||j.sample||a.sample||!j.emp||a.emp!==j.emp||!fin(a.at))continue;
-  if(a.st!=='withdrawn'&&s[key(u,id)]?.at!==a.at)t.push({k:'send',u,id,a,emp:j.emp})}
- for(const[k,v]of ent(s)){const[u,id]=split(k),a=D.A[u]?.items?.[id];
-  if(!a||a.st==='withdrawn')t.push({k:'pull',key:k,emp:v.e})}
- for(const[emp,doc]of Object.entries(D.M))for(const[k,m]of ent(doc.m)){
-  const v=s[k],[u,id]=split(k),a=D.A[u]?.items?.[id];
-  if(v&&v.e===emp&&a&&a.st!=='withdrawn'&&a.at===v.at&&m.a===a.at&&fin(m.at)&&v.m!==m.at&&STAT.includes(m.s))t.push({k:'stat',key:k,u,id,m,emp})}
- for(const[u,doc]of Object.entries(D.PO))for(const[id,p]of ent(doc.items))if(p.st==='closed'&&D.jobs[id]?.emp===u)t.push({k:'close',id});
- return t}
 function review(){const o=[];if(!admin)return o;for(const[u,doc]of Object.entries(D.PO))for(const[id,p]of ent(doc.items))
  if(p.st==='review'&&okId(id)&&fin(p.ver)&&!(D.jobs[id]?.emp===u&&D.jobs[id].ver===p.ver)&&D.log.v?.[key(u,id)]!==p.ver)o.push({u,id,p,co:doc.co||{}});return o.sort((a,b)=>a.p.ver-b.p.ver)}
-// one log document for each application: desk/s~person~job, and for each refused job: desk/v~employer~job
-async function deliver(list){
- let bad=0;
- const still=async(u,id,at)=>{const s=await db.doc('apps/'+u).get(),a=s.exists?s.data().items?.[id]:null;return!!a&&a.st!=='withdrawn'&&a.at===at};
- for(const x of list)try{
-  if(x.k==='send'){if(!await still(x.u,x.id,x.a.at))continue;
-   const k=key(x.u,x.id),box=db.doc(`inbox/${x.emp}/items/${k}`);await box.set({...cut(x.a),job:x.id});
-   try{await db.doc('desk/s~'+k).set({e:x.emp,at:x.a.at})}catch(e){await box.delete().catch(()=>{});throw e}}
-  if(x.k==='pull'){await db.doc(`inbox/${x.emp}/items/${x.key}`).delete();if(has(D.M[x.emp]?.m,x.key))await edit('moves/'+x.emp,d=>{if(d.m)delete d.m[x.key]});await db.doc('desk/s~'+x.key).delete()}
-  if(x.k==='stat'){if(!await still(x.u,x.id,x.m.a))continue;await edit('updates/'+x.u,d=>{(d.apps??={})[x.id]={s:x.m.s,note:S(x.m.note,1200),at:x.m.at,a:x.m.a}});await db.doc('desk/s~'+x.key).set({e:x.emp,at:x.m.a,m:x.m.at})}
-  if(x.k==='close')await db.doc('jobs/'+x.id).delete()
- }catch(e){bad++;console.error('not passed on',x.k,e?.code||e)}
- if(bad)throw{say:`${bad} of ${list.length} could not be passed on. Try again.`}}
 
 /* ---------- shared pieces ---------- */
 const head=(t,s,b='')=>`<div class="ph"><div><h1>${t}</h1>${s?`<p class="sub">${s}</p>`:''}</div>${b}</div>`;
@@ -393,7 +380,7 @@ function jobText(j,h='h2',mid=''){const m=lines(j.must);
  return`<div class="jd"><div class="dt">${logo(j.c)}<div><${h}>${E(j.t)}</${h}><p>${E(j.c)}${j.sample?', example job':''}</p></div></div>${mid}
  <dl class="facts"><div><dt>Salary a year</dt><dd class="nw">${pay(j)}</dd></div><div><dt>Place</dt><dd>${place(j)}</dd></div><div><dt>Level</dt><dd>${E(j.lvl)}</dd></div><div><dt>Contract</dt><dd>${E(j.type)}</dd></div><div><dt>Field</dt><dd>${E(j.f)}</dd></div><div><dt>${j.until?'Apply before':'Sector'}</dt><dd>${E(j.until?uday(j.until):j.sec)}</dd></div></dl>
  <h3>About the job</h3><div class="txt">${E(j.desc)}</div>${m.length?`<h3>What you bring</h3><ul>${m.map(x=>`<li>${E(x)}</li>`).join('')}</ul>`:''}${j.cab?`<h3>About ${E(j.c)}</h3><div class="txt">${E(j.cab)}</div>`:''}${/^https:\/\//.test(j.web||'')?`<p style="margin-top:8px;overflow-wrap:anywhere"><a href="${E(j.web)}" target="_blank" rel="noopener noreferrer">${E(j.web)}</a></p>`:''}</div>`}
-const cv=a=>`<div class="cv"><h2>${E(a.name)}</h2><p class="hd">${E(a.head)}</p><p class="ct">${[a.email,a.phone,a.city].filter(Boolean).map(E).join(' · ')}${/^https:\/\//.test(a.link||'')?`<br><a href="${E(a.link)}" target="_blank" rel="noopener noreferrer">${E(a.link)}</a>`:''}</p>
+const cv=(a,mid='')=>`<div class="cv"><h2>${E(a.name)}</h2><p class="hd">${E(a.head)}</p><p class="ct">${[a.email,a.phone,a.city].filter(Boolean).map(E).join(' · ')}${/^https:\/\//.test(a.link||'')?`<br><a href="${E(a.link)}" target="_blank" rel="noopener noreferrer">${E(a.link)}</a>`:''}</p>${mid}
  ${a.about?`<h3>About me</h3><p>${E(a.about)}</p>`:''}
  ${a.work?.length||a.exp?`<h3>Experience</h3>${(a.work||[]).map(x=>`<div class="en"><span>${E([x.from,x.to].filter(Boolean).join(' – '))}</span><div><b>${E(x.role)}</b>${x.co?`<p>${E(x.co)}</p>`:''}${x.what?`<p style="margin-top:4px">${E(x.what)}</p>`:''}</div></div>`).join('')}${a.exp?`<p>${E(a.exp)}</p>`:''}`:''}
  ${a.edu?.length?`<h3>Education</h3>${a.edu.map(x=>`<div class="en"><span>${E(x.year)}</span><div><b>${E(x.deg)}</b>${x.school?`<p>${E(x.school)}</p>`:''}</div></div>`).join('')}`:''}
@@ -402,10 +389,10 @@ const letter=a=>(a.cover?`<h3>Message</h3><p>${E(a.cover)}</p>`:'')+(a.ans||[]).
 
 /* ---------- views ---------- */
 function nav(){
- const r=route(),w=waiting().length+review().length+Object.keys(D.R).length,s=seeker(),c=company();
+ const r=route(),w=review().length+Object.keys(D.R).length,s=seeker(),c=company();
  const on={apply:'jobs',people:'employers',post:'employers',company:c?'account':'join',seeker:s?'account':'join',join:'join'}[r.v]||r.v;
  const fresh=Object.keys(D.inbox).filter(k=>!mv(k)).length;
- const it=[['jobs',c&&!s?'All jobs':'Find jobs','Jobs','search'],['saved','Saved','Saved','save'],...(s?[['applications','My applications','Applied','send']]:[]),['employers',c?'My jobs':'For employers',c?'My jobs':'Employers','co',fresh],...(s&&c?[]:[['how','How it works','','',0,'d']]),['account','','Account','me',0,'m'],...(admin?[['desk','Desk','Desk','desk',w]]:[])];
+ const it=[['jobs',c&&!s?'All jobs':'Find jobs','Jobs','search'],['saved','Saved','Saved','save'],...(s?[['applications','My applications','Applied','send',answers().length]]:[]),['employers',c?'My jobs':'For employers',c?'My jobs':'Employers','co',fresh],...(s&&c?[]:[['how','How it works','','',0,'d']]),['account','','Account','me',0,'m'],...(admin?[['desk','Desk','Desk','desk',w]]:[])];
  $('#nav').innerHTML=it.map(([h,t,m,i,n,k])=>`<a href="#${h}" class="${k||''}"${on===h||h==='account'&&on==='join'?' aria-current="page"':''}>${i?I(i):''}${t?`<span class="d">${t}</span>`:''}${m?`<span class="m">${m}</span>`:''}${n?`<span class="n">${n}</span>`:''}</a>`).join('');
  const known=!me||ready.priv&&ready.post;
  $('#side').innerHTML=!known||starting?'':!me?(r.v==='login'?'':'<a class="btn" href="#login">Sign in</a>')+'<a class="btn p hm" href="#signup">Create account</a>':(c&&!['employers','post'].includes(r.v)?'<a class="btn" href="#post">Post a job</a>':'')+(s||c?`<a class="av" href="#account" aria-label="My account">${ini((s||{}).name||c?.person||c?.name)}</a>`:admin?'<a class="btn" href="#account">Account</a>':'<a class="btn p" href="#join">Get started</a>')}
@@ -416,7 +403,7 @@ function found(){
  .sort((a,b)=>F.sort==='pay'?b.hi-a.hi:(!!a.sample-!!b.sample)||b.at-a.at)}
 function detail(){
  const j=D.jobs[sel];if(!j&&ready.jobs&&location.hash.startsWith('#job-'))return`<button class="btn back" data-a="back">${I('back')}All jobs</button><div class="empty"><h2>This job is no longer listed</h2><p>It may be filled, or the deadline has passed.</p><a class="btn p" href="#jobs">Find jobs</a></div>`;if(!j)return`<div class="empty"><h2>Choose a job</h2><p>The full description opens here.</p></div>`;
- return`<button class="btn back" data-a="back">${I('back')}All jobs</button><div class="cov" style="${tone6(j.c)}">${RIDGE}</div><div class="in">`+jobText(j,'h2',`<div class="act main">${applied(j.id)?'<a class="btn p" href="#applications">See my application</a>':isOpen(j)?`<a class="btn p" href="#apply-${E(j.id)}">Apply for this job</a>`:'<span class="tag w1" style="align-self:center">The deadline has passed</span>'}<button class="btn" data-a="save" data-id="${E(j.id)}">${saved().includes(j.id)?'Saved':'Save job'}</button></div>`)+(j.sample?'':`<p style="margin:26px 0 0 -8px"><button class="btn t" data-a="report" data-id="${E(j.id)}">Report this job</button></p>`)+'</div>'}
+ return`<button class="btn back" data-a="back">${I('back')}All jobs</button><div class="cov" style="${tone6(j.c)}">${RIDGE}</div><div class="in">`+jobText(j,'h2',`<div class="act main">${applied(j.id)?'<a class="btn p" href="#applications">My application</a>':isOpen(j)?`<a class="btn p" href="#apply-${E(j.id)}">Apply for this job</a>`:'<span class="tag w1" style="align-self:center">The deadline has passed</span>'}<button class="btn" data-a="save" data-id="${E(j.id)}">${saved().includes(j.id)?'Saved':'Save job'}</button><button class="btn" data-a="share" data-id="${E(j.id)}">Share</button></div>`)+(j.sample?'':`<p style="margin:26px 0 0 -8px"><button class="btn t" data-a="report" data-id="${E(j.id)}">Report this job</button></p>`)+'</div>'}
 const cities=()=>[...new Set(live().map(j=>j.city))].filter(Boolean).sort();
 const vJobs=()=>`<section class="hero"><div class="w"><h1>Find office jobs with the salary shown</h1><p>White-collar work across Norway, from finance and law to IT and engineering.</p></div></section>
  <div class="w"><div class="sb"><form class="find" id="find"><label>Job or skill<input id="q" value="${E(F.q)}" placeholder="Accountant" autocomplete="off"></label><label>Field<select id="f">${opt(FIELDS,F.f,'All fields')}</select></label><label>Place<select id="city">${opt(cities(),F.city,'All places')}</select></label><button class="btn p">${I('search')}Search</button></form></div>
@@ -433,21 +420,25 @@ function fillJobs(){
  $('#list').innerHTML=note||!ready.jobs?`<div class="empty"><h2>${note?'Jobs can’t be shown':'Loading jobs'}</h2><p>${E(note||'One moment.')}</p></div>`:l.length?l.map(j=>job(j,wide)).join(''):`<div class="empty"><h2>No jobs found</h2><p>${live().length?'Try fewer filters or another word.':'No jobs have been posted yet.'}</p>${live().length?'<button class="btn" data-a="clear">Clear filters</button>':'<a class="btn p" href="#post">Post a job</a>'}</div>`;
  const d=$('#det'),o=location.hash.startsWith('#job-')&&(!!D.jobs[sel]||!!ready.jobs),top=d.scrollTop,same=d.dataset.id===sel;d.hidden=!l.length&&!o;d.innerHTML=detail();d.classList.toggle('open',o);d.dataset.id=sel;d.scrollTop=same?top:0;document.body.style.overflow=o&&!wide?'hidden':'';if(!o)openAt='';else if(openAt!==location.hash){openAt=location.hash;if(wide)$('#res').scrollIntoView({block:'start',behavior:'instant'})}}
 function vSaved(){if(!me)return vSign('login');const l=saved().map(i=>D.jobs[i]).filter(Boolean);return`<div class="w page">${head('Saved jobs','Only you can see this list.')}${l.length?`<div class="card list">${l.map(j=>job(j)).join('')}</div>`:none('No saved jobs','Press the bookmark on a job to keep it here.','<a class="btn p" href="#jobs">Find jobs</a>','save')}</div>`}
-function vApps(){if(!me)return vSign('login');
+function vApps(){if(!me)return vSign('login');const nw=answers().map(([id])=>nr(D.upd.apps[id].at));if(nw.length)try{localStorage.setItem('nl_seen_'+me,Math.max(...nw));setTimeout(nav,2500)}catch{}
  const l=myApps().sort((a,b)=>b[1].at-a[1].at);
- return`<div class="w page">${head('My applications','Follow where each application stands.')}${l.length?`<div class="st">${l.map(([id,a])=>{const u=D.upd.apps?.[id],ok=u&&u.a===a.at,s=ok?u.s:'Applied',no=s==='Not selected',n=['Applied','Viewed','Interview','Offer'].indexOf(s);
+ return`<div class="w page">${head('My applications','Employers answer here. Northlane does not send emails yet, so please check back often.')}${l.length?`<div class="st">${l.map(([id,a])=>{const u=D.upd.apps?.[id],ok=u&&u.a===a.at,s=ok?u.s:'Applied',no=s==='Not selected',n=['Applied','Viewed','Interview','Offer'].indexOf(s);
   return`<div class="card pad"><div class="row" style="padding:0;border:0">${logo(a.c)}<div class="g"><h3>${E(a.t)}</h3><p class="meta"><span>${E(a.c)}</span><span>Sent ${dt(a.at)}</span>${D.jobs[id]?'':'<span>Job closed</span>'}</p></div><button class="btn" data-a="withdraw" data-id="${E(id)}">Withdraw</button></div>
   <ol class="steps">${no?'<li class="on">Applied</li><li class="on">Viewed</li><li class="no">Not selected</li>':['Applied','Viewed','Interview','Offer'].map((x,i)=>`<li${i<=n?' class="on"':''}>${x}</li>`).join('')}</ol>${a.sample?'<div class="msg">This was an example job, so no employer will answer.</div>':ok&&u.note?`<div class="msg">${E(u.note)}</div>`:''}</div>`}).join('')}</div>`:none('No applications yet','When you apply for a job, you can follow it here.','<a class="btn p" href="#jobs">Find jobs</a>','send')}</div>`}
-const FOR=[['seeker','I am looking for a job','Make a CV once and use it for every application.',['Apply in a few steps','Follow each application','Save jobs for later'],'Create job seeker account'],['employer','I want to hire','Make a company account and post white-collar jobs.',['Post jobs with the salary shown','Read applications and CVs','Answer each person in one place'],'Create employer account']];
+const FOR=[['seeker','I am looking for a job','Make a CV once and use it for every application.',['Apply in a few steps','Follow each application','Save jobs for later'],'Make my CV'],['employer','I want to hire','Make a company account and post white-collar jobs.',['Post jobs with the salary shown','Read applications and CVs','Answer each person in one place'],'Add my company']];
 function vJoin(){if(!me)return vSign('signup');const s=seeker(),c=company();return`<section class="top"><div class="w" style="max-width:1028px"><h1>How will you use Northlane?</h1><p>Choose one to start. You can add the other side later.</p></div></section><div class="w lift" style="max-width:1028px"><div class="two">${FOR.map(([k,t,p,l,b],i)=>{const got=i?c:s;return`<a class="card pick" href="#${got?'account':'join-'+k}">${fi(i?'co':'me')}<h2>${t}</h2><p>${p}</p><ul>${l.map(x=>`<li>${I('desk')}${x}</li>`).join('')}</ul><span class="btn ${got?'':'p'}">${got?'You have this account':b}</span></a>`}).join('')}</div><p class="sub" style="margin-top:20px">Signed in as ${E(ses?.email)}. <button class="btn t" data-a="out" style="min-height:0">Sign out</button>${admin?'':' <button class="btn t r" data-a="gone" style="min-height:0">Delete my account</button>'}</p></div>`}
+let canInstall=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();canInstall=e;soon()});addEventListener('appinstalled',()=>{canInstall=null;soon()});
+const isApp=()=>!location.protocol.startsWith('http')||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+function getApp(cls=''){if(isApp())return'';const u=navigator.userAgent,ios=/iPhone|iPad/.test(u)||/Macintosh/.test(u)&&navigator.maxTouchPoints>1,an=/Android/.test(u);if(!ios&&!an&&!canInstall)return'';
+ return`<div class="card pad st ${cls}"><h3>Get the app</h3><p class="sub" style="margin:0">${canInstall?'Northlane opens from its own icon, without the browser.':ios?'Open this page in Safari. Tap Share, then Add to Home Screen.':'Open the browser menu, then tap Add to Home screen.'}</p>${canInstall?'<button class="btn p" data-a="install">Install Northlane</button>':''}</div>`}
 function vHow(){const s=seeker(),c=company();
  const L=(t,a,b)=>`<section class="card hs"><h2>${t}</h2><ol>${a.map(([x,y])=>`<li><b>${x}</b><span>${y}</span></li>`).join('')}</ol><div>${b}</div></section>`;
- return`<section class="top"><div class="w"><h1>How it works</h1><p>One job portal with two sides. Both start with an account.</p></div></section><div class="w lift"><div class="two">
- ${L('For job seekers',[['Create your account','Add your contact details, experience, education and skills. This becomes your CV.'],['Find a job','Search by job, place, sector, level or salary. Every job shows the pay.'],['Apply','Check your CV, write a short message, answer the employer’s questions and send.'],['Follow your application','See when it is viewed, and read the employer’s answer.']],s?'<a class="btn p" href="#jobs">Find jobs</a>':'<a class="btn p" href="#join-seeker">Create job seeker account</a>')}
- ${L('For employers',[['Create a company account','Add the company, its organisation number and a contact person.'],['Post a job','Fill in the job, the salary and what you need. See a preview before you send it.'],['Northlane checks it','Every job is approved before people can see it.'],['Choose who to meet','Read each CV and answer with an interview, an offer or a no.']],c?'<a class="btn p" href="#post">Post a job</a>':'<a class="btn p" href="#join-employer">Create employer account</a>')}</div></div>`}
+ return`<section class="top"><div class="w"><h1>How it works</h1><p>One job portal with two sides. Both start with an account, and you need an invitation for now.</p></div></section><div class="w lift"><div class="two">
+ ${L('For job seekers',[['Create your account','Add your contact details, experience, education and skills. This becomes your CV.'],['Find a job','Search by job, place, sector, level or salary. Every job shows the pay.'],['Apply','Check your CV, write a short message, answer the employer’s questions and send.'],['Follow your application','See when it is viewed, and read the employer’s answer.']],s?'<a class="btn p" href="#jobs">Find jobs</a>':`<a class="btn p" href="#join-seeker">${me?'Make my CV':'Create job seeker account'}</a>`)}
+ ${L('For employers',[['Create a company account','Add the company, its organisation number and a contact person.'],['Post a job','Fill in the job, the salary and what you need. See a preview before you send it.'],['Northlane checks it','Every job is approved before people can see it.'],['Choose who to meet','Read each CV and answer with an interview, an offer or a no.']],c?'<a class="btn p" href="#post">Post a job</a>':`<a class="btn p" href="#join-employer">${me?'Add my company':'Create employer account'}</a>`)}</div><div style=\"max-width:520px;margin:24px auto 0\">${getApp()}</div></div>`}
 function vAccount(){if(!me)return vSign('login');const s=seeker(),c=company();if(!s&&!c)return vJoin();
- return`<div class="w page">${head('My account','')}<div class="wg"><div>${s?`<div class="card pad">${cv(s)}</div>`:none('No job seeker profile','Add one if you also want to apply for jobs.','<a class="btn p" href="#join-seeker">Create job seeker account</a>')}</div>
- <div class="st">${s?'<div class="card pad st"><h3>Job seeker</h3><p class="sub" style="margin:0">Employers see your CV only when you apply.</p><a class="btn p" href="#edit-profile">Edit my CV</a></div>':''}<div class="card pad st"><h3>${c?E(c.name):'Hiring too?'}</h3><p class="sub" style="margin:0">${c?`Org. no. ${E(c.org)}<br>${E(c.person)}<br>${E(c.email)}`:'Add a company account to post jobs.'}</p><a class="btn" href="#${c?'edit-company':'join-employer'}">${c?'Edit company':'Create employer account'}</a></div>${s?'<button class="btn t r" data-a="wipe">Delete my CV and applications</button>':''}<div class="card pad st"><h3>Sign-in</h3><p class="sub" style="margin:0;overflow-wrap:anywhere">${E(ses?.email)}</p><button class="btn" data-a="out">Sign out</button>${admin?'':'<button class="btn t r" data-a="gone">Delete my account</button>'}</div></div></div></div>`}
+ return`<div class="w page">${head('My account','')}<div class="wg"><div>${s?`<div class="card pad">${cv(s)}</div>`:none('No job seeker profile','Add one if you also want to apply for jobs.','<a class="btn p" href="#join-seeker">Make my CV</a>')}</div>
+ <div class="st">${s?'<div class="card pad st"><h3>Job seeker</h3><p class="sub" style="margin:0">Employers see your CV only when you apply.</p><a class="btn p" href="#edit-profile">Edit my CV</a></div>':''}<div class="card pad st"><h3>${c?E(c.name):'Hiring too?'}</h3><p class="sub" style="margin:0">${c?`Org. no. ${E(c.org)}<br>${E(c.person)}<br>${E(c.email)}`:'Add a company account to post jobs.'}</p><a class="btn" href="#${c?'edit-company':'join-employer'}">${c?'Edit company':'Add my company'}</a></div>${s?'<button class="btn t r" data-a="wipe">Delete my CV and applications</button>':''}<div class="card pad st"><h3>Sign-in</h3><p class="sub" style="margin:0;overflow-wrap:anywhere">${E(ses?.email)}</p><button class="btn" data-a="out">Sign out</button>${admin?'':'<button class="btn t r" data-a="gone">Delete my account</button>'}</div>${getApp()}</div></div></div>`}
 const up=id=>D.jobs[id]?.emp===me&&isOpen(D.jobs[id]);
 function pst(id,p){const j=D.jobs[id],v=D.upd.posts?.[id];if(p.st==='closed')return['Closed',''];if(j&&j.emp===me&&j.ver===p.ver)return j.until&&j.until<today()?['Expired','w1']:['Live','ok'];if(v&&v.ver===p.ver)return[up(id)?'Live, change not approved':'Not approved','b',v.why];return[j&&j.emp===me?'Change waiting for approval':'Waiting for approval','w1']}
 const forJob=id=>Object.entries(D.inbox).filter(([,x])=>x.job===id).sort((x,y)=>y[1].at-x[1].at);
@@ -455,7 +446,7 @@ const mv=k=>{const m=D.move.m?.[k];return m&&m.a===D.inbox[k]?.at?m:null};
 const stg=k=>mv(k)?.s||'New', tone=s=>s==='Not selected'?'b':s==='Offer'?'ok':s==='New'||s==='Interview'?'i':'';
 function vEmp(){
  const l=ent(D.post.items).sort((a,b)=>b[1].ver-a[1].ver),c=company();
- if(!c&&!l.length)return`<section class="top ehero"><div class="w"><div><h1>Hire white-collar people</h1><p>Post a job with the salary shown, read each CV and answer every person in one place.</p><div class="act"><a class="btn p" href="#join-employer">Create employer account</a><a class="btn" href="#how">How it works</a></div></div>
+ if(!c&&!l.length)return`<section class="top ehero"><div class="w"><div><h1>Hire white-collar people</h1><p>Post a job with the salary shown, read each CV and answer every person in one place.</p><div class="act"><a class="btn p" href="#join-employer">${me?'Add my company':'Create employer account'}</a><a class="btn" href="#how">How it works</a></div></div>
  <div class="demo" aria-label="Example of an applicant list"><div class="dh"><span>Financial controller</span><small>Example</small></div>${[['Mia Solberg','Controller, 6 years','Interview','i'],['Jonas Berg','Senior accountant','New','i'],['Amal Hassan','Finance manager','Offer','ok'],['Erik Lund','Business analyst','Viewed','']].map(([n,t,x,c])=>`<div class="pl"><span class="av" aria-hidden="true">${ini(n)}</span><span><b>${n}</b><small>${t}</small></span><span class="tag ${c}">${x}</span></div>`).join('')}</div></div></section>
  <div class="w page"><h2 style="font-size:26px;margin-bottom:26px">How to post a job</h2><ol class="how4">${[['Create a company account','You need your 9-digit organisation number.'],['Fill in the job','Title, place, salary, description and questions for applicants.'],['Northlane checks it','You can see the status under My jobs.'],['Choose who to meet','Open each CV and answer with an interview, an offer or a no.']].map(([x,y])=>`<li><b>${x}</b><span>${y}</span></li>`).join('')}</ol></div>`;
  const K=Object.keys(D.inbox),N=s=>K.filter(k=>stg(k)===s).length;
@@ -467,14 +458,12 @@ function vPeople(id){if(!me&&!starting)return vSign('login');const p=D.post.item
  return`<div class="w page ppl${a?' on':''}">${head(E(p.t),`${all.length} ${all.length===1?'applicant':'applicants'}`,'<a class="btn" href="#employers">All my jobs</a>')}
  ${all.length?`<div class="chips">${['','New',...STAT].map(s=>{const n=s?all.filter(([k])=>stg(k)===s).length:all.length;return`<button data-a="stage" data-s="${s}" aria-pressed="${stage===s}">${s||'All'} ${n}</button>`}).join('')}</div>
  <div class="split"><div class="card list">${l.map(([k,x])=>`<button class="pl" data-a="person" data-k="${E(k)}"${k===who?' aria-current="true"':''}><span class="av" aria-hidden="true">${ini(x.name)}</span><span><b>${E(x.name)}</b><small>${E(x.head)}</small></span><span class="tag ${tone(stg(k))}">${E(stg(k))}</span></button>`).join('')||'<div class="empty"><p>Nobody in this group.</p></div>'}</div>
- <article class="card det">${a?`<button class="btn back" data-a="person" data-k="">${I('back')}All applicants</button><div class="act" style="margin:0 0 20px">${['Interview','Offer','Not selected'].map(s=>`<button class="btn${s==='Interview'&&stg(who)!=='Interview'?' p':''}" data-a="move" data-s="${s}">${s==='Interview'?'Invite to interview':s==='Offer'?'Make an offer':'Not selected'}</button>`).join('')}</div>${m?.note?`<div class="msg" style="margin:0 0 20px">Your answer: ${E(m.note)}</div>`:''}${cv(a)}<div class="cv">${letter(a)}</div><p style="margin:26px 0 0 -8px"><button class="btn t r" data-a="trash">Delete this application</button></p>`:'<div class="empty"><h2>Choose a person</h2><p>Their CV and message open here.</p></div>'}</article></div>`:none('No applicants yet','New applications show here after Northlane passes them on.','','me')}</div>`}
+ <article class="card det">${a?`<button class="btn back" data-a="person" data-k="">${I('back')}All applicants</button>${cv(a,`<div class="act">${['Interview','Offer','Not selected'].map(s=>`<button class="btn${s===({New:'Interview',Viewed:'Interview',Interview:'Offer'})[stg(who)]?' p':''}" data-a="move" data-s="${s}">${s==='Interview'?'Invite to interview':s==='Offer'?'Make an offer':'Not selected'}</button>`).join('')}</div>${m&&m.s!=='Viewed'?`<div class="msg"><b>Your answer: ${E(m.s)}</b>${m.note?'<br>'+E(m.note):''}</div>`:''}`)}<div class="cv">${letter(a)}</div><p style="margin:26px 0 0 -8px"><button class="btn t r" data-a="trash">Delete this application</button></p>`:'<div class="empty"><h2>Choose a person</h2><p>Their CV and message open here.</p></div>'}</article></div>`:none('No applicants yet','New applications show here at once.','','me')}</div>`}
 function vDesk(){
  if(!admin)return`<div class="w page">${none('Owner only','This page is for the person who runs Northlane Jobs.','<a class="btn" href="#jobs">Go to jobs</a>')}</div>`;
- const w=waiting(),r=review(),c=k=>w.filter(x=>x.k===k).length,J=Object.values(D.jobs),ex=J.filter(j=>j.sample),L=J.filter(j=>!j.sample).sort((a,b)=>b.at-a.at),R=Object.entries(D.R).flatMap(([u,d])=>ent(d.items).map(([id,x])=>({u,id,x}))),C=Object.entries(D.PO).filter(([,d])=>d.co);
- const parts=[[c('send'),'new application','new applications'],[c('stat'),'answer from an employer','answers from employers'],[c('pull'),'withdrawn application','withdrawn applications'],[c('close'),'job to close','jobs to close']].filter(x=>x[0]).map(x=>x[0]+' '+(x[0]===1?x[1]:x[2]));
- return`<div class="w page">${head('Owner desk','Approve jobs and pass on applications and answers.')}
- <div class="card"><div class="row"><div class="g"><h3>${w.length?'Waiting to be passed on':'Everything is passed on'}</h3><p class="sub">${w.length?E(parts.join(', '))+'.':'New applications and answers show here.'}</p></div><button class="btn p" data-a="deliver"${w.length&&!delivering?'':' disabled'}>${delivering?'Passing on':'Pass on now'}</button></div></div>
- <div class="card" style="margin-top:16px"><div class="row"><div class="g"><h3>Invite people</h3><p class="sub">Only people with a code can make an account.</p></div><button class="btn" data-a="invite">Make a code</button></div></div>
+ const r=review(),J=Object.values(D.jobs),ex=J.filter(j=>j.sample),L=J.filter(j=>!j.sample).sort((a,b)=>b.at-a.at),R=Object.entries(D.R).flatMap(([u,d])=>ent(d.items).map(([id,x])=>({u,id,x}))),C=Object.entries(D.PO).filter(([,d])=>d.co);
+ return`<div class="w page">${head('Owner desk','Approve jobs, read reports and invite people. Applications and answers go out by themselves.')}
+ <div class="card"><div class="row"><div class="g"><h3>Invite people</h3><p class="sub">Only people you invite can make an account.</p></div><button class="btn p" data-a="invite">Invite people</button></div></div>
  <h2 class="sec">Jobs to approve</h2><div class="st">${r.map(({u,id,p,co})=>`<div class="card pad">${jobText(jobOf(p),'h3')}${p.qs?`<h3 class="sec" style="font-size:17px;margin:26px 0 8px">Questions for applicants</h3><div class="txt">${E(p.qs)}</div>`:''}<div class="msg">Org. no. ${E(p.org)}\nContact: ${E([co.person,p.contact,co.phone].map(str).filter(Boolean).join(', '))}</div><div class="act"><button class="btn p" data-a="approve" data-u="${E(u)}" data-id="${E(id)}">Approve</button><button class="btn r" data-a="reject" data-u="${E(u)}" data-id="${E(id)}">Do not approve</button></div></div>`).join('')||'<div class="card pad sub" style="margin:0;max-width:none">No jobs are waiting.</div>'}</div>
  ${R.length?`<h2 class="sec">Reports</h2><div class="card">${R.map(({u,id,x})=>`<div class="row"><div class="g"><h3>${E(D.jobs[id]?.t||'Job no longer listed')}</h3><p class="sub">${E(x.why)}</p></div>${D.jobs[id]?`<button class="btn r" data-a="remove" data-id="${E(id)}">Remove job</button>`:''}<button class="btn" data-a="done" data-u="${E(u)}" data-id="${E(id)}">Done</button></div>`).join('')}</div>`:''}
  <h2 class="sec">Live jobs</h2><div class="card">${L.map(j=>`<div class="row"><div class="g"><h3>${E(j.t)}</h3><p class="meta"><span>${E(j.c)}</span><span>${place(j)}</span></p></div><button class="btn r" data-a="remove" data-id="${E(j.id)}">Remove</button></div>`).join('')}${ex.length?`<div class="row"><div class="g"><h3>${ex.length} example jobs</h3><p class="sub">Made-up companies. Remove them before real people use the portal.</p></div><button class="btn r" data-a="noex">Remove examples</button></div>`:''}${L.length||ex.length?'':'<div class="row sub">No jobs are live.</div>'}</div>
@@ -490,25 +479,25 @@ const jobRow=j=>`<div style="display:flex;gap:12px;align-items:center">${logo(j.
 const blank=p=>{const d=copy(p);if(!d.work?.length)d.work=[{}];if(!d.edu?.length)d.edu=[{}];return d};
 const WZ={
  seeker:{need:['priv'],
-  init:()=>blank(seeker()),
-  title:()=>seeker()?'Edit my CV':'Create job seeker account',
-  aside:()=>'<h3>Who can see this?</h3><p style="margin-top:6px">Only you, until you apply. Then Northlane and that employer see your CV.</p>',
-  end:()=>seeker()?'Save my CV':'Create account',
+  init:()=>{const d=blank(seeker());d.email||=ses?.email||'';return d},
+  title:()=>seeker()?'Edit my CV':'Make my CV',
+  aside:()=>'<h3>Who can see this?</h3><p style="margin-top:6px">Only you, until you apply. Then that employer sees your CV.</p>',
+  end:()=>'Save my CV',
   steps:[
    ['Contact',d=>`<h2 tabindex="-1">Contact details</h2><div class="fg">${inp('name','Full name',d.name,'required maxlength="120" autocomplete="name"')}${inp('email','Email',d.email,'type="email" required maxlength="160" autocomplete="email"')}${inp('phone','Phone',d.phone,'type="tel" required maxlength="40" autocomplete="tel"')}${inp('city','Where you live',d.city,'required maxlength="80"')}</div>${inp('head','Your job title',d.head,'required maxlength="160" placeholder="Accountant"','The first thing an employer reads.')}`],
    ['Experience',d=>`<h2 tabindex="-1">Experience</h2>${d.work.map((x,i)=>`<div class="rw"><div class="fg">${inp(`work.${i}.role`,'Job title',x.role,'maxlength="120"')}${inp(`work.${i}.co`,'Company',x.co,'maxlength="120"')}${inp(`work.${i}.from`,'From',x.from,'maxlength="20" placeholder="Mar 2021"')}${inp(`work.${i}.to`,'To',x.to,'maxlength="20" placeholder="Now"')}</div>${ta(`work.${i}.what`,'What you did',x.what,3,'maxlength="1200"')}${d.work.length>1?`<div class="rm"><button type="button" class="btn t r" data-a="del" data-l="work" data-i="${i}">Remove</button></div>`:''}</div>`).join('')}${d.work.length<8?'<div><button type="button" class="btn" data-a="add" data-l="work">Add another job</button></div>':''}<h2>Education</h2>${d.edu.map((x,i)=>`<div class="rw"><div class="fg">${inp(`edu.${i}.deg`,'Degree or course',x.deg,'maxlength="160"')}${inp(`edu.${i}.school`,'School',x.school,'maxlength="160"')}${inp(`edu.${i}.year`,'Year finished',x.year,'maxlength="20" inputmode="numeric"')}</div>${d.edu.length>1?`<div class="rm"><button type="button" class="btn t r" data-a="del" data-l="edu" data-i="${i}">Remove</button></div>`:''}</div>`).join('')}${d.edu.length<5?'<div><button type="button" class="btn" data-a="add" data-l="edu">Add more education</button></div>':''}`,d=>{const p=prof(d);return p.work.length||p.edu.length||p.exp?'':'Add at least one job or one education.'}],
    ['Skills',d=>`<h2 tabindex="-1">Skills and languages</h2>${inp('skills','Skills',d.skills,'required maxlength="600" placeholder="Excel, Visma, month-end"','Put a comma between each one.')}${inp('langs','Languages',d.langs,'required maxlength="200" placeholder="English, Norwegian"')}${ta('about','About you',d.about,4,'maxlength="2500"','Two or three sentences.')}${inp('link','LinkedIn or CV link',d.link,'type="url" pattern="https://.*" maxlength="300" placeholder="https://"')}`],
    ['Check',d=>`<h2 tabindex="-1">This is your CV</h2><div class="rw" style="padding:24px">${cv(prof(d))}</div>`]],
-  async done(d){const first=!seeker();await edit(`data/users/${me}/profile`,x=>{x.p=prof(d)});return[next||(first?'jobs':'account'),first?'Your account is ready':'CV saved']}},
+  async done(d){const first=!seeker();await edit(`data/users/${me}/profile`,x=>{x.p=prof(d)});return[next||(first?'jobs':'account'),first?'Your CV is ready':'CV saved']}},
  company:{need:['post'],
-  init:()=>{const c=company();if(c)return copy(c);const l=ent(D.post.items).sort((a,b)=>b[1].ver-a[1].ver)[0]?.[1]||{};return{name:l.c,org:l.org,email:l.contact}},
-  title:()=>company()?'Edit company':'Create employer account',
+  init:()=>{const c=company();if(c)return copy(c);const l=ent(D.post.items).sort((a,b)=>b[1].ver-a[1].ver)[0]?.[1]||{};return{name:l.c,org:l.org,email:l.contact||ses?.email}},
+  title:()=>company()?'Edit company':'Add my company',
   aside:()=>'<h3>What happens next</h3><ul><li>You can post your first job at once.</li><li>Northlane checks the company and the job before it goes live.</li><li>Only Northlane sees the organisation number and contact person.</li></ul>',
-  end:()=>company()?'Save company':'Create account',
+  end:()=>'Save company',
   steps:[
    ['Company',d=>`<h2 tabindex="-1">About the company</h2>${inp('name','Company name',d.name,'required maxlength="120" autocomplete="organization"')}<div class="fg">${inp('org','Organisation number',d.org,'required pattern="\\d{3} ?\\d{3} ?\\d{3}" inputmode="numeric" data-p="Write 9 digits."','9 digits')}${inp('city','City',d.city,'required maxlength="60"')}${pick('sec','Sector',SECT,d.sec)}${pick('size','Company size',SIZE,d.size)}</div>${inp('web','Website',d.web,'type="url" pattern="https://.*" maxlength="200" placeholder="https://"')}${ta('about','About the company',d.about,4,'required maxlength="1500"','Shown on every job you post.')}`],
    ['Contact',d=>`<h2 tabindex="-1">Contact person</h2><p class="sub">Northlane uses this if there is a question about a job.</p><div class="fg">${inp('person','Full name',d.person,'required maxlength="120" autocomplete="name"')}${inp('role','Job title',d.role,'maxlength="120"')}${inp('email','Work email',d.email,'type="email" required maxlength="160" autocomplete="email"')}${inp('phone','Phone',d.phone,'type="tel" required maxlength="40" autocomplete="tel"')}</div>${chk('ok','I can post jobs for this company, and the jobs will be real white-collar jobs.',d.ok)}`]],
-  async done(d){const first=!company();await edit('posts/'+me,x=>{x.co={name:S(d.name,120),org:S(d.org,11),city:S(d.city,60),sec:S(d.sec,60),size:S(d.size,40),web:S(d.web,200),about:S(d.about,1500),person:S(d.person,120),role:S(d.role,120),email:S(d.email,160),phone:S(d.phone,40),ok:true}});return[next||(first?'post':'account'),first?'Company account is ready':'Company saved']}},
+  async done(d){const first=!company();await edit('posts/'+me,x=>{x.co={name:S(d.name,120),org:S(d.org,11),city:S(d.city,60),sec:S(d.sec,60),size:S(d.size,40),web:S(d.web,200),about:S(d.about,1500),person:S(d.person,120),role:S(d.role,120),email:S(d.email,160),phone:S(d.phone,40),ok:true}});return[next||(first?'post':'account'),first?'Company saved. Now write your first job.':'Company saved']}},
  post:{need:['post'],gate:()=>company()?'':'join-employer',
   init:id=>{const p=id&&D.post.items?.[id],c=company();return p?{...copy(p),lo:num(p.lo),hi:num(p.hi),until:p.st==='closed'||p.until<today()?'':p.until}:{sec:c.sec,city:c.city}},
   title:id=>!id?'Post a job':D.post.items?.[id]?.st==='closed'?'Post this job again':'Edit job',
@@ -528,15 +517,17 @@ const WZ={
   steps:[
    ['CV',()=>`<h2 tabindex="-1">Check your CV</h2><div class="rw" style="padding:24px">${cv(seeker())}</div><div><a class="btn" href="#edit-profile" data-a="ret">Change my CV</a></div>`],
    ['Message',(d,id)=>{const q=lines(D.jobs[id].qs).slice(0,3);return`<h2 tabindex="-1">Message to the employer</h2>${ta('cover','Why this job?',d.cover,6,'required maxlength="3000"','A few sentences are enough.')}${q.map((x,i)=>ta('a'+i,E(x),d['a'+i],3,'required maxlength="1500"')).join('')}`}],
-   ['Send',(d,id)=>`<h2 tabindex="-1">Check and send</h2><div class="rw" style="padding:24px">${cv(seeker())}<div class="cv">${letter({cover:d.cover,ans:ansOf(d,id)})}</div></div>${chk('ok',`Northlane may read this application and pass it to ${E(D.jobs[id].c)}.`,d.ok)}`]],
+   ['Send',(d,id)=>`<h2 tabindex="-1">Check and send</h2><div class="rw" style="padding:24px">${cv(seeker())}<div class="cv">${letter({cover:d.cover,ans:ansOf(d,id)})}</div></div>${chk('ok',`Send my CV and this message to ${E(D.jobs[id].c)}.`,d.ok)}`]],
   async done(d,id){const j=D.jobs[id];if(!j||j.until&&j.until<today())throw{say:'This job is closed.'};
-   await edit('apps/'+me,x=>{(x.items??={})[id]={...cut({...seeker(),cover:d.cover,ans:ansOf(d,id)}),at:Date.now(),st:'sent',emp:j.emp||'',t:S(j.t,120),c:S(j.c,120),...(j.sample?{sample:true}:{})}});return['applications','Application sent']}}};
+   await edit('apps/'+me,x=>{x.items??={};if(JSON.stringify(x).length>250000)for(const a of Object.values(x.items))if(a?.st==='sent')for(const f of Object.keys(a))if(!['st','at','emp','t','c','sample'].includes(f))delete a[f];x.items[id]={...cut({...seeker(),cover:d.cover,ans:ansOf(d,id)}),at:Date.now(),st:'sent',emp:j.emp||'',t:S(j.t,120),c:S(j.c,120),...(j.sample?{sample:true}:{})}});return['applications','Application sent']}}};
 const kr=s=>+String(s??'').replace(/\s/g,'')||0;
 const coOf=()=>{const c=company()||{};return{c:S(c.name,120),cab:S(c.about,1500),web:S(c.web,200)}};
 const ansOf=(d,id)=>lines(D.jobs[id]?.qs).slice(0,3).map((q,i)=>({q,a:S(d['a'+i],1500)}));
 const W={};let wk='';
 function collect(){const f=$('#wf'),w=f&&W[f.dataset.k];if(!w)return;const d=w.d;
  for(const x of f.elements)if(x.name){const v=x.type==='checkbox'?x.checked:x.value,p=x.name.split('.');if(p.length===3)d[p[0]][+p[1]][p[2]]=v;else d[p[0]]=v}}
+function keepW(){if(starting)return;collect();try{if(ses&&Object.keys(W).length)sessionStorage.setItem('nl_draft',JSON.stringify({u:ses.id,W}));else sessionStorage.removeItem('nl_draft')}catch{}}
+addEventListener('pagehide',keepW);document.addEventListener('visibilitychange',()=>{if(document.hidden)keepW()});
 function wiz(v,id,force){
  const z=WZ[v],m=$('#main');
  if(!note&&!me&&!starting){wk='';next=location.hash.slice(1);location.replace('#'+(v==='seeker'||v==='company'?'signup':'login'));return}
@@ -565,14 +556,15 @@ const until=async f=>{for(let i=0;i<40&&!f();i++)await new Promise(r=>setTimeout
 
 /* ---------- sign in and sign up ---------- */
 const after=up=>{const r=route();location.hash=next||(up||r.v==='join'?'join':r.v==='login'||r.v==='signup'?'jobs':r.h||'jobs');location.reload()};
-function vSign(v){const up=v==='signup';
- return`<div class="w page"><div class="sg"><form class="card wf" id="sf" novalidate><h1 tabindex="-1">${up?'Create your account':'Sign in'}</h1><p class="sub" style="margin:0">${up?'Northlane is open by invitation for now. Use the code you were given.':'Use the email and password for your Northlane account.'}</p>
- ${up?inp('code','Invitation code','','required maxlength="24" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX"'):''}${inp('email','Email','','type="email" required maxlength="160" autocomplete="username"')}${inp('password','Password','',`type="password" required ${up?'minlength="10" maxlength="72" data-p="Use at least 10 characters."':''} autocomplete="${up?'new-password':'current-password'}"`,up?'At least 10 characters.':'')}
+const tidy=c=>(S(c,40).toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,16).match(/.{1,4}/g)||[]).join('-');
+function vSign(v){const up=v==='signup',gave=up?tidy(route().id):'',okay=gave.length===19;
+ return`<div class="w page"><div class="sg"><form class="card wf" id="sf" novalidate><h1 tabindex="-1">${up?'Create your account':'Sign in'}</h1><p class="sub" style="margin:0">${up?okay?'You are invited. Choose an email and a password.':'Northlane is open by invitation for now. Use the code you were given. No code? You can still <a href="#jobs">see all jobs</a>.':next?'You need an account for this. Sign in, or <a href="#signup">create an account</a> with your invitation.':'Use the email and password for your Northlane account.'}</p>
+ ${up?inp('code','Invitation code',gave,'required maxlength="24" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX"'):''}${inp('email','Email','','type="email" required maxlength="160" autocomplete="username"')}${inp('password','Password','',`type="password" required ${up?'minlength="10" maxlength="72" data-p="Use at least 10 characters."':''} autocomplete="${up?'new-password':'current-password'}"`,up?'At least 10 characters. Keep it safe, because it cannot be reset by email yet.':'')}<button type="button" class="btn t" data-a="see" aria-pressed="false" style="justify-self:start;margin:-10px 0 0 -8px;min-height:36px">Show password</button>
  ${up?chk('ok','I am 18 or older, and Northlane may store what I write here to run my account.'):''}<p class="err" role="alert"></p><button class="btn p">${up?'Create account':'Sign in'}</button></form>
  <p class="sub" style="text-align:center;max-width:none">${up?'Do you have an account? <a href="#login">Sign in</a>':'New here? <a href="#signup">Create an account</a>'}</p></div></div>`}
-async function signNow(f){const up=!!f.elements.code,er=$('.err',f),b=$('.btn',f);er.textContent='';if(!check(f))return;const o=Object.fromEntries(new FormData(f));b.disabled=true;
+async function signNow(f){const up=!!f.elements.code,er=$('.err',f),b=$('.btn.p',f);er.textContent='';if(!check(f))return;const o=Object.fromEntries(new FormData(f));b.disabled=true;
  try{if(up)await auth.join(o.code,o.email.trim(),o.password);else await auth.signIn(o.email.trim(),o.password);after(up)}
- catch(e){const x=e?.body?.error;er.textContent=e?.say?e.say:up&&x==='code'?'This code or email cannot be used. If you already have an account, sign in. If not, ask Northlane for a new code.':x==='email'?'Write a full email address.':x==='password'?'Choose a longer or less common password.':e?.code==='busy'?'Too many tries. Wait a few minutes and try again.':!up&&(e?.status===400||e?.code==='denied')?'The email or password is not right.':'Could not connect. Check your internet and try again.';if(!e?.code)console.error(e);b.disabled=false}}
+ catch(e){const x=e?.body?.error;er.textContent=e?.say?e.say:up&&x==='code'?'This code or email cannot be used. If you already have an account, sign in. If not, ask the person who invited you for a new link.':x==='email'?'Write a full email address.':x==='password'?'Choose a longer or less common password.':e?.code==='busy'?'Too many tries. Wait a few minutes and try again.':!up&&(e?.status===400||e?.code==='denied')?'The email or password is not right.':'Could not connect. Check your internet and try again.';if(!e?.code)console.error(e);b.disabled=false}}
 
 let shown='',tick=0;
 function draw(){
@@ -580,16 +572,18 @@ function draw(){
  if(v==='jobs'&&r.id)sel=r.id;
  if(WZ[v]){document.body.style.overflow='';shown=v;wiz(v,r.id);return}
  wk='';
+ if(ses&&!note&&v!=='jobs'&&v!=='how'&&(starting||!ready.inbox)){document.body.style.overflow='';m.innerHTML=`<div class="w page">${none('Loading','One moment.')}</div>`;shown='';return}
  if(v==='jobs'){const c=cities().join('|');if(shown!=='jobs'){m.innerHTML=vJobs();m.dataset.c=c}else if(m.dataset.c!==c){m.dataset.c=c;$('#city').innerHTML=opt(cities(),F.city,'All places')}fillJobs()}
- else{document.body.style.overflow='';if($('#sf')&&shown===v&&!me)return;m.innerHTML=v==='people'?vPeople(r.id):{saved:vSaved,applications:vApps,employers:vEmp,account:vAccount,join:vJoin,how:vHow,desk:vDesk,login:()=>vSign('login'),signup:()=>vSign('signup')}[v]()}
+ else{document.body.style.overflow='';if($('#sf')&&shown===v&&!me)return;m.innerHTML=v==='people'?vPeople(r.id):{saved:vSaved,applications:vApps,employers:vEmp,account:vAccount,join:vJoin,how:vHow,desk:vDesk,login:()=>me?vAccount():vSign('login'),signup:()=>me?vAccount():vSign('signup')}[v]()}
  if(note&&v!=='jobs'&&v!=='how')m.insertAdjacentHTML('afterbegin',`<div class="w" style="padding-top:20px"><div class="banner" style="margin:0">${E(note)}</div></div>`);
  shown=v}
-const soon=()=>{clearTimeout(tick);tick=setTimeout(draw,16)};
-addEventListener('hashchange',()=>{collect();openAt='';const a=route(),jobsOnly=a.v==='jobs'&&shown==='jobs';if(!jobsOnly)scrollTo(0,0);if(a.v!=='people'){who='';stage=''}if(!WZ[a.v]&&a.v!=='login'&&a.v!=='signup')next='';draw()});
+const named=()=>{const t=$('#det.open .jd h2')||(route().v==='jobs'?null:$('#main h1'));document.title=(t?t.textContent+' | ':'')+'Northlane Jobs'};
+const soon=()=>{clearTimeout(tick);tick=setTimeout(()=>{draw();named()},16)};
+addEventListener('hashchange',()=>{collect();openAt='';const a=route(),jobsOnly=a.v==='jobs'&&shown==='jobs';if(a.v==='signup'&&a.id)shown='';if(!jobsOnly)scrollTo(0,0);if(a.v!=='people'){who='';stage=''}if(!WZ[a.v]&&a.v!=='login'&&a.v!=='signup')next='';draw();named();const h=$('#det.open .jd h2')||(jobsOnly?(innerWidth<=860?$(`.job[data-id="${CSS.escape(sel)}"]`):null):$('#main h1'));if(h){if(h.tagName!=='BUTTON')h.tabIndex=-1;h.focus({preventScroll:true})}});
 
 /* ---------- small dialogs ---------- */
 const dlg=$('#dlg');
-function ask(t,body,goText,fn,cls='p'){
+function ask(t,body,goText,fn,cls='p'){$('#toast').hidden=true;
  dlg.innerHTML=`<form novalidate><h2 id="dt">${E(t)}</h2>${body}<p class="err" role="alert"></p><div class="act"><button type="button" class="btn" data-a="x">Cancel</button><button class="btn ${cls}">${E(goText)}</button></div></form>`;
  const f=$('form',dlg);
  f.onsubmit=async e=>{e.preventDefault();const er=$('.err',f);er.textContent='';if(!check(f))return;
@@ -598,7 +592,7 @@ function ask(t,body,goText,fn,cls='p'){
  dlg.showModal();($('textarea',dlg)||$('.act .btn',dlg)).focus()}
 dlg.addEventListener('close',()=>{dlg.innerHTML=''});
 const act={
- open(b){sel=b.dataset.id;if(innerWidth>860&&route().v==='jobs'){if(location.hash.startsWith('#job-'))history.replaceState(null,'','#jobs');fillJobs();$('#det').scrollTop=0;$('.job[aria-current]')?.focus({preventScroll:true})}else location.hash='job-'+sel},
+ open(b){sel=b.dataset.id;if(innerWidth>860&&route().v==='jobs'){if(location.hash.startsWith('#job-'))history.replaceState(null,'','#jobs');fillJobs();named();$('#det').scrollTop=0;$('.job[aria-current]')?.focus({preventScroll:true})}else location.hash='job-'+sel},
  back(){location.hash='jobs'},
  field(b){F.f=b.dataset.f;$('#f').value=F.f;fillJobs();$('#res').scrollIntoView({block:'start'})},
  clear(){Object.assign(F,{q:'',f:'',city:'',sec:'',mode:'',lvl:'',min:'',sort:'new'});sel='';shown='';draw()},
@@ -607,18 +601,16 @@ const act={
  add(b){collect();const{v,id}=route();W[v+'|'+id].d[b.dataset.l].push({});wiz(v,id,true);const r=document.querySelectorAll(`[name^="${b.dataset.l}."][name$=".${b.dataset.l==='work'?'role':'deg'}"]`);r[r.length-1].focus()},
  del(b){collect();const{v,id}=route();W[v+'|'+id].d[b.dataset.l].splice(+b.dataset.i,1);wiz(v,id,true)},
  ret(){next=location.hash.slice(1)},
- withdraw(b){const id=b.dataset.id;ask('Withdraw this application?','<p>The employer will no longer see it after Northlane passes this on.</p>','Withdraw',async()=>{await edit('apps/'+me,d=>{if(d.items?.[id]){const{t,c}=d.items[id];d.items[id]={st:'withdrawn',at:Date.now(),t,c}}});return'Application withdrawn'})},
- wipe(){ask('Delete my CV and applications?','<p>This cannot be undone. Employers lose access after Northlane passes this on. Your saved jobs stay.</p>','Delete',async()=>{await db.doc('apps/'+me).delete();await edit(`data/users/${me}/profile`,d=>{delete d.p});return'Deleted'},'r')},
+ withdraw(b){const id=b.dataset.id;ask('Withdraw this application?','<p>The employer can no longer see your CV and message.</p>','Withdraw',async()=>{await edit('apps/'+me,d=>{if(d.items?.[id]){const{t,c}=d.items[id];d.items[id]={st:'withdrawn',at:Date.now(),t,c}}});return'Application withdrawn'})},
+ wipe(){ask('Delete my CV and applications?','<p>This cannot be undone. Employers can no longer see them. Your saved jobs stay.</p>','Delete',async()=>{await db.doc('apps/'+me).delete();await edit(`data/users/${me}/profile`,d=>{delete d.p});return'Deleted'},'r')},
  report(b){if(!me){next='job-'+b.dataset.id;location.hash='login';return}const id=b.dataset.id;ask('Report this job',ta('why','What is wrong?','',4,'required maxlength="1000"','For example: it asks for money, or it is not a real job.'),'Send report',async o=>{await edit('reports/'+me,d=>{(d.items??={})[id]={why:S(o.why,1000),at:Date.now()}});return'Thank you. Northlane will look at it.'})},
- close(b){const id=b.dataset.id;ask('Close this job?','<p>Nobody can apply after Northlane removes it. You keep the applications you have.</p>','Close job',async()=>{await edit('posts/'+me,d=>{if(d.items?.[id])d.items[id].st='closed'});return'Job closed'})},
+ close(b){const id=b.dataset.id;ask('Close this job?','<p>It is taken down at once. You keep the applications you have.</p>','Close job',async()=>{await edit('posts/'+me,d=>{if(d.items?.[id])d.items[id].st='closed'});return'Job closed'})},
  stage(b){stage=b.dataset.s;who='';draw()},
  person(b){who=b.dataset.k;draw();if(innerWidth<=860)scrollTo(0,0);const k=who,v=D.inbox[k]?.at;if(k&&!mv(k))edit('moves/'+me,d=>{if(d.m?.[k]?.a!==v)(d.m??={})[k]={s:'Viewed',at:Date.now(),a:v}}).catch(()=>{})},
- move(b){const s=b.dataset.s,k=who,a=D.inbox[k];if(!a)return;ask(s==='Interview'?'Invite to interview':s==='Offer'?'Make an offer':'Not selected',`<p>${E(a.name)}</p>`+ta('note','Message','',4,`${s==='Interview'?'required ':''}maxlength="1200"`,s==='Interview'?'Suggest a day, a time and a place.':''),s==='Not selected'?'Save answer':'Send',async o=>{await edit('moves/'+me,d=>{(d.m??={})[k]={s,note:S(o.note,1200),at:Date.now(),a:a.at}});return'Answer saved. Northlane passes it on.'})},
+ move(b){const s=b.dataset.s,k=who,a=D.inbox[k];if(!a)return;ask(s==='Interview'?'Invite to interview':s==='Offer'?'Make an offer':'Not selected',`<p>${E(a.name)} sees this at once under My applications.</p>`+ta('note','Message','',4,`${s==='Not selected'?'':'required '}maxlength="1200"`,s==='Interview'?'Suggest a day, a time and a place. Add your email or phone, so the person can answer you.':s==='Offer'?'Say what happens next. Add your email or phone, so the person can answer you.':''),'Send answer',async o=>{const x=await db.doc(`inbox/${me}/items/${k}`).get();if(!x.exists||nr(x.data().at)!==a.at){store.pull();throw{say:'Not sent. This person has withdrawn or applied again. Press Cancel and look at the list.'}}await edit('moves/'+me,d=>{(d.m??={})[k]={s,note:S(o.note,1200),at:Date.now(),a:a.at}});return'Answer sent'})},
  trash(){const k=who,a=D.inbox[k];if(!a)return;ask('Delete this application?',`<p>The CV and message from ${E(a.name)} are deleted from your account. This cannot be undone.</p>`,'Delete',async()=>{await db.doc(`inbox/${me}/items/${k}`).delete();who='';return'Application deleted'},'r')},
- deliver(b){if(delivering)return;delivering=true;const w=waiting();run(b,()=>deliver(w),'Passed on').then(()=>{delivering=false;soon()})},
  approve(b){const{u,id}=b.dataset,p=D.PO[u]?.items?.[id];if(!p)return;run(b,async()=>{
    const fresh=(await db.doc('posts/'+u).get()).data()?.items?.[id];if(fresh?.st!=='review'||fresh.ver!==p.ver)throw{say:'The employer has changed this job. Look at it again.'};
-   if(Object.entries(D.log.s||{}).some(([k,v])=>split(k)[1]===id&&v.e!==u))throw{say:'This job number belongs to another employer.'};
    const s=await db.doc('jobs/'+id).get();if(s.exists&&s.data().emp!==u)throw{say:'This job number belongs to another employer.'};
    await db.doc('jobs/'+id).set({...jobOf(p),emp:u,ver:p.ver,at:s.exists?s.data().at:Date.now()})},'Job is live')},
  reject(b){const{u,id}=b.dataset,p=D.PO[u]?.items?.[id];if(!p)return;ask('Do not approve this job',ta('why','Tell the employer why','',4,'required maxlength="800"'),'Send to employer',async o=>{await edit('updates/'+u,d=>{(d.posts??={})[id]={ver:p.ver,why:S(o.why,800)}});await db.doc('desk/v~'+key(u,id)).set({ver:p.ver});return'The employer can see the reason'},'r')},
@@ -628,7 +620,11 @@ const act={
  x(){dlg.close()},
  out(b){run(b,async()=>{await auth.signOut();location.hash='jobs';location.reload()})},
  gone(){ask('Delete my account?','<p>Your sign-in, CV, applications, company and jobs are deleted at once. This cannot be undone.</p>','Delete account',async()=>{await rpc('delete_me');keep(null);location.hash='jobs';location.reload()},'r')},
- invite(){ask('Invite people',`<p>Everyone with the code can make one account. The code works for 14 days.</p><label class="fld">How many people?<input name="n" type="number" min="1" max="50" value="1" required data-p="Write a number from 1 to 50."><span class="fe"></span></label>`,'Make a code',async o=>{const c=await rpc('create_invite',{uses:+o.n,days:14});setTimeout(()=>{dlg.innerHTML=`<form><h2 id="dt">Invitation code</h2><p>Copy it now. It is not shown again.</p><div class="inv">${E(c)}</div><p class="sub">For ${+o.n} ${+o.n===1?'person':'people'}, until ${dt(Date.now()+12096e5)}.</p><div class="act"><button type="button" class="btn p" data-a="x">Done</button></div></form>`;dlg.showModal()},60)})}};
+ see(b){const p=$('#sf [name=password]'),on=p.type==='password';p.type=on?'text':'password';b.textContent=on?'Hide password':'Show password';b.setAttribute('aria-pressed',on)},
+ async copy(b){const t=b.dataset.t;try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch{const r=document.createRange(),e=$('.inv');if(e){r.selectNodeContents(e);getSelection().removeAllRanges();getSelection().addRange(r)}b.textContent=e?'Press copy on your keyboard':'Could not copy'}},
+ async share(b){const j=D.jobs[b.dataset.id];if(!j)return;const url=SITE+'#job-'+j.id;if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:j.t+' at '+j.c,url})}catch{}return}try{await navigator.clipboard.writeText(url);toast('Link copied')}catch{toast('Could not copy the link')}},
+ async install(){const p=canInstall;if(!p)return;canInstall=null;p.prompt();await p.userChoice;soon()},
+ invite(){ask('Invite people',`<p>You get a link to send. It works for 14 days.</p><label class="fld">How many people can use it?<input name="n" type="number" min="1" max="50" value="1" required data-p="Write a number from 1 to 50."><span class="fe"></span></label>`,'Make a link',async o=>{const c=await rpc('create_invite',{uses:+o.n,days:14}),l=SITE+'#signup-'+c.replace(/-/g,'');setTimeout(()=>{dlg.innerHTML=`<form><h2 id="dt">Send this link</h2><p>Copy it now. It is not shown again.</p><div class="inv">${E(l)}</div><p class="sub" style="margin:0">For ${+o.n} ${+o.n===1?'person':'people'}, until ${dt(Date.now()+12096e5)}. Or give the code: <b class="nw">${E(c)}</b></p><div class="act"><button type="button" class="btn" data-a="x">Done</button><button type="button" class="btn p" data-a="copy" data-t="${E(l)}">Copy link</button></div></form>`;dlg.showModal();$('.btn.p',dlg).focus()},60)})}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)act[b.dataset.a](b)});
 document.addEventListener('submit',e=>{if(e.target.id==='wf'){e.preventDefault();forward(e.target)}if(e.target.id==='sf'){e.preventDefault();signNow(e.target)}if(e.target.id==='find'){e.preventDefault();F.q=$('#q').value;fillJobs();document.activeElement?.blur();$('#res').scrollIntoView({block:'start'})}});
 document.addEventListener('input',e=>{const t=e.target;if(t.id==='q'){F.q=t.value;fillJobs()}else if(t.getAttribute('aria-invalid')==='true'&&t.checkValidity()){t.setAttribute('aria-invalid','false');const f=t.closest('.fld,div')?.querySelector('.fe');if(f)f.textContent=''}});
@@ -645,7 +641,7 @@ async function role(){if(!ses)return;me=ses.id;
  try{const r=await rpc('my_role');roleBad=false;if(!r){await auth.signOut();me=null;location.reload();return}admin=r==='owner'}
  catch(e){roleBad=e?.code==='unavailable'||e?.code==='busy';if(!ses)me=null;else if(roleBad&&!ready.jobs)note='No connection. Check your internet. The page tries again by itself.'}}
 function desk(){if(!admin||deskOn)return;deskOn=true;
- watch(db.collection('apps'),'A',s=>{D.A=docs(s)});watch(db.collection('posts'),'PO',s=>{D.PO=docs(s)});watch(db.collection('moves'),'M',s=>{D.M=docs(s)});watch(db.collection('reports'),'R',s=>{D.R=Object.fromEntries(Object.entries(docs(s)).filter(([,d])=>ent(d.items).length))});watch(db.collection('desk'),'log',s=>{const L={s:{},v:{}};for(const d of s.docs){const k=d.id.slice(2);if(d.id.startsWith('s~'))L.s[k]=d.data();if(d.id.startsWith('v~'))L.v[k]=d.data().ver}D.log=L})}
+ watch(db.collection('posts'),'PO',s=>{D.PO=docs(s)});watch(db.collection('reports'),'R',s=>{D.R=Object.fromEntries(Object.entries(docs(s)).filter(([,d])=>ent(d.items).length))});watch(db.collection('desk'),'log',s=>{D.log={v:Object.fromEntries(s.docs.filter(d=>d.id.startsWith('v~')).map(d=>[d.id.slice(2),d.data().ver]))}})}
 const again=async()=>{if(!roleBad||!ses)return;await role();if(!roleBad){desk();soon()}};
 setInterval(again,15000);addEventListener('online',again);
 draw();
@@ -653,13 +649,15 @@ draw();
  db=store;
  await role();
  starting=false;
+ try{const x=JSON.parse(sessionStorage.getItem('nl_draft')||'null');if(me&&x?.u===me)Object.assign(W,x.W);else sessionStorage.removeItem('nl_draft')}catch{}
  watch(db.collection('jobs'),'jobs',s=>{D.jobs=Object.fromEntries(s.docs.map(d=>[d.id,{...d.data(),id:d.id}]))});
  if(me){
   const one=(p,k)=>watch(db.doc(p),k,s=>{D[k]=s.exists?s.data():{}});
   one(`data/users/${me}/profile`,'priv');one('apps/'+me,'apps');one('updates/'+me,'upd');one('posts/'+me,'post');one('moves/'+me,'move');
-  watch(db.collection(`inbox/${me}/items`),'inbox',s=>{D.inbox=docs(s)});
+  watch(db.collection(`inbox/${me}/items`),'inbox',s=>{D.inbox=Object.fromEntries(Object.entries(docs(s)).map(([k,x])=>[k,{...cut(x),job:S(x.job,40)}]))});
   desk()
  }
  store.pull();draw()})();
+if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script></body></html>
