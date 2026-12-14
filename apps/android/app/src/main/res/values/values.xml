@@ -12,7 +12,7 @@
     <color name="deep">#0F243B</color>
     <style name="App" parent="@android:style/Theme.Material.Light.NoActionBar">
         <item name="android:colorPrimary">@color/deep</item>
-        <item name="android:colorAccent">#2554DB</item>
+        <item name="android:colorAccent">#14283F</item>
         <item name="android:windowBackground">@android:color/white</item>
         <item name="android:statusBarColor">@android:color/white</item>
         <item name="android:navigationBarColor">@color/deep</item>

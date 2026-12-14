@@ -1,6 +1,6 @@
 // Keeps the page itself on the phone, so the app opens fast and also without a connection.
 // Jobs, CVs and sign-in are never stored here.
-const C = 'northlane-2', SHELL = ['index.html', 'manifest.webmanifest', 'img/ocean.jpg', 'img/aurora.jpg', 'icons/192.png'];
+const C = 'northlane-3', SHELL = ['index.html', 'manifest.webmanifest', 'icons/192.png'];
 addEventListener('install', e => e.waitUntil(caches.open(C).then(c => c.addAll(SHELL)).then(() => skipWaiting())));
 addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('northlane-') && x !== C).map(x => caches.delete(x)))).then(() => clients.claim())));
 addEventListener('fetch', e => {
