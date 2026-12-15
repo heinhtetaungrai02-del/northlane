@@ -6,7 +6,8 @@
 <link rel="icon" href="portal/icons/192.png">
 <title>Northlane: white-collar jobs in Norway</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#060a12">
+<script>document.documentElement.classList.add('js')</script>
 <meta name="description" content="Northlane is a job portal with only white-collar jobs in Norway. Every job shows its salary and is read by a person before it goes live.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -135,11 +136,102 @@ dialog::backdrop{background:rgba(20,32,47,.5)}
 @media(max-width:21.875em){h1{font-size:2rem}}
 #product{scroll-margin-top:-60px}
 @media(max-height:480px){.pin{padding-block:8px}.bars{margin-top:16px}.caps{margin-top:10px}}
+/* ---------- premium dark look ---------- */
+:root{color-scheme:dark;--bg:#060a12;--ink:#f2f5f9;--mute:#9aa6b8;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.16);--edge:rgba(255,255,255,.26);--fill:rgba(255,255,255,.05);--acc:#fff;--acc2:#e6ecff;--link:#9dbbff;--blue:#3d6dff;--teal:#33c2ad;--ease:cubic-bezier(.2,.8,.2,1)}
+body{background:var(--bg);color:var(--ink);overflow-x:clip}
+::selection{background:rgba(93,135,255,.4)}
+.skip{background:#fff;color:#0a1020}
+.btn{background:transparent;border-color:var(--line2);color:var(--ink);border-radius:999px;transition:background-color .2s,border-color .2s,box-shadow .3s,transform .2s var(--ease)}
+.btn:hover{background:rgba(255,255,255,.07);border-color:var(--edge)}
+.btn.p{background:#fff;border-color:#fff;color:#0a1020}.btn.p:hover{background:var(--acc2);border-color:var(--acc2);box-shadow:0 10px 34px -8px rgba(110,150,255,.6)}
+.btn:active{transform:scale(.97)}
+.sp{position:fixed;top:0;left:0;right:0;height:2px;z-index:40;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--blue),var(--teal));pointer-events:none}
+.top{background:rgba(6,10,18,.9);border-bottom-color:transparent;transition:border-color .3s,background-color .3s}.top.sc{border-bottom-color:var(--line)}
+.brand{color:var(--ink)}
+.hero{position:relative;isolation:isolate;padding-bottom:8px}
+.hero::before{content:"";position:absolute;inset:-64px 0 -200px;z-index:-2;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(60% 55% at 60% 10%,#000,transparent 75%);mask-image:radial-gradient(60% 55% at 60% 10%,#000,transparent 75%)}
+.glow{position:absolute;z-index:-1;left:0;right:0;top:-120px;height:1100px;pointer-events:none;background:radial-gradient(34% 40% at 72% 26%,rgba(61,109,255,.32),transparent 70%),radial-gradient(30% 36% at 88% 52%,rgba(51,194,173,.2),transparent 70%),radial-gradient(40% 30% at 30% 70%,rgba(110,90,255,.12),transparent 70%)}
+.hero h1,section .sh h2,.price h2,.stats b{background:linear-gradient(180deg,#fff 35%,#a7b6cc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1{font-size:clamp(2.75rem,7.4vw,5.75rem);letter-spacing:-.045em;line-height:1.02;max-width:11.5em}
+.lead{color:var(--mute)}
+.facts li{border:1px solid var(--line);border-radius:999px;padding:5px 14px;background:rgba(255,255,255,.03)}.facts{gap:10px}
+.side{border-color:var(--line)}
+/* numbers */
+.stats-s{padding-top:96px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line)}
+.stats li{padding:36px 28px 34px;border-left:1px solid var(--line)}.stats li:first-child{border-left:0;padding-left:0}
+.stats b{display:block;font-weight:600;font-size:clamp(2.75rem,5.2vw,4.25rem);line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.stats i{font-style:normal}.stats p{margin-top:12px;color:var(--mute);font-size:0.9375rem;max-width:16em}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* fields that slide past */
+.fw{max-width:1072px;margin:64px auto 0;padding-inline:0}.fields{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.fields .tr{display:flex;width:max-content}
+.fields ul{display:flex;gap:12px;padding-right:12px}
+.fields li{white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:12px 22px;font-size:1rem;color:#cdd6e2;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015))}
+.fields li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;margin:0 10px 2px 0;background:linear-gradient(135deg,var(--blue),var(--teal))}
+/* glass cards that light up */
+.g3{gap:16px}
+.g3 li{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:18px;padding:26px 26px 28px;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));transition:transform .35s var(--ease),border-color .35s}
+.g3 li::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(340px circle at var(--x,50%) var(--y,-20%),rgba(93,135,255,.18),transparent 65%);opacity:0;transition:opacity .35s}
+.g3 li:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.18)}.g3 li:hover::before{opacity:1}
+.g3 h3{position:relative}.g3 p{position:relative}
+.defs li,.defs li:last-child{border-color:var(--line)}
+.jobs a,.jobs li:last-child a,.faq details,.faq details:last-child{border-color:var(--line)}
+.jobs a{transition:background-color .25s,padding .35s var(--ease)}.jobs a:hover{background:rgba(255,255,255,.035);padding-inline:14px}
+.phones .shot{border-color:var(--line);transition:transform .4s var(--ease),box-shadow .4s}.phones li:hover .shot{transform:translateY(-6px);box-shadow:0 24px 50px -20px rgba(61,109,255,.45)}
+.price{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:26px;padding:56px;background:radial-gradient(620px circle at 0% 0%,rgba(61,109,255,.2),transparent 60%),radial-gradient(520px circle at 100% 100%,rgba(51,194,173,.15),transparent 60%),rgba(255,255,255,.02)}
+.ph{position:relative}.ph .pi{overflow:hidden;border-radius:18px}.ph img{border-radius:0;transform:scale(1.12);will-change:transform}
+/* the laptop on a dark desk */
+.dev::before{content:"";position:absolute;z-index:-1;left:-8%;right:-8%;top:6%;bottom:-18%;background:radial-gradient(closest-side,rgba(61,109,255,.34),rgba(51,194,173,.1) 60%,transparent);pointer-events:none}
+.lid{background:#0b0f16;border-color:#3a4352}
+.base{background:linear-gradient(#d5dae2,#9aa3b0 55%,#6b7482);box-shadow:0 22px 40px -16px rgba(0,0,0,.7)}.base::before{background:#8c95a2}
+.side-ph{border-color:#0b0f16;box-shadow:0 0 0 1px #3a4352,0 24px 48px -16px rgba(0,0,0,.7)}
+.bars i{background:var(--line2)}.bars i.on{background:linear-gradient(90deg,var(--blue),var(--teal))}
+/* search */
+.find{background:rgba(255,255,255,.035);border-color:var(--edge)}
+.find select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%239aa6b8' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E")}
+.find option{color:#14202f;background:#fff}.find ::placeholder{color:#7d8899}
+/* questions open smoothly */
+.faq{interpolate-size:allow-keywords}
+.faq details::details-content{height:0;overflow:clip;transition:height .4s var(--ease),content-visibility .4s allow-discrete}
+.faq details[open]::details-content{height:auto}
+.faq summary::after{transition:transform .3s var(--ease),margin .3s}
+/* legal window */
+dialog{background:#0c1322;color:var(--ink);border:1px solid var(--line)}
+.dh{background:#0c1322;border-color:var(--line)}
+.legal :is(p,ul){color:#b8c2d0}.hl{color:#14202f}
+footer{border-color:var(--line)}
+@media(max-width:62.5em){.mi a:not(.btn){border-color:var(--line)}}
+@media(max-width:53.75em){.stats{grid-template-columns:1fr 1fr}.stats li:nth-child(3){border-left:0;padding-left:0}.stats li:nth-child(n+3){border-top:1px solid var(--line)}.stats-s{padding-top:72px}}
+@media(max-width:37.5em){.hero h1{font-size:clamp(2.375rem,11vw,3.25rem)}.stats li{padding:26px 14px 24px}.stats li:nth-child(odd){padding-left:0}.stats b{font-size:2.5rem}.stats p{font-size:0.875rem}
+ .price{padding:32px 24px;border-radius:20px}.fw{margin-top:44px}.fields li{padding:10px 18px;font-size:0.9375rem}
+ .lid{box-shadow:0 0 0 1px #3a4352}.ph .pi{border-radius:0}.jobs a:hover{padding-inline:0}}
+/* motion */
+@media(prefers-reduced-motion:no-preference){
+ .glow{animation:aurora 18s ease-in-out infinite alternate}
+ @keyframes aurora{50%{transform:translate3d(-3%,2%,0) scale(1.06)}to{transform:translate3d(2%,-2%,0) scale(.97)}}
+ .js .hero .w>*{animation:up 1s var(--ease) both}
+ .js .hero .w>:nth-child(2){animation-delay:.08s}.js .hero .w>:nth-child(3){animation-delay:.16s}.js .hero .w>:nth-child(4){animation-delay:.24s}.js .hero .w>:nth-child(5){animation-delay:.32s}
+ @keyframes up{from{opacity:0;transform:translateY(26px)}}
+ .js .fields.run .tr{animation:slide 48s linear infinite}.fields:hover .tr{animation-play-state:paused}
+ @keyframes slide{to{transform:translateX(-50%)}}
+ .js .rv{opacity:0;transform:translateY(30px);transition:opacity 1s var(--ease) var(--d,0s),transform 1s var(--ease) var(--d,0s)}
+ .js .rv.in{opacity:1;transform:none}
+}
+@media(prefers-reduced-motion:reduce){.fields{-webkit-mask-image:none;mask-image:none}.fields .tr{width:auto}.fields ul{flex-wrap:wrap}.fields ul+ul{display:none}}
+
+.fp{display:none;margin:14px 0 0 auto;border:1px solid var(--line);background:none;color:var(--mute);border-radius:999px;padding:6px 14px;font-size:0.875rem;min-height:36px}.fp:hover{color:var(--ink);border-color:var(--line2)}
+@media(max-width:70em){.fw{margin-inline:24px}}@media(max-width:37.5em){.fw{margin-inline:20px}}
+@media(prefers-reduced-motion:no-preference){.js .fp{display:block}.fields.stop .tr,.fields:focus-within .tr{animation-play-state:paused}}
+html:not(.js) .fields{-webkit-mask-image:none;mask-image:none}html:not(.js) .fields .tr{width:auto}html:not(.js) .fields ul{flex-wrap:wrap}html:not(.js) .fields ul+ul{display:none}
+@media(prefers-reduced-motion:reduce){.faq details::details-content,.g3 li,.g3 li::before,.phones .shot,.jobs a,.btn{transition:none}.g3 li:hover,.phones li:hover .shot,.btn:active{transform:none}.jobs a:hover{padding-inline:0}}
+@media print{.rv{opacity:1!important;transform:none!important}body{background:#fff;color:#14202f}.hero h1,section .sh h2,.price h2,.stats b{background:none;color:#14202f}.glow,.sp,.hero::before,.fp{display:none}.fields{mask-image:none;-webkit-mask-image:none}.fields .tr{width:auto}.fields ul{flex-wrap:wrap}.fields ul+ul{display:none}}
 </style>
 <noscript><style>main [data-for][hidden],[data-ld][hidden]{display:block!important}dialog{display:block;position:static;max-height:none;margin:40px auto}.dh{position:static}.ham,.x,.lt{display:none!important}</style></noscript>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
+<div class="sp" aria-hidden="true"></div>
 <header class="top"><div class="w">
  <a class="brand" href="#top" data-home aria-label="Northlane home"><svg viewBox="0 0 236 18" aria-hidden="true"><path d="M0 17h88l18-15 9 8 7-5 14 12h100" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>NORTHLANE</a>
  <nav class="links" aria-label="Main" data-for="hire"><a href="#product">How it works</a><a href="#tour">For applicants</a><a href="#trust">Privacy</a><a href="#pricing">Price</a><a href="#faq">FAQ</a></nav>
@@ -152,7 +244,7 @@ dialog::backdrop{background:rgba(20,32,47,.5)}
 
 <main id="main" tabindex="-1">
 <div id="top" data-for="hire">
-<div class="hero"><div class="w">
+<div class="hero"><div class="glow" aria-hidden="true"></div><div class="w">
  <div class="side" role="group" aria-label="Who is this for?"><a href="#top" data-side="hire" aria-current=page>For employers</a><a href="#seekers" data-side="seek">For job seekers</a></div>
  <h1>Hiring that feels simple.</h1>
  <p class="lead">The job portal made only for white-collar jobs in Norway. Post a job with the salary shown, read each CV and answer every applicant in one place.</p>
@@ -161,11 +253,12 @@ dialog::backdrop{background:rgba(20,32,47,.5)}
 </div></div>
 
 <section id="product" class="show" aria-label="How it works"><div class="stage"><div class="pin"><div class="dev"><div class="lap"><div class="lid"><div class="scr"><picture class=on><source media="(max-width:600px)" srcset="img/app/p-e-jobs.jpg" width="720" height="1464"><img src="img/app/l-jobs.jpg" width="1600" height="1000" alt="Northlane for employers: see everything"></picture><picture><source media="(max-width:600px)" srcset="img/app/p-e-post.jpg" width="720" height="1464"><img src="img/app/l-post.jpg" width="1600" height="1000" alt="Northlane for employers: post a job"></picture><picture><source media="(max-width:600px)" srcset="img/app/p-e-person.jpg" width="720" height="1464"><img src="img/app/l-person.jpg" width="1600" height="1000" alt="Northlane for employers: read applicants"></picture><picture><source media="(max-width:600px)" srcset="img/app/p-e-answer.jpg" width="720" height="1464"><img src="img/app/l-answer.jpg" width="1600" height="1000" alt="Northlane for employers: answer everyone"></picture></div></div><div class="base"></div></div><div class="side-ph" aria-hidden="true"><img src="img/app/p-s-apps.jpg" width="720" height="1464" alt="" loading="lazy"></div></div><div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div><ol class="caps"><li class=on><h3>See everything</h3><p>Every job and every new applicant on one page.</p></li><li><h3>Post a job</h3><p>Four short steps, with the salary shown. Ask up to three questions.</p></li><li><h3>Read applicants</h3><p>CV, message and answers in one place. No match scores. You decide.</p></li><li><h3>Answer everyone</h3><p>Invite, make an offer or say no. The applicant sees it under My applications.</p></li></ol></div></div><p class="note c">The pictures show the real app with example people and companies.</p></section>
+<section class="stats-s" aria-label="Northlane in numbers"><div class="w"><ul class="stats"><li><b aria-hidden="true"><i data-n="100">100</i>%</b><span class="vh">100% </span><p>of jobs show the salary</p></li><li><b aria-hidden="true"><i data-n="8">8</i></b><span class="vh">8 </span><p>white-collar fields, and nothing else</p></li><li><b aria-hidden="true"><i data-n="4">4</i></b><span class="vh">4 </span><p>short steps to post a job</p></li><li><b aria-hidden="true"><i data-n="0">0</i> kr</b><span class="vh">0 kr </span><p>to post a job today</p></li></ul></div></section>
 
 <section id="verify"><div class="w two">
  <div class="sh"><h2>Only white-collar jobs. Each one read by a person.</h2><p>Finance, HR, legal, sales and marketing, IT, engineering, project management and administration. People trust a job more when someone has looked at it.</p></div>
  <ul class="defs"><li><h3>Company details first</h3><p>An employer gives the company name, the 9-digit organisation number and a contact person before posting.</p></li><li><h3>A person reads the job</h3><p>Nothing is approved automatically.</p></li><li><h3>White-collar, with salary</h3><p>Trade, production, warehouse, driving, shift and hourly jobs are not approved. Every job shows its salary.</p></li><li><h3>Reports are read</h3><p>Anyone with an account can report a job. Northlane can remove a job at any time.</p></li></ul>
-</div></section>
+</div><div class="fw"><div class="fields" role="group" aria-label="The eight white-collar fields"><div class="tr"><ul><li>Finance &amp; accounting</li><li>HR &amp; recruitment</li><li>Legal &amp; compliance</li><li>Sales &amp; marketing</li><li>IT &amp; software</li><li>Engineering</li><li>Project &amp; management</li><li>Administration</li></ul><ul aria-hidden="true"><li>Finance &amp; accounting</li><li>HR &amp; recruitment</li><li>Legal &amp; compliance</li><li>Sales &amp; marketing</li><li>IT &amp; software</li><li>Engineering</li><li>Project &amp; management</li><li>Administration</li></ul></div></div><button type="button" class="fp" aria-pressed="false">Pause</button></div></section>
 
 <section id="tour"><div class="w"><div class="sh"><h2>What your applicants see.</h2><p>The same app, on a phone or a computer. There is nothing to install.</p></div><ul class="phones" tabindex="0" aria-label="Four screens from the app"><li><div class="shot"><img src="img/app/p-s-home.jpg" width="720" height="1464" alt="Job search on a phone" loading="lazy"></div><h3>Find a job</h3><p>Search by job, field, place or salary. Save the ones you like.</p></li><li><div class="shot"><img src="img/app/p-s-job.jpg" width="720" height="1464" alt="A job page on a phone with the salary at the top" loading="lazy"></div><h3>Read it</h3><p>Salary, place and level first, then the description.</p></li><li><div class="shot"><img src="img/app/p-s-apply.jpg" width="720" height="1464" alt="Writing a message to an employer on a phone" loading="lazy"></div><h3>Apply</h3><p>Check the CV, write a short message and send.</p></li><li><div class="shot"><img src="img/app/p-s-apps.jpg" width="720" height="1464" alt="My applications on a phone, with an interview answer" loading="lazy"></div><h3>Follow it</h3><p>Applied, viewed, interview or offer, with the employer’s message.</p></li></ul></div></section>
 
@@ -175,23 +268,24 @@ dialog::backdrop{background:rgba(20,32,47,.5)}
 </div></section>
 
 <section id="pricing"><div class="w"><div class="price"><div><h2>Free for everyone today.</h2><p>There is nothing to pay on Northlane today. If that changes, you see the price before you choose anything.</p></div><a class="btn p" href="portal/index.html#join-employer">Create employer account</a></div></div></section>
-<section><div class="w"><figure class="ph"><img src="img/ocean.jpg" width="1600" height="1200" loading="lazy" alt="Red wooden houses by the sea below a snowy mountain in Hamnøy, Lofoten"><figcaption>Hamnøy, Lofoten. Photo: <a href="https://commons.wikimedia.org/wiki/File:Hamnoy_-_Lofoten,_Norway_-_Seascape_photography_(49568951078).jpg" target="_blank" rel="noopener">Giuseppe Milo</a>, resized, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a></figcaption></figure></div></section>
+<section><div class="w"><figure class="ph"><div class="pi"><img src="img/ocean.jpg" width="1600" height="1200" loading="lazy" alt="Red wooden houses by the sea below a snowy mountain in Hamnøy, Lofoten"></div><figcaption>Hamnøy, Lofoten. Photo: <a href="https://commons.wikimedia.org/wiki/File:Hamnoy_-_Lofoten,_Norway_-_Seascape_photography_(49568951078).jpg" target="_blank" rel="noopener">Giuseppe Milo</a>, resized, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a></figcaption></figure></div></section>
 <section id="faq" class="end2"><div class="w two"><div class="sh"><h2>Questions from employers</h2></div><div class="faq"><details><summary>Who can use Northlane now?</summary><p>Anyone can look at the jobs. You need an invitation code to create an account.</p></details><details><summary>What does it cost?</summary><p>Nothing today, for employers and job seekers. If employers have to pay later, you see the price before you choose anything.</p></details><details><summary>What kinds of jobs can I post?</summary><p>White-collar jobs: finance, HR, legal, sales and marketing, IT, engineering, project and office roles. Trade, production, warehouse, driving, shift and hourly jobs are not approved.</p></details><details><summary>What do I need to post a job?</summary><p>A company account with your 9-digit organisation number and a contact person. Then the job, the salary and a description.</p></details><details><summary>When does my job go live?</summary><p>After a person at Northlane has read and approved it. You can follow the status under My jobs.</p></details><details><summary>Who can see the applications?</summary><p>The applicant and your company. They come to you at once.</p></details><details><summary>Does AI choose people for me?</summary><p>No. There are no match scores, and nobody is rejected automatically. You read the CVs and decide.</p></details><details><summary>Can I change a job after it is live?</summary><p>Yes. Northlane reads the change before it shows. You can also close the job at any time.</p></details></div></div></section>
 </div>
 
 <div id="seekers" data-for="seek" hidden>
-<div class="hero"><div class="w">
+<div class="hero"><div class="glow" aria-hidden="true"></div><div class="w">
  <div class="side" role="group" aria-label="Who is this for?"><a href="#top" data-side="hire">For employers</a><a href="#seekers" data-side="seek" aria-current=page>For job seekers</a></div>
  <h1>White-collar work that fits you.</h1>
  <p class="lead">Office jobs across Norway, all with the salary shown. Write your CV once, apply in three steps and see where your application stands.</p>
  <form class="find" action="portal/index.html" id="find"><label>Job or skill<input name="q" placeholder="Accountant" autocomplete="off" enterkeyhint="search"></label><label>Place<select name="city"><option value="">All places</option><option>Oslo</option><option>Bergen</option><option>Trondheim</option><option>Stavanger</option><option>Remote</option></select></label><button class="btn p">Search jobs</button></form>
  <ul class="facts"><li>Free for job seekers</li><li>Salary on every job</li><li>By invitation</li></ul>
 </div></div>
+<section class="stats-s" aria-label="Northlane in numbers"><div class="w"><ul class="stats"><li><b aria-hidden="true"><i data-n="0">0</i> kr</b><span class="vh">0 kr </span><p>to find a job and apply, always</p></li><li><b aria-hidden="true"><i data-n="3">3</i></b><span class="vh">3 </span><p>short steps to apply</p></li><li><b aria-hidden="true"><i data-n="100">100</i>%</b><span class="vh">100% </span><p>of jobs show the salary</p></li><li><b aria-hidden="true"><i data-n="5">5</i></b><span class="vh">5 </span><p>clear statuses you can follow</p></li></ul></div></section>
 
 <section id="s-jobs"><div class="w"><div class="sh"><h2>Jobs, salary included.</h2><p>These are example jobs with made-up companies. Salaries are for a year.</p></div>
  <ul class="jobs"><li><a href="portal/index.html#job-ex01"><span><b style="color:var(--ink);font-size:17px">Financial controller</b>Kvist Finans, example job</span><span class="pl">Bergen, hybrid</span><span class="sal">kr 780 000 – 900 000</span></a></li><li><a href="portal/index.html#job-ex02"><span><b style="color:var(--ink);font-size:17px">HR business partner</b>Havlys Helse, example job</span><span class="pl">Oslo, hybrid</span><span class="sal">kr 750 000 – 870 000</span></a></li><li><a href="portal/index.html#job-ex03"><span><b style="color:var(--ink);font-size:17px">Senior frontend engineer</b>Bergtind Systems, example job</span><span class="pl">Anywhere in Norway</span><span class="sal">kr 780 000 – 900 000</span></a></li><li><a href="portal/index.html#job-ex04"><span><b style="color:var(--ink);font-size:17px">Legal counsel</b>Skarvhavet Energi, example job</span><span class="pl">Stavanger, hybrid</span><span class="sal">kr 850 000 – 990 000</span></a></li><li><a href="portal/index.html#job-ex05"><span><b style="color:var(--ink);font-size:17px">Marketing manager</b>Solbris Handel, example job</span><span class="pl">Oslo, hybrid</span><span class="sal">kr 760 000 – 880 000</span></a></li><li><a href="portal/index.html#job-ex06"><span><b style="color:var(--ink);font-size:17px">Project manager, offshore wind</b>Vindrygg Kraft, example job</span><span class="pl">Bergen, hybrid</span><span class="sal">kr 950 000 – 1 100 000</span></a></li></ul>
  <div class="more"><a class="btn" href="portal/index.html#jobs">See all jobs</a></div>
-</div></section>
+</div><div class="fw"><div class="fields" role="group" aria-label="The eight white-collar fields"><div class="tr"><ul><li>Finance &amp; accounting</li><li>HR &amp; recruitment</li><li>Legal &amp; compliance</li><li>Sales &amp; marketing</li><li>IT &amp; software</li><li>Engineering</li><li>Project &amp; management</li><li>Administration</li></ul><ul aria-hidden="true"><li>Finance &amp; accounting</li><li>HR &amp; recruitment</li><li>Legal &amp; compliance</li><li>Sales &amp; marketing</li><li>IT &amp; software</li><li>Engineering</li><li>Project &amp; management</li><li>Administration</li></ul></div></div><button type="button" class="fp" aria-pressed="false">Pause</button></div></section>
 
 <section id="s-how"><div class="w"><div class="sh"><h2>Always know where you stand.</h2><p>Write your CV once and use it for every application. On a phone or a computer.</p></div></div><div class="stage"><div class="pin"><div class="dev"><div class="lap"><div class="lid"><div class="scr"><picture class=on><source media="(max-width:600px)" srcset="img/app/p-s-home.jpg" width="720" height="1464"><img src="img/app/l-list.jpg" width="1600" height="1000" alt="Northlane for job seekers: find a job"></picture><picture><source media="(max-width:600px)" srcset="img/app/p-s-job.jpg" width="720" height="1464"><img src="img/app/l-job.jpg" width="1600" height="1000" alt="Northlane for job seekers: read it"></picture><picture><source media="(max-width:600px)" srcset="img/app/p-s-apply.jpg" width="720" height="1464"><img src="img/app/l-apply.jpg" width="1600" height="1000" alt="Northlane for job seekers: apply"></picture><picture><source media="(max-width:600px)" srcset="img/app/p-s-apps.jpg" width="720" height="1464"><img src="img/app/l-apps.jpg" width="1600" height="1000" alt="Northlane for job seekers: follow it"></picture></div></div><div class="base"></div></div><div class="side-ph" aria-hidden="true"><img src="img/app/p-s-apps.jpg" width="720" height="1464" alt="" loading="lazy"></div></div><div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div><ol class="caps"><li class=on><h3>Find a job</h3><p>Search by job, field, place or salary. Save the ones you like.</p></li><li><h3>Read it</h3><p>Salary, place and level first, then the description.</p></li><li><h3>Apply</h3><p>Check your CV, write a short message and send.</p></li><li><h3>Follow it</h3><p>Applied, viewed, interview or offer, with the employer’s message.</p></li></ol></div></div><p class="note c">The pictures show the real app with example people and companies.</p></section>
 
@@ -206,7 +300,7 @@ dialog::backdrop{background:rgba(20,32,47,.5)}
 </div></section>
 
 <section id="s-price"><div class="w"><div class="price"><div><h2>Free for job seekers.</h2><p>You never pay to find a job, apply or get an answer on Northlane.</p></div><a class="btn p" href="portal/index.html#join-seeker">Create account</a></div></div></section>
-<section><div class="w"><figure class="ph"><img src="img/ocean.jpg" width="1600" height="1200" loading="lazy" alt="Red wooden houses by the sea below a snowy mountain in Hamnøy, Lofoten"><figcaption>Hamnøy, Lofoten. Photo: <a href="https://commons.wikimedia.org/wiki/File:Hamnoy_-_Lofoten,_Norway_-_Seascape_photography_(49568951078).jpg" target="_blank" rel="noopener">Giuseppe Milo</a>, resized, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a></figcaption></figure></div></section>
+<section><div class="w"><figure class="ph"><div class="pi"><img src="img/ocean.jpg" width="1600" height="1200" loading="lazy" alt="Red wooden houses by the sea below a snowy mountain in Hamnøy, Lofoten"></div><figcaption>Hamnøy, Lofoten. Photo: <a href="https://commons.wikimedia.org/wiki/File:Hamnoy_-_Lofoten,_Norway_-_Seascape_photography_(49568951078).jpg" target="_blank" rel="noopener">Giuseppe Milo</a>, resized, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a></figcaption></figure></div></section>
 <section id="s-faq" class="end2"><div class="w two"><div class="sh"><h2>Questions from job seekers</h2></div><div class="faq"><details><summary>Does it cost anything?</summary><p>No. Job seekers never pay to find a job, apply or get an answer on Northlane.</p></details><details><summary>How do I create an account?</summary><p>Press Create account. You need an invitation code. Then choose an email and a password.</p></details><details><summary>Can I upload my CV file?</summary><p>Not yet. You write your CV in the portal once and use it for every application. You can also add a link, for example to your own page.</p></details><details><summary>What kinds of jobs are on Northlane?</summary><p>White-collar jobs only: finance and accounting, HR, legal, sales and marketing, IT, engineering, project management and administration. There are no trade, shift or hourly jobs.</p></details><details><summary>Who can see my CV?</summary><p>Only you, until you apply. Then that employer can see it.</p></details><details><summary>How do I know what happened to my application?</summary><p>Open My applications. You see if it is viewed, if you are invited to an interview or get an offer, and the employer’s message. Northlane does not send emails yet.</p></details><details><summary>How do I spot a fake job?</summary><p>Be careful if anyone asks you to pay, wants your BankID or bank details before a written offer, moves the conversation to WhatsApp or Telegram, or asks you to move money or parcels. Press Report this job in the portal if something looks wrong.</p></details><details><summary>How do I delete my data?</summary><p>Open My account and choose Delete my account. To keep your sign-in, choose Delete my CV and applications instead. You can also withdraw one application at a time.</p></details></div></div></section>
 </div>
 </main>
@@ -295,6 +389,19 @@ function move(){if(!busy){busy=true;requestAnimationFrame(frame)}}
 if(stages.length)for(const t of['scroll','resize'])addEventListener(t,move,{passive:true});
 addEventListener('hashchange',()=>{route();for(const s of stages)s.o=-1;frame()});
 route(true);if(stages.length)frame();
+/* premium motion: rise in, count up, slide, light up */
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,sp=$('.sp');
+function count(el){const t=+el.dataset.n;if(calm||t<2)return;const t0=performance.now(),d=1400;const go=now=>{const k=Math.min(1,(now-t0)/d),v=Math.round(t*(1-Math.pow(1-k,4)));el.textContent=v;if(k<1)requestAnimationFrame(go)};el.textContent=0;requestAnimationFrame(go)}
+if(!calm&&'IntersectionObserver' in window){
+ const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const t=e.target;io.unobserve(t);t.classList.add('in');t.querySelectorAll('[data-n]').forEach(count);t.addEventListener('transitionend',()=>{t.classList.remove('rv','in');t.style.removeProperty('--d')},{once:true})}},{rootMargin:'0px 0px -10% 0px'});
+ for(const g of $$('main section .sh,.g3,.defs,.phones,.jobs,.faq,.price,.ph,.stats,.note:not(.c),.more')){const k=g.matches('.g3,.defs,.phones,.jobs,.stats')?[...g.children]:[g];k.forEach((x,i)=>{x.classList.add('rv');x.style.setProperty('--d',Math.min(i,6)*.08+'s');io.observe(x)})}
+ const fo=new IntersectionObserver(es=>{for(const e of es)e.target.classList.toggle('run',e.isIntersecting)});$$('.fields').forEach(f=>fo.observe(f));
+}
+for(const b of $$('.fp'))b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));b.textContent=on?'Play':'Pause';b.previousElementSibling.classList.toggle('stop',on)});
+document.addEventListener('pointermove',e=>{const c=e.target.closest?.('.g3 li');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')},{passive:true});
+let lazy=false;function deco(){lazy=false;const h=document.documentElement,m=h.scrollHeight-innerHeight;sp.style.transform=`scaleX(${m>0?scrollY/m:0})`;bar.classList.toggle('sc',scrollY>8);
+ if(!calm)for(const i of $$('.ph img')){const r=i.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)continue;const k=(r.top+r.height/2-innerHeight/2)/innerHeight;i.style.transform=`scale(1.12) translateY(${(k*-6).toFixed(2)}%)`}}
+addEventListener('scroll',()=>{if(!lazy){lazy=true;requestAnimationFrame(deco)}},{passive:true});addEventListener('resize',deco);deco();
 </script>
 </body>
 </html>
