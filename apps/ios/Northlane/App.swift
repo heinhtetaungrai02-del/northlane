@@ -130,6 +130,7 @@ final class Portal: UIViewController, WKNavigationDelegate, WKScriptMessageHandl
         c.userContentController.add(Weak(self), name: "nl")
         web = WKWebView(frame: .zero, configuration: c)
         web.navigationDelegate = self; web.allowsBackForwardNavigationGestures = true; web.allowsLinkPreview = false
+        web.scrollView.keyboardDismissMode = .interactive
         web.scrollView.contentInsetAdjustmentBehavior = .never; web.isOpaque = false; web.backgroundColor = .white
         web.translatesAutoresizingMaskIntoConstraints = false; view.addSubview(web)
         var top = view.safeAreaLayoutGuide.topAnchor
@@ -161,6 +162,8 @@ final class Portal: UIViewController, WKNavigationDelegate, WKScriptMessageHandl
         switch k {
         case "hello": ready = true; tellAlerts()
         case "copy": if let t = b["text"] as? String { UIPasteboard.general.string = t }
+        case "tap": // a light touch under the finger
+            if b["s"] as? String == "select" { UISelectionFeedbackGenerator().selectionChanged() } else { UIImpactFeedbackGenerator(style: .light).impactOccurred() }
         case "settings": if let u = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(u) }
         case "share":
             guard let s = b["url"] as? String, let u = URL(string: s) else { return }

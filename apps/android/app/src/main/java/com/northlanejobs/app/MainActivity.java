@@ -15,6 +15,7 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.provider.Settings;
+import android.view.HapticFeedbackConstants;
 import android.view.ViewGroup;
 import android.view.WindowInsets;
 import android.webkit.JavascriptInterface;
@@ -148,6 +149,7 @@ public class MainActivity extends Activity {
     private void ask(JSONObject o) {
         switch (o.optString("k")) {
             case "hello": tell(); break;
+            case "tap": web.performHapticFeedback("select".equals(o.optString("s")) ? HapticFeedbackConstants.CLOCK_TICK : HapticFeedbackConstants.VIRTUAL_KEY); break;
             case "copy":
                 getSystemService(ClipboardManager.class).setPrimaryClip(ClipData.newPlainText("Northlane", o.optString("text")));
                 break;

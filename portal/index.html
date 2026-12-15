@@ -196,6 +196,57 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}footer 
 @media(max-width:380px){#det.open .act.main .btn{padding:0 8px;font-size:14px}}
 @media(prefers-reduced-motion:no-preference){#toast{animation:up .2s}@keyframes up{from{opacity:0;translate:0 8px}}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ---------- motion and phone polish ---------- */
+html{-webkit-tap-highlight-color:transparent}
+nav a,.btn,.sv,.job,.pl,.chips button{-webkit-touch-callout:none}
+nav,.btn,.chips,.sv{-webkit-user-select:none;user-select:none}
+header{transition:border-color .25s}html:not(.sc) header{border-bottom-color:transparent}
+.pill{display:none}
+.sk{display:grid}.skr{display:flex;gap:14px;padding:18px 14px;border-bottom:1px solid var(--line)}.skr>i{width:40px;height:40px;border-radius:8px;flex:none}
+.skr>span{flex:1;display:grid;gap:9px;padding-top:2px}.skr b{display:block;height:12px;border-radius:6px;width:62%}.skr b+b{width:40%}.skr b+b+b{width:52%;margin-top:6px}
+.skr>i,.skr b{background:linear-gradient(90deg,#f0f2f4 30%,#f8f9fa 50%,#f0f2f4 70%) 0 0/300% 100%}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.prog li{position:relative}.prog li[aria-current]{border-color:var(--line2)}
+.prog li[aria-current]::before{content:"";position:absolute;left:0;right:0;top:-2px;height:2px;background:var(--ink);transform-origin:left}
+@media(max-width:860px){
+ .btn{border-radius:10px}
+ nav .pill{display:block;position:absolute;left:0;z-index:-1;border-radius:14px;background:#eef1f4;pointer-events:none}
+ nav a[aria-current] .ic{stroke-width:1.9}
+ dialog{width:100%;max-width:none;margin:auto 0 0;border-radius:18px 18px 0 0;max-height:calc(100dvh - 40px);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -8px 40px rgba(16,26,40,.14)}
+ dialog form{padding:26px 20px 18px}dialog .act{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px}dialog .act .btn{min-height:48px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .btn,.sv,.chips button{transition:background-color .15s,border-color .15s,color .15s,transform .18s cubic-bezier(.2,.8,.2,1)}
+ .btn:active:not(:disabled),.sv:active,.chips button:active{transform:scale(.96)}
+ .job,.pl{transition:background-color .2s,transform .22s cubic-bezier(.2,.8,.2,1)}
+ .job:active,.pl:active{transform:scale(.985);background:var(--fill)}
+ nav a{transition:color .2s}
+ .skr>i,.skr b{animation:shine 1.4s linear infinite}@keyframes shine{to{background-position:-300% 0}}
+ .prog li[aria-current]::before{animation:bar .6s cubic-bezier(.2,.8,.2,1)}@keyframes bar{from{transform:scaleX(0)}}
+ dialog[open]{animation:pop .28s cubic-bezier(.2,.8,.2,1)}dialog[open]::backdrop{animation:fade .28s ease-out}
+ @keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}}@keyframes fade{from{opacity:0}}
+ @media(max-width:860px){dialog[open]{animation:sheet .42s cubic-bezier(.32,.72,0,1)}@keyframes sheet{from{transform:translateY(100%)}}}
+ ::view-transition-old(root),::view-transition-new(root){animation-duration:.34s;animation-timing-function:cubic-bezier(.2,.8,.2,1);animation-fill-mode:both}
+ html[data-vt]::view-transition-old(root){animation-name:vt-out;animation-duration:.16s}
+ html[data-vt=tab]::view-transition-new(root){animation-name:vt-rise}
+ html[data-vt=fwd]::view-transition-new(root){animation-name:vt-from-r}
+ html[data-vt=back]::view-transition-new(root){animation-name:vt-from-l}
+ @keyframes vt-out{to{opacity:0}}@keyframes vt-rise{from{opacity:0;transform:translateY(10px)}}
+ @keyframes vt-from-r{from{opacity:0;transform:translateX(28px)}}@keyframes vt-from-l{from{opacity:0;transform:translateX(-28px)}}
+ @media(max-width:860px){
+  html[data-vt=fwd]::view-transition-old(root),html[data-vt=back]::view-transition-old(root),html[data-vt=fwd]::view-transition-new(root),html[data-vt=back]::view-transition-new(root){animation-duration:.42s;animation-timing-function:cubic-bezier(.32,.72,0,1)}
+  html[data-vt]::view-transition-old(root),html[data-vt]::view-transition-new(root){mix-blend-mode:normal}
+  html[data-vt=fwd]::view-transition-old(root){animation-name:vt-push-old}
+  html[data-vt=fwd]::view-transition-new(root){animation-name:vt-push-new;box-shadow:-10px 0 30px rgba(16,26,40,.1)}
+  html[data-vt=back]::view-transition-old(root){animation-name:vt-pop-old;z-index:2;box-shadow:-10px 0 30px rgba(16,26,40,.1)}
+  html[data-vt=back]::view-transition-new(root){animation-name:vt-pop-new}
+  @keyframes vt-push-old{to{transform:translateX(-25%);opacity:.6}}@keyframes vt-push-new{from{transform:translateX(100%)}}
+  @keyframes vt-pop-old{to{transform:translateX(100%)}}@keyframes vt-pop-new{from{transform:translateX(-25%);opacity:.6}}
+ }
+ html[data-chrome] header{view-transition-name:hdr}html[data-chrome] nav{view-transition-name:tabs}
+ ::view-transition-group(hdr),::view-transition-group(tabs),::view-transition-new(hdr),::view-transition-new(tabs){animation:none}
+ ::view-transition-old(hdr),::view-transition-old(tabs){display:none}
+}
 </style></head><body>
 <header><div class="w">
  <a class="brand" href="#jobs" aria-label="Northlane Jobs, home"><svg viewBox="0 0 236 18" aria-hidden="true"><path d="M0 17h88l18-15 9 8 7-5 14 12h100" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>NORTHLANE</a>
@@ -370,7 +421,7 @@ function fillJobs(){
  const l=found();$('#cnt').innerHTML=ready.jobs?`<b>${l.length}</b> ${l.length===1?'job':'jobs'}`:'';
  const on=Object.entries(F).some(([k,v])=>k!=='sort'&&v);$('#clr').hidden=!on;$('#rt').textContent=F.f||(on?'Search results':F.sort==='pay'?'Highest salary':'Newest jobs');
  const wide=innerWidth>860;if(wide&&(!sel||!l.some(j=>j.id===sel))&&!location.hash.startsWith('#job-'))sel=l[0]?.id||'';
- $('#list').innerHTML=note||!ready.jobs?`<div class="empty"><h2>${note?'Jobs can’t be shown':'Loading jobs'}</h2><p>${E(note||'One moment.')}</p></div>`:l.length?l.map(j=>job(j,wide)).join(''):`<div class="empty"><h2>No jobs found</h2><p>${live().length?'Try fewer filters or another word.':'No jobs have been posted yet.'}</p>${live().length?'<button class="btn" data-a="clear">Clear filters</button>':'<a class="btn p" href="#post">Post a job</a>'}</div>`;
+ $('#list').innerHTML=!note&&!ready.jobs?`<div class="sk" role="status"><span class="vh">Loading jobs</span>${'<div class="skr" aria-hidden="true"><i></i><span><b></b><b></b><b></b></span></div>'.repeat(5)}</div>`:note?`<div class="empty"><h2>${note?'Jobs can’t be shown':'Loading jobs'}</h2><p>${E(note||'One moment.')}</p></div>`:l.length?l.map(j=>job(j,wide)).join(''):`<div class="empty"><h2>No jobs found</h2><p>${live().length?'Try fewer filters or another word.':'No jobs have been posted yet.'}</p>${live().length?'<button class="btn" data-a="clear">Clear filters</button>':'<a class="btn p" href="#post">Post a job</a>'}</div>`;
  const d=$('#det'),o=location.hash.startsWith('#job-')&&(!!D.jobs[sel]||!!ready.jobs),top=d.scrollTop,same=d.dataset.id===sel;d.hidden=!l.length&&!o;d.innerHTML=detail();d.classList.toggle('open',o);d.dataset.id=sel;d.scrollTop=same?top:0;document.body.style.overflow=o&&!wide?'hidden':'';if(!o)openAt='';else if(openAt!==location.hash){openAt=location.hash;if(wide)$('#res').scrollIntoView({block:'start',behavior:'instant'})}}
 function vSaved(){if(!me)return vSign('login');const l=saved().map(i=>D.jobs[i]).filter(Boolean);return`<div class="w page">${head('Saved jobs','Only you can see this list.')}${l.length?`<div class="card list">${l.map(j=>job(j)).join('')}</div>`:none('No saved jobs','Press the bookmark on a job to keep it here.','<a class="btn p" href="#jobs">Find jobs</a>')}</div>`}
 function vApps(){if(!me)return vSign('login');const nw=answers().map(([id])=>nr(D.upd.apps[id].at));if(nw.length)try{localStorage.setItem('nl_seen_'+me,Math.max(...nw));setTimeout(nav,2500)}catch{}
@@ -493,10 +544,10 @@ function wiz(v,id,force){
  if(g){next=location.hash.slice(1);location.replace('#'+g);return}
  const k=v+'|'+id;if(!W[k])W[k]={step:0,d:z.init(id)};
  const s=W[k],full=k+'|'+s.step;if(wk===full&&!force)return;
- const moved=wk&&wk!==full;wk=full;
+ const moved=wk&&wk!==full,before=+wk.split('|')[2];wk=full;
  m.innerHTML=`<div class="w page"><h1 style="margin-bottom:22px">${z.title(id)}</h1><ol class="prog">${z.steps.map(([t],i)=>`<li class="${i<s.step?'ok':''}"${i===s.step?' aria-current="step"':''}><span>${t}</span></li>`).join('')}</ol><p class="m sn">Step ${s.step+1} of ${z.steps.length}</p>
  <div class="wg"><form class="card wf" id="wf" data-k="${E(k)}" novalidate>${z.steps[s.step][1](s.d,id)}<p class="err" role="alert"></p><div class="wb"><button type="button" class="btn" data-a="prev">${s.step?'Back':'Cancel'}</button><button class="btn p">${s.step===z.steps.length-1?z.end():'Continue'}</button></div></form><aside class="card wa${v==='apply'?'':' q'}">${z.aside(id)}</aside></div></div>`;
- if(moved&&!force){$('#wf h2')?.focus({preventScroll:true});scrollTo(0,0);requestAnimationFrame(()=>scrollTo(0,0))}}
+ if(moved&&!force){moStep(!(s.step<before));$('#wf h2')?.focus({preventScroll:true});scrollTo(0,0);requestAnimationFrame(()=>scrollTo(0,0))}}
 const bad=x=>x.validity.valueMissing?(x.type==='checkbox'?'Please tick this.':'Please fill this in.'):x.type==='email'?'Write a full email address.':x.type==='url'?'Start the link with https://':x.type==='date'?'Choose a date from today.':x.dataset.p||'Please check this.';
 function check(f){let first=null;for(const x of f.elements){if(!x.willValidate||!x.name)continue;const ok=x.checkValidity()&&!(x.required&&x.type!=='checkbox'&&!x.value.trim()),e=x.closest('.fld,div')?.querySelector('.fe');x.setAttribute('aria-invalid',!ok);if(e)e.textContent=ok?'':x.validity.valid?'Please fill this in.':bad(x);if(!ok&&!first)first=x}first?.focus();return!first}
 async function forward(f){
@@ -533,9 +584,49 @@ function draw(){
  if(note&&v!=='jobs'&&v!=='how')m.insertAdjacentHTML('afterbegin',`<div class="w" style="padding-top:20px"><div class="banner" style="margin:0">${E(note)}</div></div>`);
  const ch=$('.chips'),cp=ch&&$('[aria-pressed=true]',ch);if(cp)ch.scrollLeft=cp.offsetLeft-(ch.clientWidth-cp.offsetWidth)/2;
  shown=v}
+/* ---------- motion: screen changes, lists, tab bar, small touches ---------- */
+const moCalm=matchMedia('(prefers-reduced-motion: reduce)'),moEase='cubic-bezier(.2,.8,.2,1)',moRoot=document.documentElement;
+let moTap=0,moWas=location.hash,moN=0,moFor='',moPillX=null,moSave='';const moSeen=new Set();
+addEventListener('click',e=>{moTap=Date.now();const t=e.target.closest?.('nav a,.btn.p,.sv');if(t)host?.({k:'tap',s:t.matches('nav a')?'select':'light'});if(t?.matches('.sv[aria-pressed=false]'))moSave=t.dataset.id+'|'+Date.now()},true);
+addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')moTap=Date.now()},true);
+const moDepth=h=>{h=h.replace(/^#/,'');return/^(apply|people)-/.test(h)?2:/^(job-|post|join-|edit-)/.test(h)?1:0};
+const moCovers=h=>innerWidth<=860&&h.startsWith('#job-'),moCovered=()=>innerWidth<=860&&$('#det.open');
+function moGo(fn){
+ const was=moWas,now=location.hash;moWas=now;
+ if(moCalm.matches||Date.now()-moTap>1500||document.hidden){fn();return} // back swipes and the back button move without our animation
+ const d=moDepth(now)-moDepth(was),kind=d>0?'fwd':d<0?'back':'tab',n=++moN;
+ if(document.startViewTransition){
+  moRoot.dataset.vt=kind;if(!moCovered()&&!moCovers(now))moRoot.dataset.chrome='';else delete moRoot.dataset.chrome;
+  const t=document.startViewTransition(fn);
+  t.updateCallbackDone.catch(e=>setTimeout(()=>{throw e}));
+  t.finished.catch(()=>{}).finally(()=>{if(n===moN){delete moRoot.dataset.vt;delete moRoot.dataset.chrome}});
+ }else{fn();const x=kind==='fwd'?28:kind==='back'?-28:0;(moCovered()||$('#main')).animate([{opacity:0,transform:`translate(${x}px,${x?0:10}px)`},{opacity:1,transform:'none'}],{duration:320,easing:moEase})}
+}
+function moStep(fwd){if(moCalm.matches)return;$('#wf')?.animate([{opacity:0,transform:`translateX(${fwd?24:-24}px)`},{opacity:1,transform:'none'}],{duration:340,easing:moEase})}
+function moList(){
+ const v=route().v;if(v!==moFor){moSeen.clear();moFor=v}
+ let i=0;
+ for(const el of document.querySelectorAll('#main :is(.jw,.row,.pl,.nums>div,.how4>li,.pick)')){
+  const k=(el.dataset.id||el.querySelector('[data-id]')?.dataset.id||'')+'|'+el.textContent.trim().slice(0,48);
+  if(moSeen.has(k))continue;moSeen.add(k);
+  if(moCalm.matches||i>=12||el.getBoundingClientRect().top>innerHeight)continue;
+  el.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:420,delay:40+i*35,easing:moEase,fill:'backwards'});i++}
+ const[sid,st]=moSave.split('|'),b=sid&&$(`#main .sv[aria-pressed=true][data-id="${CSS.escape(sid)}"]`); // only the bookmark the person just tapped
+ if(b&&Date.now()-st<8000){moSave='';if(!moCalm.matches)$('.ic',b)?.animate([{transform:'scale(.6)'},{transform:'scale(1.25)'},{transform:'none'}],{duration:420,easing:moEase})}}
+function moPill(){
+ const n=$('#nav'),a=$('a[aria-current]',n);let p=$('.pill',n);
+ if(innerWidth>860||!a){p?.remove();moPillX=null;return}
+ if(!p){p=document.createElement('i');p.className='pill';p.setAttribute('aria-hidden','true');n.prepend(p)}
+ const x=a.offsetLeft+6;p.style.cssText=`top:${a.offsetTop+3}px;height:${a.offsetHeight-6}px;width:${a.offsetWidth-12}px;transform:translateX(${x}px)`;
+ if(moPillX!==null&&moPillX!==x&&!moCalm.matches){p.animate([{transform:`translateX(${moPillX}px)`},{transform:`translateX(${x}px)`}],{duration:460,easing:'cubic-bezier(.34,1.32,.5,1)'});$('.ic',a)?.animate([{transform:'scale(.82)'},{transform:'scale(1.08)'},{transform:'none'}],{duration:420,easing:moEase})}
+ moPillX=x}
+let moQ=0;new MutationObserver(()=>{if(!moQ)moQ=requestAnimationFrame(()=>{moQ=0;moList()})}).observe($('#main'),{childList:true,subtree:true});
+moList();
+new MutationObserver(moPill).observe($('#nav'),{childList:true});addEventListener('resize',()=>{moPillX=null;moPill()});
+const moSc=()=>moRoot.classList.toggle('sc',scrollY>4);addEventListener('scroll',moSc,{passive:true});moSc();
 const named=()=>{const t=$('#det.open .jd h2')||(route().v==='jobs'?null:$('#main h1'));document.title=(t?t.textContent+' | ':'')+'Northlane Jobs'};
 const soon=()=>{clearTimeout(tick);tick=setTimeout(()=>{draw();named()},16)};
-addEventListener('hashchange',()=>{const o=$('#dlg');if(o.open)o.close();collect();openAt='';const a=route(),jobsOnly=a.v==='jobs'&&shown==='jobs';if(a.v==='signup'&&a.id)shown='';if(!jobsOnly)scrollTo(0,0);if(a.v!=='people'){who='';stage=''}if(!WZ[a.v]&&a.v!=='login'&&a.v!=='signup')next='';draw();named();const h=$('#det.open .jd h2')||(jobsOnly?(innerWidth<=860?$(`.job[data-id="${CSS.escape(sel)}"]`):null):$('#main h1'));if(h){if(h.tagName!=='BUTTON')h.tabIndex=-1;h.focus({preventScroll:true})}});
+addEventListener('hashchange',()=>{const o=$('#dlg');if(o.open)o.close();collect();moGo(()=>{openAt='';const a=route(),jobsOnly=a.v==='jobs'&&shown==='jobs';if(a.v==='signup'&&a.id)shown='';if(!jobsOnly)scrollTo(0,0);if(a.v!=='people'){who='';stage=''}if(!WZ[a.v]&&a.v!=='login'&&a.v!=='signup')next='';draw();named();const h=$('#det.open .jd h2')||(jobsOnly?(innerWidth<=860?$(`.job[data-id="${CSS.escape(sel)}"]`):null):$('#main h1'));if(h){if(h.tagName!=='BUTTON')h.tabIndex=-1;h.focus({preventScroll:true})}})});
 
 /* ---------- small dialogs ---------- */
 const dlg=$('#dlg');
